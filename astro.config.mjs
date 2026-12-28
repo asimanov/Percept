@@ -14,6 +14,10 @@ export default defineConfig({
 	// Keep the pre-v7 remark/rehype markdown pipeline; the v7 default (Sätteri)
 	// changes dash/quote typography and heading ids in rendered content.
 	markdown: { processor: unified() },
+	// Astro's own cache defaults to node_modules/.astro, also inside Dropbox.
+	// `astro check` keeps a second Vite cache there (vite-sync) and hits the
+	// same EBUSY rename as below, so it moves out with it.
+	cacheDir: path.join(os.homedir(), '.cache', 'astro-percept-index'),
 	vite: {
 		// Vite's dep-optimizer cache defaults to node_modules/.vite, which lives
 		// inside the Dropbox tree. Dropbox's file watcher (and Defender) briefly
