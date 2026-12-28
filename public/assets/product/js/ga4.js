@@ -2,6 +2,9 @@
 (function () {
   const GA_ID = 'G-2J6J3S3R2R';
   if (typeof window === 'undefined') return;
+  // Count visits to the published site only: not the dev server, a preview
+  // build or a Cloudflare preview address.
+  if (!/(^|\.)perceptindex\.com$/.test(window.location.hostname)) return;
   const w = window;
   if (w.__ga4Init) return; // prevent double init
 
