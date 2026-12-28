@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import os from 'node:os';
 import path from 'node:path';
+import { remarkLead } from './src/lib/lead.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,7 +14,9 @@ export default defineConfig({
 	compressHTML: true,
 	// Keep the pre-v7 remark/rehype markdown pipeline; the v7 default (Sätteri)
 	// changes dash/quote typography and heading ids in rendered content.
-	markdown: { processor: unified() },
+	// remarkLead lifts a Field Note's opening headings out of its body, so the
+	// page can set them as its own title (see src/lib/lead.mjs).
+	markdown: { processor: unified({ remarkPlugins: [remarkLead] }) },
 	// Astro's own cache defaults to node_modules/.astro, also inside Dropbox.
 	// `astro check` keeps a second Vite cache there (vite-sync) and hits the
 	// same EBUSY rename as below, so it moves out with it.

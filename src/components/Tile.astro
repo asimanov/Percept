@@ -1,0 +1,38 @@
+---
+// One entry as a small plate: its picture whole inside a square, its number
+// and its title. An entry with no picture of its own gets an empty, ruled
+// square, so the grid keeps its rhythm and nothing stands in for a drawing.
+import { thumb, thumbSet, type Item } from '../lib/entries';
+
+interface Props {
+	item: Item;
+	/** Load the picture at once; for tiles at the top of a page. */
+	eager?: boolean;
+}
+
+const { item, eager = false } = Astro.props;
+const { plate } = item;
+---
+
+<a class="tile" href={item.url} data-plate={plate ? '' : undefined}>
+	{plate ? (
+		<span class="tile__frame">
+			<img
+				src={thumb(plate, 's')}
+				srcset={thumbSet(plate, ['s', 'm'])}
+				sizes="(min-width: 860px) 200px, 45vw"
+				width={plate.width}
+				height={plate.height}
+				alt=""
+				loading={eager ? 'eager' : 'lazy'}
+				decoding="async"
+			/>
+		</span>
+	) : (
+		<span class="tile__frame tile__frame--bare" aria-hidden="true"><span>Text only</span></span>
+	)}
+	<span>
+		<span class="tile__code">{item.code}</span>
+		<span class="tile__title">{item.title}</span>
+	</span>
+</a>

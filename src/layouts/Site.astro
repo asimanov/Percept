@@ -1,0 +1,206 @@
+---
+// The shell every page sits in: head, masthead, footer.
+import '../styles/assets/baseline/dist/baseline.min.css';
+import '../styles/site.css';
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE, SHARE_IMAGE_ALT } from '../consts';
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** Public path of the picture shown in link previews. */
+	image?: string;
+	imageAlt?: string;
+	imageSize?: { width: number; height: number };
+	/** Set on an entry, so link previews and search treat it as an article with a date. */
+	published?: Date;
+	modified?: Date;
+	/** Keeps a page such as the 404 out of search results. */
+	noindex?: boolean;
+}
+
+const {
+	title,
+	description = SITE_DESCRIPTION,
+	image = '/meta.jpg',
+	imageAlt = SHARE_IMAGE_ALT,
+	imageSize,
+	published,
+	modified,
+	noindex = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE_TITLE}` : `${SITE_TITLE}: illustrated field notes on consciousness`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Search results and link previews cut a long description mid-word; cut it at a word here instead.
+const text = description.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const summary = text.length <= 200 ? text : `${text.slice(0, text.lastIndexOf(' ', 199)).replace(/[\s,;:.]+$/, '')}…`;
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const nav = [
+	{ href: '/field-notes', label: 'Field Notes' },
+	{ href: '/essays', label: 'Essays' },
+	{ href: '/art', label: 'Art' },
+	{ href: '/colophon', label: 'About' },
+];
+const isCurrent = (href: string) => here === href || here.startsWith(`${href}/`);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#FFFCF0" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#100F0F" media="(prefers-color-scheme: dark)" />
+		<link rel="icon" type="image/svg+xml" href="/assets/product/images/percept-icon.svg" />
+		<link rel="apple-touch-icon" href="/touch-icon.png" />
+		<link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE}: all entries`} href="/rss.xml" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta name="generator" content={Astro.generator} />
+
+		<title>{pageTitle}</title>
+		<meta name="description" content={summary} />
+		{noindex && <meta name="robots" content="noindex" />}
+		<meta name="author" content={SITE_AUTHOR} />
+
+		<!-- Link previews. Addresses here must be absolute. -->
+		<meta property="og:type" content={published ? 'article' : 'website'} />
+		<meta property="og:site_name" content={SITE_TITLE} />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title ?? SITE_TITLE} />
+		<meta property="og:description" content={summary} />
+		<meta property="og:image" content={new URL(image, Astro.site)} />
+		{imageSize && (
+			<>
+				<meta property="og:image:width" content={String(imageSize.width)} />
+				<meta property="og:image:height" content={String(imageSize.height)} />
+			</>
+		)}
+		<meta property="og:image:alt" content={imageAlt} />
+		{published && (
+			<>
+				<meta property="article:published_time" content={published.toISOString()} />
+				{modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+				<meta property="article:author" content={SITE_AUTHOR} />
+			</>
+		)}
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<script src="/assets/product/js/ga4.js" is:inline defer></script>
+		<slot name="head" />
+	</head>
+
+	<body>
+		<a class="skip" href="#main">Skip to the content</a>
+
+		<div class="sheet">
+			<header class="masthead">
+				<a class="masthead__mark" href="/" aria-label={`${SITE_TITLE}, home`}>
+					<img src="/assets/product/images/percept-mark.webp" width="40" height="40" alt="" />
+					<span>Percept Index</span>
+				</a>
+
+				<nav aria-label="Site">
+					<ul class="masthead__nav">
+						{nav.map((item) => (
+							<li>
+								<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+
+				<div class="switch" role="radiogroup" aria-label="Color scheme">
+					<label><input type="radio" name="color-scheme" value="light dark" checked /><span>Auto</span></label>
+					<label><input type="radio" name="color-scheme" value="light" /><span>Light</span></label>
+					<label><input type="radio" name="color-scheme" value="dark" /><span>Dark</span></label>
+				</div>
+				<script is:inline>
+					// Runs before the page below is drawn, so a saved scheme never flashes.
+					(() => {
+						const key = 'percept-color-scheme';
+						let saved = null;
+						try { saved = localStorage.getItem(key); } catch { /* storage is optional */ }
+						for (const input of document.querySelectorAll('input[name="color-scheme"]')) {
+							if (saved !== null && input.value === saved) input.checked = true;
+							input.addEventListener('change', () => {
+								try { localStorage.setItem(key, input.value); } catch { /* storage is optional */ }
+							});
+						}
+					})();
+				</script>
+			</header>
+
+			<main id="main">
+				<slot />
+			</main>
+
+			<footer class="foot">
+				<div class="foot__cols">
+					<section>
+						<h2 class="label">Subscribe</h2>
+						<p>New Field Notes go out by email on Thursday and Monday. Substack handles the delivery.</p>
+						<p class="foot__links">
+							<a href="https://perceptindex.substack.com/subscribe">Subscribe on Substack</a>
+							<a href="/rss.xml">RSS feed</a>
+						</p>
+					</section>
+					<section>
+						<h2 class="label">Support</h2>
+						<p>Percept Index is independent and free to read. If it is worth something to you, this keeps it going.</p>
+						<p class="foot__links">
+							<a href="https://buymeacoffee.com/antonsimanov">Buy me a coffee</a>
+							<a href="/support">Other ways</a>
+						</p>
+					</section>
+					<section>
+						<h2 class="label">Elsewhere</h2>
+						<ul class="foot__list">
+							<li><a href="https://cara.app/antonsimanov">Cara</a></li>
+							<li><a href="https://bsky.app/profile/antonsimanov.bsky.social">Bluesky</a></li>
+							<li><a href="https://www.instagram.com/antonsimanov/">Instagram</a></li>
+							<li><a href="https://www.threads.com/@antonsimanov">Threads</a></li>
+							<li><a href="https://www.facebook.com/antonsimanov">Facebook</a></li>
+							<li><a href="https://x.com/AntonSimanov">X</a></li>
+						</ul>
+					</section>
+				</div>
+
+				<div class="colophon">
+					<span>&copy; {new Date().getFullYear()} <a href="/antonsimanov">{SITE_AUTHOR}</a>. Your mind is my mind, re-arranged.</span>
+					<span>Built with <a href="https://baseline.antonsimanov.com/">Baseline</a> and some elbow grease.</span>
+				</div>
+			</footer>
+		</div>
+
+		<script is:inline>
+			// The drawing a reader opens travels to its place on the next page.
+			// A page transition may carry one name once, so the name is given to
+			// the picture that was clicked, and on the way back to the picture
+			// that links to the page being left.
+			(() => {
+				const name = (img) => { if (img) img.style.viewTransitionName = 'plate'; };
+				addEventListener('click', (event) => {
+					const link = event.target.closest?.('a[data-plate]');
+					if (link) name(link.querySelector('img'));
+				}, true);
+				addEventListener('pagereveal', (event) => {
+					const from = window.navigation?.activation?.from?.url;
+					if (!event.viewTransition || !from || document.querySelector('.entry__plate')) return;
+					const path = new URL(from).pathname.replace(/\/$/, '');
+					const img = document.querySelector(`a[data-plate][href="${path}"] img`);
+					if (!img) return;
+					name(img);
+					// A transition the browser skips rejects; the name comes off either way.
+					const clear = () => { img.style.viewTransitionName = ''; };
+					event.viewTransition.finished.then(clear, clear);
+				});
+			})();
+		</script>
+	</body>
+</html>
