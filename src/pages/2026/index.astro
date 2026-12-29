@@ -6,7 +6,7 @@ import { thumb, thumbSet } from '../../lib/entries';
 import { SECTION_NAME, getYear, type YearEntry } from '../../lib/year';
 
 const YEAR = 2026;
-const { asOf, tiles, months, terms, totals } = await getYear(YEAR);
+const { asOf, entries, tiles, months, terms, totals } = await getYear(YEAR);
 
 const number = (value: number) => value.toLocaleString('en-US');
 const stamp = (date: Date) => `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
@@ -25,6 +25,18 @@ const monthFirsts = monthsDesc
 	.filter((entry): entry is YearEntry => Boolean(entry));
 
 const busiest = Math.max(...months.map((month) => month.entries.length));
+
+// Why the wall holds fewer pictures than the year has entries: an entry can
+// have no picture, or reuse one an earlier entry already published.
+const unpictured = entries.filter((entry) => !entry.plate).length;
+const sharing = totals.entries - tiles.length - unpictured;
+const some = (count: number, one: string, many: string) => (count === 1 ? `one ${one}` : `${count} ${many}`);
+const pictureNote = [
+	unpictured > 0 && `${some(unpictured, 'entry has', 'entries have')} no picture`,
+	sharing > 0 && `${some(sharing, 'shares', 'share')} a picture with an earlier entry`,
+]
+	.filter(Boolean)
+	.join(' and ');
 
 // His own terms, across the year from January to December. Everyday words are
 // counted in the data but left off the page, where their numbers would mislead.
@@ -117,7 +129,7 @@ const wallSizes = (entry: YearEntry) => {
 				<h2 class="label label--strong" id="firsts-title">Month by month</h2>
 				<p class="label">The first of each month</p>
 			</div>
-			<ul class="tiles tiles--row">
+			<ul class="tiles tiles--row firsts">
 				{monthFirsts.map((entry, index) => (
 					<li><Tile item={entry} eager={index < 6} /></li>
 				))}
@@ -236,6 +248,7 @@ const wallSizes = (entry: YearEntry) => {
 				</div>
 				<p class="year__note">
 					Published on {totals.daysPublished} different days. Words are counted from each entry's text; the three earliest Art entries are an image alone.
+					{pictureNote && ` The whole year holds ${tiles.length} pictures for ${totals.entries} entries: ${pictureNote}.`}
 				</p>
 			</div>
 		</section>
@@ -247,36 +260,42 @@ const wallSizes = (entry: YearEntry) => {
 			</div>
 
 			<div>
-				<div class="months-scroll">
+				<div class="months-scroll terms-scroll">
 					<table class="months terms">
 						<thead>
 							<tr>
 								<th scope="col">Term</th>
+								<th scope="col" class="num terms__lead">Entries</th>
+								<th scope="col" class="num terms__lead">Times</th>
 								{MONTH_SHORT.map((month) => <th scope="col" class="terms__month">{month}</th>)}
-								<th scope="col" class="num">Entries</th>
-								<th scope="col" class="num">Times</th>
+								<th scope="col" class="num terms__tail">Entries</th>
+								<th scope="col" class="num terms__tail">Times</th>
 							</tr>
 						</thead>
 						<tbody>
 							{shownTerms.map((term) => (
 								<tr>
 									<th scope="row">{term.term}</th>
+									<td class="num terms__lead">{term.entries}</td>
+									<td class="num terms__lead">{number(term.total)}</td>
 									{term.entriesByMonth.map((count, index) => (
 										<td class="terms__cell">
 											{count > 0 && <span style={`--v:${(count / entriesInMonth[index]).toFixed(3)}`}>{count}</span>}
 										</td>
 									))}
-									<td class="num">{term.entries}</td>
-									<td class="num">{number(term.total)}</td>
+									<td class="num terms__tail">{term.entries}</td>
+									<td class="num terms__tail">{number(term.total)}</td>
 								</tr>
 							))}
 						</tbody>
 						<tfoot>
 							<tr>
 								<th scope="row">Entries published</th>
+								<td class="num terms__lead">{number(totals.entries)}</td>
+								<td class="num terms__lead"></td>
 								{entriesInMonth.map((count) => <td class="terms__cell"><span>{count || ''}</span></td>)}
-								<td class="num">{number(totals.entries)}</td>
-								<td class="num"></td>
+								<td class="num terms__tail">{number(totals.entries)}</td>
+								<td class="num terms__tail"></td>
 							</tr>
 						</tfoot>
 					</table>
@@ -428,6 +447,13 @@ const wallSizes = (entry: YearEntry) => {
 		.stat__value {
 			font-size: clamp(34rem, 2.95vw, 44rem);
 		}
+	}
+
+	/* ---- Month by month ---- */
+	/* Twelve pictures of every shape in two rows: each is centred in its
+	   square, so a wide one does not leave a hole above it. */
+	.firsts :global(.tile__frame img) {
+		object-position: center;
 	}
 
 	/* ---- The wall ---- */
@@ -714,13 +740,66 @@ const wallSizes = (entry: YearEntry) => {
 		font-weight: 400;
 	}
 
+	/* Where the table is wider than its box it scrolls sideways. The term then
+	   stays in place with the two totals beside it, and the right edge is
+	   shaded for as long as months lie beyond it. */
+	.terms-scroll {
+		background:
+			linear-gradient(to left, var(--set-color-base) 40%, transparent) right / 40rem 100% no-repeat local,
+			linear-gradient(to left, color-mix(in srgb, var(--set-color-text) 24%, transparent), transparent) right / 14rem 100% no-repeat scroll;
+		container-type: inline-size;
+	}
+
+	.terms {
+		border-collapse: separate;
+		border-spacing: 0;
+	}
+
+	.terms th:first-child {
+		background: var(--set-color-base);
+		left: 0;
+		position: sticky;
+		z-index: 1;
+	}
+
+	.terms .terms__tail {
+		display: none;
+	}
+
+	.terms .terms__lead {
+		padding-left: 0;
+		padding-right: 14rem;
+	}
+
+	@container (width < 760px) {
+		.terms th:first-child {
+			box-shadow: inset -1rem 0 0 var(--year-line);
+		}
+
+		.terms .terms__lead:nth-child(2) {
+			padding-left: 10rem;
+		}
+	}
+
+	@container (min-width: 760px) {
+		.terms .terms__lead {
+			display: none;
+		}
+
+		.terms .terms__tail {
+			display: table-cell;
+		}
+	}
+
 	/* ---- Every title ---- */
 	.titles {
 		columns: 320px 4;
 		column-gap: 40rem;
 	}
 
+	/* A month stays whole, so a column always starts under a month's name. */
 	.titles__month {
+		break-inside: avoid;
 		margin-block-end: 30rem;
 
 		h3 {
