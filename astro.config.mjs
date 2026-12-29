@@ -16,8 +16,11 @@ const journalRedirects = {
 	hooks: {
 		'astro:build:done': ({ dir }) => {
 			const file = path.join(fileURLToPath(dir), '_redirects');
-			const lines = ['/journal /field-notes 301'];
-			for (const [id, section] of [...journalHomes()].sort()) lines.push(`/journal/${id} /${section}/${id} 301`);
+			// Cloudflare matches the address exactly, so each one is listed with and without its closing slash.
+			const lines = ['/journal /field-notes 301', '/journal/ /field-notes 301'];
+			for (const [id, section] of [...journalHomes()].sort()) {
+				lines.push(`/journal/${id} /${section}/${id} 301`, `/journal/${id}/ /${section}/${id} 301`);
+			}
 			const kept = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trimEnd() : '';
 			fs.writeFileSync(file, `${kept}\n${lines.join('\n')}\n`);
 		},

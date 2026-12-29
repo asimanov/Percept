@@ -79,4 +79,4 @@ The writing, drawings and photographs are Anton Simanov's, all rights reserved, 
 
 ## Third parties
 
-Pages load nothing from other sites except Google Analytics, and only on perceptindex.com. An entry can embed something of its own, such as a player. Fonts are served from `public/fonts/`: Instrument Sans, Literata and IBM Plex Mono, each under the SIL Open Font License.
+Pages load nothing from other sites except Google Analytics, and only on perceptindex.com. Cloudflare adds its own Web Analytics script to the live pages; that is a setting in the Cloudflare dashboard, not something in this repository. An entry can embed something of its own, such as a player. Fonts are served from `public/fonts/`: Instrument Sans, Literata and IBM Plex Mono, each under the SIL Open Font License.
