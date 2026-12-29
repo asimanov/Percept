@@ -1,0 +1,6168 @@
+{
+	"year": 2026,
+	"counted": "20261228",
+	"about": "Counts of Anton’s own terms in the entry bodies (frontmatter, markup, picture syntax, link targets and bare addresses left out). Plain text matching, no model. `total` is matches; `entries` is how many entries have at least one. Every `byMonth` and `entriesByMonth` list runs January to December.",
+	"entryCount": 206,
+	"entriesBySection": {
+		"field-notes": 184,
+		"essays": 14,
+		"art": 8
+	},
+	"entriesByMonth": [
+		13,
+		9,
+		29,
+		27,
+		23,
+		20,
+		18,
+		18,
+		17,
+		16,
+		9,
+		7
+	],
+	"terms": [
+		{
+			"term": "Focus 10",
+			"patterns": [
+				"/\\bfocus[\\s-]*10\\b/i",
+				"/\\bF[\\s-]?10\\b/"
+			],
+			"total": 98,
+			"entries": 56,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"F10": 92,
+				"Focus 10": 6
+			},
+			"byMonth": [
+				18,
+				18,
+				10,
+				19,
+				3,
+				17,
+				6,
+				1,
+				4,
+				1,
+				0,
+				1
+			],
+			"entriesByMonth": [
+				5,
+				4,
+				9,
+				13,
+				3,
+				10,
+				5,
+				1,
+				4,
+				1,
+				0,
+				1
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 4
+				},
+				{
+					"slug": "20260111",
+					"type": "field-notes",
+					"date": "20260111",
+					"count": 5
+				},
+				{
+					"slug": "20260115",
+					"type": "essays",
+					"date": "20260115",
+					"count": 1
+				},
+				{
+					"slug": "20260118",
+					"type": "field-notes",
+					"date": "20260118",
+					"count": 4
+				},
+				{
+					"slug": "20260125",
+					"type": "field-notes",
+					"date": "20260125",
+					"count": 4
+				},
+				{
+					"slug": "20260201",
+					"type": "field-notes",
+					"date": "20260201",
+					"count": 4
+				},
+				{
+					"slug": "20260208",
+					"type": "field-notes",
+					"date": "20260208",
+					"count": 3
+				},
+				{
+					"slug": "20260215",
+					"type": "field-notes",
+					"date": "20260215",
+					"count": 3
+				},
+				{
+					"slug": "20260222",
+					"type": "field-notes",
+					"date": "20260222",
+					"count": 8
+				},
+				{
+					"slug": "20260301",
+					"type": "field-notes",
+					"date": "20260301",
+					"count": 2
+				},
+				{
+					"slug": "20260302",
+					"type": "field-notes",
+					"date": "20260302",
+					"count": 1
+				},
+				{
+					"slug": "20260303",
+					"type": "field-notes",
+					"date": "20260303",
+					"count": 1
+				},
+				{
+					"slug": "20260306",
+					"type": "field-notes",
+					"date": "20260306",
+					"count": 1
+				},
+				{
+					"slug": "20260314",
+					"type": "field-notes",
+					"date": "20260314",
+					"count": 1
+				},
+				{
+					"slug": "20260316",
+					"type": "field-notes",
+					"date": "20260316",
+					"count": 1
+				},
+				{
+					"slug": "20260319",
+					"type": "field-notes",
+					"date": "20260319",
+					"count": 1
+				},
+				{
+					"slug": "20260321",
+					"type": "field-notes",
+					"date": "20260321",
+					"count": 1
+				},
+				{
+					"slug": "20260328",
+					"type": "field-notes",
+					"date": "20260328",
+					"count": 1
+				},
+				{
+					"slug": "20260401",
+					"type": "field-notes",
+					"date": "20260401",
+					"count": 2
+				},
+				{
+					"slug": "20260402",
+					"type": "field-notes",
+					"date": "20260402",
+					"count": 2
+				},
+				{
+					"slug": "20260403",
+					"type": "field-notes",
+					"date": "20260403",
+					"count": 1
+				},
+				{
+					"slug": "20260407",
+					"type": "field-notes",
+					"date": "20260407",
+					"count": 1
+				},
+				{
+					"slug": "20260412",
+					"type": "field-notes",
+					"date": "20260412",
+					"count": 1
+				},
+				{
+					"slug": "20260413",
+					"type": "field-notes",
+					"date": "20260413",
+					"count": 2
+				},
+				{
+					"slug": "20260415",
+					"type": "field-notes",
+					"date": "20260415",
+					"count": 1
+				},
+				{
+					"slug": "20260416",
+					"type": "field-notes",
+					"date": "20260416",
+					"count": 1
+				},
+				{
+					"slug": "20260417",
+					"type": "field-notes",
+					"date": "20260417",
+					"count": 3
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 2
+				},
+				{
+					"slug": "20260425",
+					"type": "field-notes",
+					"date": "20260425",
+					"count": 1
+				},
+				{
+					"slug": "20260426",
+					"type": "field-notes",
+					"date": "20260426",
+					"count": 1
+				},
+				{
+					"slug": "20260427",
+					"type": "field-notes",
+					"date": "20260427",
+					"count": 1
+				},
+				{
+					"slug": "20260501",
+					"type": "field-notes",
+					"date": "20260501",
+					"count": 1
+				},
+				{
+					"slug": "20260512",
+					"type": "field-notes",
+					"date": "20260512",
+					"count": 1
+				},
+				{
+					"slug": "20260529",
+					"type": "field-notes",
+					"date": "20260529",
+					"count": 1
+				},
+				{
+					"slug": "20260605",
+					"type": "field-notes",
+					"date": "20260605",
+					"count": 1
+				},
+				{
+					"slug": "20260606",
+					"type": "field-notes",
+					"date": "20260606",
+					"count": 1
+				},
+				{
+					"slug": "20260607",
+					"type": "field-notes",
+					"date": "20260607",
+					"count": 7
+				},
+				{
+					"slug": "20260610",
+					"type": "field-notes",
+					"date": "20260610",
+					"count": 1
+				},
+				{
+					"slug": "20260613",
+					"type": "field-notes",
+					"date": "20260613",
+					"count": 1
+				},
+				{
+					"slug": "20260614",
+					"type": "field-notes",
+					"date": "20260614",
+					"count": 2
+				},
+				{
+					"slug": "20260618",
+					"type": "field-notes",
+					"date": "20260618",
+					"count": 1
+				},
+				{
+					"slug": "20260620",
+					"type": "field-notes",
+					"date": "20260620",
+					"count": 1
+				},
+				{
+					"slug": "20260625",
+					"type": "field-notes",
+					"date": "20260625",
+					"count": 1
+				},
+				{
+					"slug": "20260626",
+					"type": "field-notes",
+					"date": "20260626",
+					"count": 1
+				},
+				{
+					"slug": "20260702",
+					"type": "field-notes",
+					"date": "20260702",
+					"count": 1
+				},
+				{
+					"slug": "20260709",
+					"type": "field-notes",
+					"date": "20260709",
+					"count": 1
+				},
+				{
+					"slug": "20260710",
+					"type": "field-notes",
+					"date": "20260710",
+					"count": 2
+				},
+				{
+					"slug": "20260717",
+					"type": "field-notes",
+					"date": "20260717",
+					"count": 1
+				},
+				{
+					"slug": "20260726",
+					"type": "field-notes",
+					"date": "20260726",
+					"count": 1
+				},
+				{
+					"slug": "20260821",
+					"type": "field-notes",
+					"date": "20260821",
+					"count": 1
+				},
+				{
+					"slug": "20260913",
+					"type": "field-notes",
+					"date": "20260913",
+					"count": 1
+				},
+				{
+					"slug": "20260918",
+					"type": "field-notes",
+					"date": "20260918",
+					"count": 1
+				},
+				{
+					"slug": "20260925",
+					"type": "field-notes",
+					"date": "20260925",
+					"count": 1
+				},
+				{
+					"slug": "20260927",
+					"type": "field-notes",
+					"date": "20260927",
+					"count": 1
+				},
+				{
+					"slug": "20261009",
+					"type": "field-notes",
+					"date": "20261009",
+					"count": 1
+				},
+				{
+					"slug": "20261210",
+					"type": "field-notes",
+					"date": "20261210",
+					"count": 1
+				}
+			]
+		},
+		{
+			"term": "Focus 12",
+			"patterns": [
+				"/\\bfocus[\\s-]*12\\b/i",
+				"/\\bF[\\s-]?12\\b/"
+			],
+			"total": 125,
+			"entries": 70,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"F12": 108,
+				"Focus 12": 17
+			},
+			"byMonth": [
+				20,
+				10,
+				16,
+				27,
+				9,
+				22,
+				5,
+				3,
+				8,
+				1,
+				3,
+				1
+			],
+			"entriesByMonth": [
+				6,
+				4,
+				8,
+				20,
+				7,
+				11,
+				4,
+				2,
+				4,
+				1,
+				2,
+				1
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 3
+				},
+				{
+					"slug": "20260109",
+					"type": "essays",
+					"date": "20260109",
+					"count": 3
+				},
+				{
+					"slug": "20260111",
+					"type": "field-notes",
+					"date": "20260111",
+					"count": 2
+				},
+				{
+					"slug": "20260118",
+					"type": "field-notes",
+					"date": "20260118",
+					"count": 5
+				},
+				{
+					"slug": "20260125",
+					"type": "field-notes",
+					"date": "20260125",
+					"count": 5
+				},
+				{
+					"slug": "20260124",
+					"type": "essays",
+					"date": "20260129",
+					"count": 2
+				},
+				{
+					"slug": "20260201",
+					"type": "field-notes",
+					"date": "20260201",
+					"count": 1
+				},
+				{
+					"slug": "20260208",
+					"type": "field-notes",
+					"date": "20260208",
+					"count": 3
+				},
+				{
+					"slug": "20260215",
+					"type": "field-notes",
+					"date": "20260215",
+					"count": 4
+				},
+				{
+					"slug": "20260222",
+					"type": "field-notes",
+					"date": "20260222",
+					"count": 2
+				},
+				{
+					"slug": "20260301",
+					"type": "field-notes",
+					"date": "20260301",
+					"count": 5
+				},
+				{
+					"slug": "20260302",
+					"type": "field-notes",
+					"date": "20260302",
+					"count": 2
+				},
+				{
+					"slug": "20260314",
+					"type": "field-notes",
+					"date": "20260314",
+					"count": 1
+				},
+				{
+					"slug": "20260316",
+					"type": "field-notes",
+					"date": "20260316",
+					"count": 2
+				},
+				{
+					"slug": "20260317",
+					"type": "field-notes",
+					"date": "20260317",
+					"count": 1
+				},
+				{
+					"slug": "20260319",
+					"type": "field-notes",
+					"date": "20260319",
+					"count": 3
+				},
+				{
+					"slug": "20260328",
+					"type": "field-notes",
+					"date": "20260328",
+					"count": 1
+				},
+				{
+					"slug": "20260331",
+					"type": "field-notes",
+					"date": "20260331",
+					"count": 1
+				},
+				{
+					"slug": "20260401",
+					"type": "field-notes",
+					"date": "20260401",
+					"count": 1
+				},
+				{
+					"slug": "20260402",
+					"type": "field-notes",
+					"date": "20260402",
+					"count": 2
+				},
+				{
+					"slug": "20260403",
+					"type": "field-notes",
+					"date": "20260403",
+					"count": 1
+				},
+				{
+					"slug": "20260406",
+					"type": "field-notes",
+					"date": "20260406",
+					"count": 1
+				},
+				{
+					"slug": "20260408",
+					"type": "field-notes",
+					"date": "20260408",
+					"count": 1
+				},
+				{
+					"slug": "20260409",
+					"type": "field-notes",
+					"date": "20260409",
+					"count": 1
+				},
+				{
+					"slug": "20260410",
+					"type": "field-notes",
+					"date": "20260410",
+					"count": 1
+				},
+				{
+					"slug": "20260411",
+					"type": "field-notes",
+					"date": "20260411",
+					"count": 1
+				},
+				{
+					"slug": "20260412",
+					"type": "field-notes",
+					"date": "20260412",
+					"count": 1
+				},
+				{
+					"slug": "20260414",
+					"type": "field-notes",
+					"date": "20260414",
+					"count": 1
+				},
+				{
+					"slug": "20260415",
+					"type": "field-notes",
+					"date": "20260415",
+					"count": 4
+				},
+				{
+					"slug": "20260416",
+					"type": "field-notes",
+					"date": "20260416",
+					"count": 1
+				},
+				{
+					"slug": "20260417",
+					"type": "field-notes",
+					"date": "20260417",
+					"count": 2
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 2
+				},
+				{
+					"slug": "20260422",
+					"type": "field-notes",
+					"date": "20260422",
+					"count": 1
+				},
+				{
+					"slug": "20260423",
+					"type": "field-notes",
+					"date": "20260423",
+					"count": 1
+				},
+				{
+					"slug": "20260426",
+					"type": "field-notes",
+					"date": "20260426",
+					"count": 1
+				},
+				{
+					"slug": "20260427",
+					"type": "field-notes",
+					"date": "20260427",
+					"count": 2
+				},
+				{
+					"slug": "20260428",
+					"type": "field-notes",
+					"date": "20260428",
+					"count": 1
+				},
+				{
+					"slug": "20260429",
+					"type": "field-notes",
+					"date": "20260429",
+					"count": 1
+				},
+				{
+					"slug": "20260512",
+					"type": "field-notes",
+					"date": "20260512",
+					"count": 1
+				},
+				{
+					"slug": "20260515",
+					"type": "field-notes",
+					"date": "20260515",
+					"count": 1
+				},
+				{
+					"slug": "20260521",
+					"type": "field-notes",
+					"date": "20260521",
+					"count": 2
+				},
+				{
+					"slug": "20260522",
+					"type": "field-notes",
+					"date": "20260522",
+					"count": 1
+				},
+				{
+					"slug": "20260529",
+					"type": "field-notes",
+					"date": "20260529",
+					"count": 1
+				},
+				{
+					"slug": "20260530",
+					"type": "field-notes",
+					"date": "20260530",
+					"count": 1
+				},
+				{
+					"slug": "20260531",
+					"type": "field-notes",
+					"date": "20260531",
+					"count": 2
+				},
+				{
+					"slug": "20260605",
+					"type": "field-notes",
+					"date": "20260605",
+					"count": 1
+				},
+				{
+					"slug": "20260606",
+					"type": "field-notes",
+					"date": "20260606",
+					"count": 1
+				},
+				{
+					"slug": "20260607",
+					"type": "field-notes",
+					"date": "20260607",
+					"count": 10
+				},
+				{
+					"slug": "20260610",
+					"type": "field-notes",
+					"date": "20260610",
+					"count": 1
+				},
+				{
+					"slug": "20260613",
+					"type": "field-notes",
+					"date": "20260613",
+					"count": 1
+				},
+				{
+					"slug": "20260614",
+					"type": "field-notes",
+					"date": "20260614",
+					"count": 2
+				},
+				{
+					"slug": "20260617",
+					"type": "field-notes",
+					"date": "20260617",
+					"count": 1
+				},
+				{
+					"slug": "20260618",
+					"type": "field-notes",
+					"date": "20260618",
+					"count": 2
+				},
+				{
+					"slug": "20260619",
+					"type": "field-notes",
+					"date": "20260619",
+					"count": 1
+				},
+				{
+					"slug": "20260625",
+					"type": "field-notes",
+					"date": "20260625",
+					"count": 1
+				},
+				{
+					"slug": "20260626",
+					"type": "field-notes",
+					"date": "20260626",
+					"count": 1
+				},
+				{
+					"slug": "20260702",
+					"type": "field-notes",
+					"date": "20260702",
+					"count": 2
+				},
+				{
+					"slug": "20260703",
+					"type": "field-notes",
+					"date": "20260703",
+					"count": 1
+				},
+				{
+					"slug": "20260710",
+					"type": "field-notes",
+					"date": "20260710",
+					"count": 1
+				},
+				{
+					"slug": "20260724",
+					"type": "field-notes",
+					"date": "20260724",
+					"count": 1
+				},
+				{
+					"slug": "20260807",
+					"type": "field-notes",
+					"date": "20260807",
+					"count": 1
+				},
+				{
+					"slug": "20260821",
+					"type": "field-notes",
+					"date": "20260821",
+					"count": 2
+				},
+				{
+					"slug": "20260913",
+					"type": "field-notes",
+					"date": "20260913",
+					"count": 1
+				},
+				{
+					"slug": "20260918",
+					"type": "field-notes",
+					"date": "20260918",
+					"count": 2
+				},
+				{
+					"slug": "20260927",
+					"type": "field-notes",
+					"date": "20260927",
+					"count": 4
+				},
+				{
+					"slug": "20260928",
+					"type": "field-notes",
+					"date": "20260928",
+					"count": 1
+				},
+				{
+					"slug": "20261009",
+					"type": "field-notes",
+					"date": "20261009",
+					"count": 1
+				},
+				{
+					"slug": "20261119",
+					"type": "field-notes",
+					"date": "20261119",
+					"count": 2
+				},
+				{
+					"slug": "20261123",
+					"type": "field-notes",
+					"date": "20261123",
+					"count": 1
+				},
+				{
+					"slug": "20261210",
+					"type": "field-notes",
+					"date": "20261210",
+					"count": 1
+				}
+			]
+		},
+		{
+			"term": "Focus 15",
+			"patterns": [
+				"/\\bfocus[\\s-]*15\\b/i",
+				"/\\bF[\\s-]?15\\b/"
+			],
+			"total": 55,
+			"entries": 22,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"F15": 41,
+				"Focus 15": 14
+			},
+			"byMonth": [
+				12,
+				9,
+				8,
+				6,
+				4,
+				16,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"entriesByMonth": [
+				4,
+				3,
+				2,
+				3,
+				3,
+				7,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 4
+				},
+				{
+					"slug": "20260111",
+					"type": "field-notes",
+					"date": "20260111",
+					"count": 3
+				},
+				{
+					"slug": "20260118",
+					"type": "field-notes",
+					"date": "20260118",
+					"count": 3
+				},
+				{
+					"slug": "20260125",
+					"type": "field-notes",
+					"date": "20260125",
+					"count": 2
+				},
+				{
+					"slug": "20260201",
+					"type": "field-notes",
+					"date": "20260201",
+					"count": 4
+				},
+				{
+					"slug": "20260215",
+					"type": "field-notes",
+					"date": "20260215",
+					"count": 4
+				},
+				{
+					"slug": "20260222",
+					"type": "field-notes",
+					"date": "20260222",
+					"count": 1
+				},
+				{
+					"slug": "20260317",
+					"type": "field-notes",
+					"date": "20260317",
+					"count": 3
+				},
+				{
+					"slug": "20260321",
+					"type": "field-notes",
+					"date": "20260321",
+					"count": 5
+				},
+				{
+					"slug": "20260412",
+					"type": "field-notes",
+					"date": "20260412",
+					"count": 1
+				},
+				{
+					"slug": "20260417",
+					"type": "field-notes",
+					"date": "20260417",
+					"count": 3
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 2
+				},
+				{
+					"slug": "20260507",
+					"type": "field-notes",
+					"date": "20260507",
+					"count": 1
+				},
+				{
+					"slug": "20260527",
+					"type": "field-notes",
+					"date": "20260527",
+					"count": 2
+				},
+				{
+					"slug": "20260531",
+					"type": "field-notes",
+					"date": "20260531",
+					"count": 1
+				},
+				{
+					"slug": "20260604",
+					"type": "field-notes",
+					"date": "20260604",
+					"count": 4
+				},
+				{
+					"slug": "20260605",
+					"type": "field-notes",
+					"date": "20260605",
+					"count": 1
+				},
+				{
+					"slug": "20260606",
+					"type": "field-notes",
+					"date": "20260606",
+					"count": 1
+				},
+				{
+					"slug": "20260607",
+					"type": "field-notes",
+					"date": "20260607",
+					"count": 6
+				},
+				{
+					"slug": "20260610",
+					"type": "field-notes",
+					"date": "20260610",
+					"count": 2
+				},
+				{
+					"slug": "20260613",
+					"type": "field-notes",
+					"date": "20260613",
+					"count": 1
+				},
+				{
+					"slug": "20260614",
+					"type": "field-notes",
+					"date": "20260614",
+					"count": 1
+				}
+			]
+		},
+		{
+			"term": "Focus 21",
+			"patterns": [
+				"/\\bfocus[\\s-]*21\\b/i",
+				"/\\bF[\\s-]?21\\b/"
+			],
+			"total": 57,
+			"entries": 20,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"F21": 39,
+				"Focus 21": 18
+			},
+			"byMonth": [
+				7,
+				0,
+				5,
+				7,
+				0,
+				31,
+				2,
+				0,
+				1,
+				0,
+				4,
+				0
+			],
+			"entriesByMonth": [
+				4,
+				0,
+				1,
+				2,
+				0,
+				10,
+				1,
+				0,
+				1,
+				0,
+				1,
+				0
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 2
+				},
+				{
+					"slug": "20260109",
+					"type": "essays",
+					"date": "20260109",
+					"count": 1
+				},
+				{
+					"slug": "20260111",
+					"type": "field-notes",
+					"date": "20260111",
+					"count": 1
+				},
+				{
+					"slug": "20260118",
+					"type": "field-notes",
+					"date": "20260118",
+					"count": 3
+				},
+				{
+					"slug": "20260313",
+					"type": "field-notes",
+					"date": "20260313",
+					"count": 5
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 6
+				},
+				{
+					"slug": "20260419",
+					"type": "field-notes",
+					"date": "20260419",
+					"count": 1
+				},
+				{
+					"slug": "20260604",
+					"type": "field-notes",
+					"date": "20260604",
+					"count": 1
+				},
+				{
+					"slug": "20260605",
+					"type": "field-notes",
+					"date": "20260605",
+					"count": 8
+				},
+				{
+					"slug": "20260606",
+					"type": "field-notes",
+					"date": "20260606",
+					"count": 4
+				},
+				{
+					"slug": "20260607",
+					"type": "field-notes",
+					"date": "20260607",
+					"count": 9
+				},
+				{
+					"slug": "20260612",
+					"type": "field-notes",
+					"date": "20260612",
+					"count": 3
+				},
+				{
+					"slug": "20260614",
+					"type": "field-notes",
+					"date": "20260614",
+					"count": 1
+				},
+				{
+					"slug": "20260617",
+					"type": "field-notes",
+					"date": "20260617",
+					"count": 1
+				},
+				{
+					"slug": "20260619",
+					"type": "field-notes",
+					"date": "20260619",
+					"count": 1
+				},
+				{
+					"slug": "20260621",
+					"type": "field-notes",
+					"date": "20260621",
+					"count": 1
+				},
+				{
+					"slug": "20260627",
+					"type": "field-notes",
+					"date": "20260627",
+					"count": 2
+				},
+				{
+					"slug": "20260703",
+					"type": "field-notes",
+					"date": "20260703",
+					"count": 2
+				},
+				{
+					"slug": "20260923",
+					"type": "field-notes",
+					"date": "20260923",
+					"count": 1
+				},
+				{
+					"slug": "20261130",
+					"type": "field-notes",
+					"date": "20261130",
+					"count": 4
+				}
+			]
+		},
+		{
+			"term": "Locale 1",
+			"patterns": [
+				"/\\blocale[\\s-]*(1|I|one)\\b/i"
+			],
+			"total": 48,
+			"entries": 11,
+			"first": {
+				"date": "20260607",
+				"slug": "20260607",
+				"type": "field-notes"
+			},
+			"forms": {
+				"Locale 1": 45,
+				"Locale I": 3
+			},
+			"byMonth": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				1,
+				0,
+				0,
+				0,
+				11,
+				33,
+				3
+			],
+			"entriesByMonth": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				1,
+				0,
+				0,
+				0,
+				4,
+				5,
+				1
+			],
+			"byEntry": [
+				{
+					"slug": "20260607",
+					"type": "field-notes",
+					"date": "20260607",
+					"count": 1
+				},
+				{
+					"slug": "20261014",
+					"type": "field-notes",
+					"date": "20261014",
+					"count": 4
+				},
+				{
+					"slug": "20261018",
+					"type": "field-notes",
+					"date": "20261018",
+					"count": 1
+				},
+				{
+					"slug": "20261019",
+					"type": "field-notes",
+					"date": "20261019",
+					"count": 2
+				},
+				{
+					"slug": "20261025",
+					"type": "field-notes",
+					"date": "20261025",
+					"count": 4
+				},
+				{
+					"slug": "20261101",
+					"type": "field-notes",
+					"date": "20261101",
+					"count": 3
+				},
+				{
+					"slug": "20261105",
+					"type": "field-notes",
+					"date": "20261105",
+					"count": 4
+				},
+				{
+					"slug": "20261116",
+					"type": "field-notes",
+					"date": "20261115",
+					"count": 14
+				},
+				{
+					"slug": "20261119",
+					"type": "field-notes",
+					"date": "20261119",
+					"count": 3
+				},
+				{
+					"slug": "20261130",
+					"type": "field-notes",
+					"date": "20261130",
+					"count": 9
+				},
+				{
+					"slug": "20261210",
+					"type": "field-notes",
+					"date": "20261210",
+					"count": 3
+				}
+			]
+		},
+		{
+			"term": "Locale 2",
+			"patterns": [
+				"/\\blocale[\\s-]*(2|II|two)\\b/i"
+			],
+			"total": 15,
+			"entries": 9,
+			"first": {
+				"date": "20261014",
+				"slug": "20261014",
+				"type": "field-notes"
+			},
+			"forms": {
+				"Locale 2": 15
+			},
+			"byMonth": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				2,
+				11,
+				2
+			],
+			"entriesByMonth": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				2,
+				6,
+				1
+			],
+			"byEntry": [
+				{
+					"slug": "20261014",
+					"type": "field-notes",
+					"date": "20261014",
+					"count": 1
+				},
+				{
+					"slug": "20261025",
+					"type": "field-notes",
+					"date": "20261025",
+					"count": 1
+				},
+				{
+					"slug": "20261101",
+					"type": "field-notes",
+					"date": "20261101",
+					"count": 1
+				},
+				{
+					"slug": "20261105",
+					"type": "field-notes",
+					"date": "20261105",
+					"count": 2
+				},
+				{
+					"slug": "20261108",
+					"type": "field-notes",
+					"date": "20261108",
+					"count": 1
+				},
+				{
+					"slug": "20261116",
+					"type": "field-notes",
+					"date": "20261115",
+					"count": 1
+				},
+				{
+					"slug": "20261119",
+					"type": "field-notes",
+					"date": "20261119",
+					"count": 1
+				},
+				{
+					"slug": "20261130",
+					"type": "field-notes",
+					"date": "20261130",
+					"count": 5
+				},
+				{
+					"slug": "20261210",
+					"type": "field-notes",
+					"date": "20261210",
+					"count": 2
+				}
+			]
+		},
+		{
+			"term": "projection / out of body",
+			"note": "Counts \"projection(s)\", \"out of (the) body\" and \"OBE\". Not counted: \"project\", \"projected\", \"projecting\", which are mostly the everyday words.",
+			"patterns": [
+				"/\\bprojections?\\b/i",
+				"/\\bout[\\s-]of[\\s-](the[\\s-])?body\\b/i",
+				"/\\bO?OBEs?\\b/"
+			],
+			"total": 156,
+			"entries": 66,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"projection": 95,
+				"projections": 16,
+				"out of body": 15,
+				"Projection": 12,
+				"Out Of The Body": 7,
+				"OBE": 4,
+				"out of the body": 3,
+				"Out of the Body": 2,
+				"out-of-body": 2
+			},
+			"byMonth": [
+				28,
+				15,
+				11,
+				15,
+				19,
+				5,
+				21,
+				6,
+				8,
+				10,
+				14,
+				4
+			],
+			"entriesByMonth": [
+				7,
+				4,
+				3,
+				6,
+				8,
+				4,
+				10,
+				5,
+				5,
+				5,
+				7,
+				2
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 5
+				},
+				{
+					"slug": "20260109",
+					"type": "essays",
+					"date": "20260109",
+					"count": 3
+				},
+				{
+					"slug": "20260111",
+					"type": "field-notes",
+					"date": "20260111",
+					"count": 3
+				},
+				{
+					"slug": "20260115",
+					"type": "essays",
+					"date": "20260115",
+					"count": 1
+				},
+				{
+					"slug": "20260118",
+					"type": "field-notes",
+					"date": "20260118",
+					"count": 1
+				},
+				{
+					"slug": "20260125",
+					"type": "field-notes",
+					"date": "20260125",
+					"count": 6
+				},
+				{
+					"slug": "20260124",
+					"type": "essays",
+					"date": "20260129",
+					"count": 9
+				},
+				{
+					"slug": "20260201",
+					"type": "field-notes",
+					"date": "20260201",
+					"count": 6
+				},
+				{
+					"slug": "20260208",
+					"type": "field-notes",
+					"date": "20260208",
+					"count": 6
+				},
+				{
+					"slug": "20260215",
+					"type": "field-notes",
+					"date": "20260215",
+					"count": 2
+				},
+				{
+					"slug": "20260222",
+					"type": "field-notes",
+					"date": "20260222",
+					"count": 1
+				},
+				{
+					"slug": "20260301",
+					"type": "field-notes",
+					"date": "20260301",
+					"count": 2
+				},
+				{
+					"slug": "20260304",
+					"type": "field-notes",
+					"date": "20260304",
+					"count": 3
+				},
+				{
+					"slug": "20260306",
+					"type": "field-notes",
+					"date": "20260306",
+					"count": 6
+				},
+				{
+					"slug": "20260401",
+					"type": "field-notes",
+					"date": "20260401",
+					"count": 7
+				},
+				{
+					"slug": "20260402",
+					"type": "field-notes",
+					"date": "20260402",
+					"count": 1
+				},
+				{
+					"slug": "20260403",
+					"type": "field-notes",
+					"date": "20260403",
+					"count": 1
+				},
+				{
+					"slug": "20260404",
+					"type": "field-notes",
+					"date": "20260404",
+					"count": 1
+				},
+				{
+					"slug": "20260408",
+					"type": "field-notes",
+					"date": "20260408",
+					"count": 1
+				},
+				{
+					"slug": "20260411",
+					"type": "field-notes",
+					"date": "20260411",
+					"count": 4
+				},
+				{
+					"slug": "20260508",
+					"type": "field-notes",
+					"date": "20260508",
+					"count": 10
+				},
+				{
+					"slug": "20260510",
+					"type": "field-notes",
+					"date": "20260510",
+					"count": 2
+				},
+				{
+					"slug": "20260513",
+					"type": "field-notes",
+					"date": "20260513",
+					"count": 1
+				},
+				{
+					"slug": "20260515",
+					"type": "field-notes",
+					"date": "20260515",
+					"count": 1
+				},
+				{
+					"slug": "20260516",
+					"type": "field-notes",
+					"date": "20260516",
+					"count": 1
+				},
+				{
+					"slug": "20260517",
+					"type": "field-notes",
+					"date": "20260517",
+					"count": 1
+				},
+				{
+					"slug": "20260521",
+					"type": "field-notes",
+					"date": "20260521",
+					"count": 1
+				},
+				{
+					"slug": "20260523",
+					"type": "field-notes",
+					"date": "20260523",
+					"count": 2
+				},
+				{
+					"slug": "20260603",
+					"type": "essays",
+					"date": "20260603",
+					"count": 1
+				},
+				{
+					"slug": "20260607",
+					"type": "field-notes",
+					"date": "20260607",
+					"count": 1
+				},
+				{
+					"slug": "20260625",
+					"type": "field-notes",
+					"date": "20260625",
+					"count": 2
+				},
+				{
+					"slug": "20260628",
+					"type": "field-notes",
+					"date": "20260628",
+					"count": 1
+				},
+				{
+					"slug": "20260703",
+					"type": "field-notes",
+					"date": "20260703",
+					"count": 1
+				},
+				{
+					"slug": "20260709",
+					"type": "field-notes",
+					"date": "20260709",
+					"count": 1
+				},
+				{
+					"slug": "20260710",
+					"type": "field-notes",
+					"date": "20260710",
+					"count": 2
+				},
+				{
+					"slug": "20260711",
+					"type": "field-notes",
+					"date": "20260711",
+					"count": 4
+				},
+				{
+					"slug": "20260712",
+					"type": "field-notes",
+					"date": "20260712",
+					"count": 2
+				},
+				{
+					"slug": "20260718",
+					"type": "field-notes",
+					"date": "20260718",
+					"count": 1
+				},
+				{
+					"slug": "20260719",
+					"type": "field-notes",
+					"date": "20260719",
+					"count": 1
+				},
+				{
+					"slug": "20260724",
+					"type": "field-notes",
+					"date": "20260724",
+					"count": 6
+				},
+				{
+					"slug": "20260726",
+					"type": "field-notes",
+					"date": "20260726",
+					"count": 2
+				},
+				{
+					"slug": "20260731",
+					"type": "field-notes",
+					"date": "20260731",
+					"count": 1
+				},
+				{
+					"slug": "20260812",
+					"type": "essays",
+					"date": "20260812",
+					"count": 1
+				},
+				{
+					"slug": "20260815",
+					"type": "field-notes",
+					"date": "20260815",
+					"count": 2
+				},
+				{
+					"slug": "20260816",
+					"type": "field-notes",
+					"date": "20260816",
+					"count": 1
+				},
+				{
+					"slug": "20260821",
+					"type": "field-notes",
+					"date": "20260821",
+					"count": 1
+				},
+				{
+					"slug": "20260823",
+					"type": "field-notes",
+					"date": "20260823",
+					"count": 1
+				},
+				{
+					"slug": "20260913",
+					"type": "field-notes",
+					"date": "20260913",
+					"count": 2
+				},
+				{
+					"slug": "20260916",
+					"type": "field-notes",
+					"date": "20260916",
+					"count": 2
+				},
+				{
+					"slug": "20260921",
+					"type": "field-notes",
+					"date": "20260921",
+					"count": 1
+				},
+				{
+					"slug": "20260923",
+					"type": "field-notes",
+					"date": "20260923",
+					"count": 1
+				},
+				{
+					"slug": "20260925",
+					"type": "field-notes",
+					"date": "20260925",
+					"count": 2
+				},
+				{
+					"slug": "20261014",
+					"type": "field-notes",
+					"date": "20261014",
+					"count": 1
+				},
+				{
+					"slug": "20261018",
+					"type": "field-notes",
+					"date": "20261018",
+					"count": 2
+				},
+				{
+					"slug": "20261019",
+					"type": "field-notes",
+					"date": "20261019",
+					"count": 2
+				},
+				{
+					"slug": "20261025",
+					"type": "field-notes",
+					"date": "20261025",
+					"count": 2
+				},
+				{
+					"slug": "20261026",
+					"type": "field-notes",
+					"date": "20261026",
+					"count": 3
+				},
+				{
+					"slug": "20261101",
+					"type": "field-notes",
+					"date": "20261101",
+					"count": 1
+				},
+				{
+					"slug": "20261105",
+					"type": "field-notes",
+					"date": "20261105",
+					"count": 3
+				},
+				{
+					"slug": "20261108",
+					"type": "field-notes",
+					"date": "20261108",
+					"count": 1
+				},
+				{
+					"slug": "20261116",
+					"type": "field-notes",
+					"date": "20261115",
+					"count": 3
+				},
+				{
+					"slug": "20261119",
+					"type": "field-notes",
+					"date": "20261119",
+					"count": 4
+				},
+				{
+					"slug": "20261126",
+					"type": "field-notes",
+					"date": "20261126",
+					"count": 1
+				},
+				{
+					"slug": "20261130",
+					"type": "field-notes",
+					"date": "20261130",
+					"count": 1
+				},
+				{
+					"slug": "20261210",
+					"type": "field-notes",
+					"date": "20261210",
+					"count": 1
+				},
+				{
+					"slug": "20261214",
+					"type": "field-notes",
+					"date": "20261214",
+					"count": 3
+				}
+			]
+		},
+		{
+			"term": "lucid dream",
+			"note": "Counts every \"lucid\", with or without \"dream\" after it, and \"lucidity\".",
+			"patterns": [
+				"/\\blucid(ity|ly)?(\\s+dream\\w*)?\\b/i"
+			],
+			"total": 141,
+			"entries": 53,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"lucid dream": 52,
+				"lucid": 35,
+				"lucid dreams": 23,
+				"lucidity": 10,
+				"Lucid Dream": 9,
+				"lucid dreaming": 6,
+				"Lucid Dreams": 2,
+				"Lucid dream": 2,
+				"Lucid": 1,
+				"Lucid dreams": 1
+			},
+			"byMonth": [
+				38,
+				14,
+				11,
+				11,
+				21,
+				13,
+				20,
+				5,
+				1,
+				4,
+				2,
+				1
+			],
+			"entriesByMonth": [
+				8,
+				5,
+				7,
+				4,
+				9,
+				4,
+				5,
+				4,
+				1,
+				3,
+				2,
+				1
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 4
+				},
+				{
+					"slug": "20260107",
+					"type": "essays",
+					"date": "20260107",
+					"count": 1
+				},
+				{
+					"slug": "20260109",
+					"type": "essays",
+					"date": "20260109",
+					"count": 4
+				},
+				{
+					"slug": "20260111",
+					"type": "field-notes",
+					"date": "20260111",
+					"count": 6
+				},
+				{
+					"slug": "20260115",
+					"type": "essays",
+					"date": "20260115",
+					"count": 1
+				},
+				{
+					"slug": "20260118",
+					"type": "field-notes",
+					"date": "20260118",
+					"count": 5
+				},
+				{
+					"slug": "20260125",
+					"type": "field-notes",
+					"date": "20260125",
+					"count": 4
+				},
+				{
+					"slug": "20260124",
+					"type": "essays",
+					"date": "20260129",
+					"count": 13
+				},
+				{
+					"slug": "20260201",
+					"type": "field-notes",
+					"date": "20260201",
+					"count": 2
+				},
+				{
+					"slug": "20260208",
+					"type": "field-notes",
+					"date": "20260208",
+					"count": 1
+				},
+				{
+					"slug": "20260215",
+					"type": "field-notes",
+					"date": "20260215",
+					"count": 9
+				},
+				{
+					"slug": "20260219",
+					"type": "art",
+					"date": "20260219",
+					"count": 1
+				},
+				{
+					"slug": "20260222",
+					"type": "field-notes",
+					"date": "20260222",
+					"count": 1
+				},
+				{
+					"slug": "20260301",
+					"type": "field-notes",
+					"date": "20260301",
+					"count": 1
+				},
+				{
+					"slug": "20260306",
+					"type": "field-notes",
+					"date": "20260306",
+					"count": 1
+				},
+				{
+					"slug": "20260307",
+					"type": "field-notes",
+					"date": "20260307",
+					"count": 2
+				},
+				{
+					"slug": "20260315",
+					"type": "field-notes",
+					"date": "20260315",
+					"count": 4
+				},
+				{
+					"slug": "20260319",
+					"type": "field-notes",
+					"date": "20260319",
+					"count": 1
+				},
+				{
+					"slug": "20260321",
+					"type": "field-notes",
+					"date": "20260321",
+					"count": 1
+				},
+				{
+					"slug": "20260328",
+					"type": "field-notes",
+					"date": "20260328",
+					"count": 1
+				},
+				{
+					"slug": "20260403",
+					"type": "field-notes",
+					"date": "20260403",
+					"count": 1
+				},
+				{
+					"slug": "20260411",
+					"type": "field-notes",
+					"date": "20260411",
+					"count": 7
+				},
+				{
+					"slug": "20260417",
+					"type": "field-notes",
+					"date": "20260417",
+					"count": 1
+				},
+				{
+					"slug": "20260428",
+					"type": "field-notes",
+					"date": "20260428",
+					"count": 2
+				},
+				{
+					"slug": "20260503",
+					"type": "field-notes",
+					"date": "20260503",
+					"count": 1
+				},
+				{
+					"slug": "20260508",
+					"type": "field-notes",
+					"date": "20260508",
+					"count": 8
+				},
+				{
+					"slug": "20260510",
+					"type": "field-notes",
+					"date": "20260510",
+					"count": 2
+				},
+				{
+					"slug": "20260513",
+					"type": "field-notes",
+					"date": "20260513",
+					"count": 2
+				},
+				{
+					"slug": "20260515",
+					"type": "field-notes",
+					"date": "20260515",
+					"count": 1
+				},
+				{
+					"slug": "20260516",
+					"type": "field-notes",
+					"date": "20260516",
+					"count": 3
+				},
+				{
+					"slug": "20260517",
+					"type": "field-notes",
+					"date": "20260517",
+					"count": 1
+				},
+				{
+					"slug": "20260523",
+					"type": "field-notes",
+					"date": "20260523",
+					"count": 2
+				},
+				{
+					"slug": "20260524",
+					"type": "field-notes",
+					"date": "20260524",
+					"count": 1
+				},
+				{
+					"slug": "20260603",
+					"type": "essays",
+					"date": "20260603",
+					"count": 1
+				},
+				{
+					"slug": "20260626",
+					"type": "field-notes",
+					"date": "20260626",
+					"count": 1
+				},
+				{
+					"slug": "20260627",
+					"type": "field-notes",
+					"date": "20260627",
+					"count": 3
+				},
+				{
+					"slug": "20260628",
+					"type": "field-notes",
+					"date": "20260628",
+					"count": 8
+				},
+				{
+					"slug": "20260703",
+					"type": "field-notes",
+					"date": "20260703",
+					"count": 9
+				},
+				{
+					"slug": "20260710",
+					"type": "field-notes",
+					"date": "20260710",
+					"count": 3
+				},
+				{
+					"slug": "20260718",
+					"type": "field-notes",
+					"date": "20260718",
+					"count": 1
+				},
+				{
+					"slug": "20260729",
+					"type": "essays",
+					"date": "20260729",
+					"count": 1
+				},
+				{
+					"slug": "20260731",
+					"type": "field-notes",
+					"date": "20260731",
+					"count": 6
+				},
+				{
+					"slug": "20260802",
+					"type": "field-notes",
+					"date": "20260802",
+					"count": 1
+				},
+				{
+					"slug": "20260812",
+					"type": "essays",
+					"date": "20260812",
+					"count": 1
+				},
+				{
+					"slug": "20260815",
+					"type": "field-notes",
+					"date": "20260815",
+					"count": 1
+				},
+				{
+					"slug": "20260822",
+					"type": "field-notes",
+					"date": "20260822",
+					"count": 2
+				},
+				{
+					"slug": "20260916",
+					"type": "field-notes",
+					"date": "20260916",
+					"count": 1
+				},
+				{
+					"slug": "20261014",
+					"type": "field-notes",
+					"date": "20261014",
+					"count": 1
+				},
+				{
+					"slug": "20261018",
+					"type": "field-notes",
+					"date": "20261018",
+					"count": 1
+				},
+				{
+					"slug": "20261025",
+					"type": "field-notes",
+					"date": "20261025",
+					"count": 2
+				},
+				{
+					"slug": "20261101",
+					"type": "field-notes",
+					"date": "20261101",
+					"count": 1
+				},
+				{
+					"slug": "20261108",
+					"type": "field-notes",
+					"date": "20261108",
+					"count": 1
+				},
+				{
+					"slug": "20261214",
+					"type": "field-notes",
+					"date": "20261214",
+					"count": 1
+				}
+			]
+		},
+		{
+			"term": "Liminal",
+			"patterns": [
+				"/\\bliminal(s|ity)?\\b/i"
+			],
+			"total": 123,
+			"entries": 43,
+			"first": {
+				"date": "20260109",
+				"slug": "20260109",
+				"type": "essays"
+			},
+			"forms": {
+				"Liminal": 92,
+				"Liminals": 17,
+				"liminal": 14
+			},
+			"byMonth": [
+				24,
+				21,
+				20,
+				6,
+				8,
+				15,
+				18,
+				4,
+				0,
+				1,
+				6,
+				0
+			],
+			"entriesByMonth": [
+				5,
+				4,
+				6,
+				3,
+				6,
+				4,
+				7,
+				3,
+				0,
+				1,
+				4,
+				0
+			],
+			"byEntry": [
+				{
+					"slug": "20260109",
+					"type": "essays",
+					"date": "20260109",
+					"count": 15
+				},
+				{
+					"slug": "20260111",
+					"type": "field-notes",
+					"date": "20260111",
+					"count": 3
+				},
+				{
+					"slug": "20260118",
+					"type": "field-notes",
+					"date": "20260118",
+					"count": 3
+				},
+				{
+					"slug": "20260125",
+					"type": "field-notes",
+					"date": "20260125",
+					"count": 1
+				},
+				{
+					"slug": "20260124",
+					"type": "essays",
+					"date": "20260129",
+					"count": 2
+				},
+				{
+					"slug": "20260208",
+					"type": "field-notes",
+					"date": "20260208",
+					"count": 3
+				},
+				{
+					"slug": "20260215",
+					"type": "field-notes",
+					"date": "20260215",
+					"count": 3
+				},
+				{
+					"slug": "20260219",
+					"type": "art",
+					"date": "20260219",
+					"count": 9
+				},
+				{
+					"slug": "20260222",
+					"type": "field-notes",
+					"date": "20260222",
+					"count": 6
+				},
+				{
+					"slug": "20260306",
+					"type": "field-notes",
+					"date": "20260306",
+					"count": 3
+				},
+				{
+					"slug": "20260308",
+					"type": "field-notes",
+					"date": "20260308",
+					"count": 1
+				},
+				{
+					"slug": "20260311",
+					"type": "field-notes",
+					"date": "20260311",
+					"count": 1
+				},
+				{
+					"slug": "20260319",
+					"type": "field-notes",
+					"date": "20260319",
+					"count": 5
+				},
+				{
+					"slug": "20260320",
+					"type": "field-notes",
+					"date": "20260320",
+					"count": 5
+				},
+				{
+					"slug": "20260321",
+					"type": "field-notes",
+					"date": "20260321",
+					"count": 5
+				},
+				{
+					"slug": "20260411",
+					"type": "field-notes",
+					"date": "20260411",
+					"count": 1
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 4
+				},
+				{
+					"slug": "20260419",
+					"type": "field-notes",
+					"date": "20260419",
+					"count": 1
+				},
+				{
+					"slug": "20260508",
+					"type": "field-notes",
+					"date": "20260508",
+					"count": 1
+				},
+				{
+					"slug": "20260516",
+					"type": "field-notes",
+					"date": "20260516",
+					"count": 1
+				},
+				{
+					"slug": "20260517",
+					"type": "field-notes",
+					"date": "20260517",
+					"count": 1
+				},
+				{
+					"slug": "20260520",
+					"type": "field-notes",
+					"date": "20260520",
+					"count": 1
+				},
+				{
+					"slug": "20260523",
+					"type": "field-notes",
+					"date": "20260523",
+					"count": 2
+				},
+				{
+					"slug": "20260524",
+					"type": "field-notes",
+					"date": "20260524",
+					"count": 2
+				},
+				{
+					"slug": "20260625",
+					"type": "field-notes",
+					"date": "20260625",
+					"count": 1
+				},
+				{
+					"slug": "20260626",
+					"type": "field-notes",
+					"date": "20260626",
+					"count": 5
+				},
+				{
+					"slug": "20260627",
+					"type": "field-notes",
+					"date": "20260627",
+					"count": 5
+				},
+				{
+					"slug": "20260628",
+					"type": "field-notes",
+					"date": "20260628",
+					"count": 4
+				},
+				{
+					"slug": "20260703",
+					"type": "field-notes",
+					"date": "20260703",
+					"count": 1
+				},
+				{
+					"slug": "20260710",
+					"type": "field-notes",
+					"date": "20260710",
+					"count": 6
+				},
+				{
+					"slug": "20260712",
+					"type": "field-notes",
+					"date": "20260712",
+					"count": 1
+				},
+				{
+					"slug": "20260717",
+					"type": "field-notes",
+					"date": "20260717",
+					"count": 6
+				},
+				{
+					"slug": "20260718",
+					"type": "field-notes",
+					"date": "20260718",
+					"count": 1
+				},
+				{
+					"slug": "20260719",
+					"type": "field-notes",
+					"date": "20260719",
+					"count": 2
+				},
+				{
+					"slug": "20260729",
+					"type": "essays",
+					"date": "20260729",
+					"count": 1
+				},
+				{
+					"slug": "20260815",
+					"type": "field-notes",
+					"date": "20260815",
+					"count": 1
+				},
+				{
+					"slug": "20260822",
+					"type": "field-notes",
+					"date": "20260822",
+					"count": 2
+				},
+				{
+					"slug": "20260823",
+					"type": "field-notes",
+					"date": "20260823",
+					"count": 1
+				},
+				{
+					"slug": "20261018",
+					"type": "field-notes",
+					"date": "20261018",
+					"count": 1
+				},
+				{
+					"slug": "20261105",
+					"type": "field-notes",
+					"date": "20261105",
+					"count": 2
+				},
+				{
+					"slug": "20261119",
+					"type": "field-notes",
+					"date": "20261119",
+					"count": 1
+				},
+				{
+					"slug": "20261126",
+					"type": "field-notes",
+					"date": "20261126",
+					"count": 1
+				},
+				{
+					"slug": "20261130",
+					"type": "field-notes",
+					"date": "20261130",
+					"count": 2
+				}
+			]
+		},
+		{
+			"term": "torus",
+			"patterns": [
+				"/\\b(torus|toruses|tori|toroid\\w*)\\b/i"
+			],
+			"total": 6,
+			"entries": 5,
+			"first": {
+				"date": "20260418",
+				"slug": "20260418",
+				"type": "field-notes"
+			},
+			"forms": {
+				"torus": 5,
+				"toroidal": 1
+			},
+			"byMonth": [
+				0,
+				0,
+				0,
+				2,
+				1,
+				0,
+				0,
+				0,
+				3,
+				0,
+				0,
+				0
+			],
+			"entriesByMonth": [
+				0,
+				0,
+				0,
+				2,
+				1,
+				0,
+				0,
+				0,
+				2,
+				0,
+				0,
+				0
+			],
+			"byEntry": [
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 1
+				},
+				{
+					"slug": "20260428",
+					"type": "field-notes",
+					"date": "20260428",
+					"count": 1
+				},
+				{
+					"slug": "20260510",
+					"type": "field-notes",
+					"date": "20260510",
+					"count": 1
+				},
+				{
+					"slug": "20260923",
+					"type": "field-notes",
+					"date": "20260923",
+					"count": 1
+				},
+				{
+					"slug": "20260925",
+					"type": "field-notes",
+					"date": "20260925",
+					"count": 2
+				}
+			]
+		},
+		{
+			"term": "instrument",
+			"patterns": [
+				"/\\binstruments?\\b/i"
+			],
+			"total": 72,
+			"entries": 43,
+			"first": {
+				"date": "20260308",
+				"slug": "20260308",
+				"type": "field-notes"
+			},
+			"forms": {
+				"instrument": 69,
+				"instruments": 3
+			},
+			"byMonth": [
+				0,
+				0,
+				2,
+				7,
+				14,
+				7,
+				3,
+				12,
+				18,
+				7,
+				2,
+				0
+			],
+			"entriesByMonth": [
+				0,
+				0,
+				2,
+				5,
+				7,
+				4,
+				2,
+				6,
+				11,
+				5,
+				1,
+				0
+			],
+			"byEntry": [
+				{
+					"slug": "20260308",
+					"type": "field-notes",
+					"date": "20260308",
+					"count": 1
+				},
+				{
+					"slug": "20260328",
+					"type": "essays",
+					"date": "20260328",
+					"count": 1
+				},
+				{
+					"slug": "20260419",
+					"type": "field-notes",
+					"date": "20260419",
+					"count": 1
+				},
+				{
+					"slug": "20260424",
+					"type": "field-notes",
+					"date": "20260424",
+					"count": 1
+				},
+				{
+					"slug": "20260425",
+					"type": "field-notes",
+					"date": "20260425",
+					"count": 2
+				},
+				{
+					"slug": "20260427",
+					"type": "field-notes",
+					"date": "20260427",
+					"count": 1
+				},
+				{
+					"slug": "20260428",
+					"type": "field-notes",
+					"date": "20260428",
+					"count": 2
+				},
+				{
+					"slug": "20260502",
+					"type": "essays",
+					"date": "20260502",
+					"count": 4
+				},
+				{
+					"slug": "20260503",
+					"type": "field-notes",
+					"date": "20260503",
+					"count": 2
+				},
+				{
+					"slug": "20260517",
+					"type": "field-notes",
+					"date": "20260517",
+					"count": 1
+				},
+				{
+					"slug": "20260520",
+					"type": "field-notes",
+					"date": "20260520",
+					"count": 3
+				},
+				{
+					"slug": "20260524",
+					"type": "field-notes",
+					"date": "20260524",
+					"count": 1
+				},
+				{
+					"slug": "20260528",
+					"type": "field-notes",
+					"date": "20260528",
+					"count": 1
+				},
+				{
+					"slug": "20260531",
+					"type": "field-notes",
+					"date": "20260531",
+					"count": 2
+				},
+				{
+					"slug": "20260603",
+					"type": "essays",
+					"date": "20260603",
+					"count": 1
+				},
+				{
+					"slug": "20260614",
+					"type": "field-notes",
+					"date": "20260614",
+					"count": 2
+				},
+				{
+					"slug": "20260618",
+					"type": "field-notes",
+					"date": "20260618",
+					"count": 1
+				},
+				{
+					"slug": "20260621",
+					"type": "field-notes",
+					"date": "20260621",
+					"count": 3
+				},
+				{
+					"slug": "20260722",
+					"type": "essays",
+					"date": "20260722",
+					"count": 1
+				},
+				{
+					"slug": "20260726",
+					"type": "field-notes",
+					"date": "20260726",
+					"count": 2
+				},
+				{
+					"slug": "20260805",
+					"type": "essays",
+					"date": "20260805",
+					"count": 5
+				},
+				{
+					"slug": "20260809",
+					"type": "field-notes",
+					"date": "20260809",
+					"count": 1
+				},
+				{
+					"slug": "20260812",
+					"type": "essays",
+					"date": "20260812",
+					"count": 3
+				},
+				{
+					"slug": "20260816",
+					"type": "field-notes",
+					"date": "20260816",
+					"count": 1
+				},
+				{
+					"slug": "20260826",
+					"type": "field-notes",
+					"date": "20260826",
+					"count": 1
+				},
+				{
+					"slug": "20260828",
+					"type": "field-notes",
+					"date": "20260828",
+					"count": 1
+				},
+				{
+					"slug": "20260902",
+					"type": "field-notes",
+					"date": "20260902",
+					"count": 2
+				},
+				{
+					"slug": "20260906",
+					"type": "field-notes",
+					"date": "20260906",
+					"count": 1
+				},
+				{
+					"slug": "20260907",
+					"type": "field-notes",
+					"date": "20260907",
+					"count": 1
+				},
+				{
+					"slug": "20260909",
+					"type": "field-notes",
+					"date": "20260909",
+					"count": 1
+				},
+				{
+					"slug": "20260914",
+					"type": "field-notes",
+					"date": "20260914",
+					"count": 2
+				},
+				{
+					"slug": "20260916",
+					"type": "field-notes",
+					"date": "20260916",
+					"count": 3
+				},
+				{
+					"slug": "20260923",
+					"type": "field-notes",
+					"date": "20260923",
+					"count": 2
+				},
+				{
+					"slug": "20260925",
+					"type": "field-notes",
+					"date": "20260925",
+					"count": 1
+				},
+				{
+					"slug": "20260927",
+					"type": "field-notes",
+					"date": "20260927",
+					"count": 2
+				},
+				{
+					"slug": "20260928",
+					"type": "field-notes",
+					"date": "20260928",
+					"count": 2
+				},
+				{
+					"slug": "20260930",
+					"type": "field-notes",
+					"date": "20260930",
+					"count": 1
+				},
+				{
+					"slug": "20261018",
+					"type": "field-notes",
+					"date": "20261018",
+					"count": 1
+				},
+				{
+					"slug": "20261019",
+					"type": "field-notes",
+					"date": "20261019",
+					"count": 1
+				},
+				{
+					"slug": "20261023",
+					"type": "field-notes",
+					"date": "20261023",
+					"count": 2
+				},
+				{
+					"slug": "20261026",
+					"type": "field-notes",
+					"date": "20261026",
+					"count": 2
+				},
+				{
+					"slug": "20261028",
+					"type": "field-notes",
+					"date": "20261029",
+					"count": 1
+				},
+				{
+					"slug": "20261112",
+					"type": "field-notes",
+					"date": "20261112",
+					"count": 2
+				}
+			]
+		},
+		{
+			"term": "stillness",
+			"note": "Not counted: \"still\".",
+			"patterns": [
+				"/\\bstillness\\b/i"
+			],
+			"total": 41,
+			"entries": 28,
+			"first": {
+				"date": "20260122",
+				"slug": "20260122",
+				"type": "essays"
+			},
+			"forms": {
+				"stillness": 33,
+				"Stillness": 8
+			},
+			"byMonth": [
+				3,
+				2,
+				8,
+				0,
+				5,
+				3,
+				10,
+				7,
+				0,
+				0,
+				1,
+				2
+			],
+			"entriesByMonth": [
+				3,
+				1,
+				5,
+				0,
+				2,
+				2,
+				6,
+				7,
+				0,
+				0,
+				1,
+				1
+			],
+			"byEntry": [
+				{
+					"slug": "20260122",
+					"type": "essays",
+					"date": "20260122",
+					"count": 1
+				},
+				{
+					"slug": "20260125",
+					"type": "field-notes",
+					"date": "20260125",
+					"count": 1
+				},
+				{
+					"slug": "20260124",
+					"type": "essays",
+					"date": "20260129",
+					"count": 1
+				},
+				{
+					"slug": "20260215",
+					"type": "field-notes",
+					"date": "20260215",
+					"count": 2
+				},
+				{
+					"slug": "20260301",
+					"type": "field-notes",
+					"date": "20260301",
+					"count": 3
+				},
+				{
+					"slug": "20260304",
+					"type": "field-notes",
+					"date": "20260304",
+					"count": 1
+				},
+				{
+					"slug": "20260310",
+					"type": "field-notes",
+					"date": "20260310",
+					"count": 1
+				},
+				{
+					"slug": "20260327",
+					"type": "field-notes",
+					"date": "20260327",
+					"count": 2
+				},
+				{
+					"slug": "20260328",
+					"type": "essays",
+					"date": "20260328",
+					"count": 1
+				},
+				{
+					"slug": "20260528",
+					"type": "field-notes",
+					"date": "20260528",
+					"count": 4
+				},
+				{
+					"slug": "20260531",
+					"type": "field-notes",
+					"date": "20260531",
+					"count": 1
+				},
+				{
+					"slug": "20260606",
+					"type": "field-notes",
+					"date": "20260606",
+					"count": 1
+				},
+				{
+					"slug": "20260625",
+					"type": "field-notes",
+					"date": "20260625",
+					"count": 2
+				},
+				{
+					"slug": "20260702",
+					"type": "field-notes",
+					"date": "20260702",
+					"count": 1
+				},
+				{
+					"slug": "20260709",
+					"type": "field-notes",
+					"date": "20260709",
+					"count": 4
+				},
+				{
+					"slug": "20260710",
+					"type": "field-notes",
+					"date": "20260710",
+					"count": 2
+				},
+				{
+					"slug": "20260711",
+					"type": "field-notes",
+					"date": "20260711",
+					"count": 1
+				},
+				{
+					"slug": "20260717",
+					"type": "field-notes",
+					"date": "20260717",
+					"count": 1
+				},
+				{
+					"slug": "20260729",
+					"type": "essays",
+					"date": "20260729",
+					"count": 1
+				},
+				{
+					"slug": "20260808",
+					"type": "field-notes",
+					"date": "20260808",
+					"count": 1
+				},
+				{
+					"slug": "20260814",
+					"type": "field-notes",
+					"date": "20260814",
+					"count": 1
+				},
+				{
+					"slug": "20260815",
+					"type": "field-notes",
+					"date": "20260815",
+					"count": 1
+				},
+				{
+					"slug": "20260816",
+					"type": "field-notes",
+					"date": "20260816",
+					"count": 1
+				},
+				{
+					"slug": "20260821",
+					"type": "field-notes",
+					"date": "20260821",
+					"count": 1
+				},
+				{
+					"slug": "20260823",
+					"type": "field-notes",
+					"date": "20260823",
+					"count": 1
+				},
+				{
+					"slug": "20260829",
+					"type": "field-notes",
+					"date": "20260829",
+					"count": 1
+				},
+				{
+					"slug": "20261123",
+					"type": "field-notes",
+					"date": "20261123",
+					"count": 1
+				},
+				{
+					"slug": "20261221",
+					"type": "field-notes",
+					"date": "20261221",
+					"count": 2
+				}
+			]
+		},
+		{
+			"term": "vibration",
+			"patterns": [
+				"/\\bvibrat(ions?|ional|ing|e|es|ed)\\b/i"
+			],
+			"total": 64,
+			"entries": 24,
+			"first": {
+				"date": "20260111",
+				"slug": "20260111",
+				"type": "field-notes"
+			},
+			"forms": {
+				"vibrations": 42,
+				"vibration": 10,
+				"vibrating": 5,
+				"Vibrations": 3,
+				"vibrate": 3,
+				"vibrational": 1
+			},
+			"byMonth": [
+				7,
+				4,
+				7,
+				24,
+				3,
+				0,
+				2,
+				4,
+				5,
+				0,
+				3,
+				5
+			],
+			"entriesByMonth": [
+				3,
+				1,
+				2,
+				7,
+				1,
+				0,
+				2,
+				3,
+				2,
+				0,
+				2,
+				1
+			],
+			"byEntry": [
+				{
+					"slug": "20260111",
+					"type": "field-notes",
+					"date": "20260111",
+					"count": 3
+				},
+				{
+					"slug": "20260115",
+					"type": "essays",
+					"date": "20260115",
+					"count": 3
+				},
+				{
+					"slug": "20260118",
+					"type": "field-notes",
+					"date": "20260118",
+					"count": 1
+				},
+				{
+					"slug": "20260222",
+					"type": "field-notes",
+					"date": "20260222",
+					"count": 4
+				},
+				{
+					"slug": "20260304",
+					"type": "field-notes",
+					"date": "20260304",
+					"count": 4
+				},
+				{
+					"slug": "20260307",
+					"type": "field-notes",
+					"date": "20260307",
+					"count": 3
+				},
+				{
+					"slug": "20260401",
+					"type": "field-notes",
+					"date": "20260401",
+					"count": 8
+				},
+				{
+					"slug": "20260402",
+					"type": "field-notes",
+					"date": "20260402",
+					"count": 5
+				},
+				{
+					"slug": "20260403",
+					"type": "field-notes",
+					"date": "20260403",
+					"count": 3
+				},
+				{
+					"slug": "20260404",
+					"type": "field-notes",
+					"date": "20260404",
+					"count": 1
+				},
+				{
+					"slug": "20260408",
+					"type": "field-notes",
+					"date": "20260408",
+					"count": 3
+				},
+				{
+					"slug": "20260411",
+					"type": "field-notes",
+					"date": "20260411",
+					"count": 2
+				},
+				{
+					"slug": "20260417",
+					"type": "field-notes",
+					"date": "20260417",
+					"count": 2
+				},
+				{
+					"slug": "20260521",
+					"type": "field-notes",
+					"date": "20260521",
+					"count": 3
+				},
+				{
+					"slug": "20260710",
+					"type": "field-notes",
+					"date": "20260710",
+					"count": 1
+				},
+				{
+					"slug": "20260711",
+					"type": "field-notes",
+					"date": "20260711",
+					"count": 1
+				},
+				{
+					"slug": "20260802",
+					"type": "field-notes",
+					"date": "20260802",
+					"count": 2
+				},
+				{
+					"slug": "20260826",
+					"type": "field-notes",
+					"date": "20260826",
+					"count": 1
+				},
+				{
+					"slug": "20260828",
+					"type": "field-notes",
+					"date": "20260828",
+					"count": 1
+				},
+				{
+					"slug": "20260923",
+					"type": "field-notes",
+					"date": "20260923",
+					"count": 1
+				},
+				{
+					"slug": "20260925",
+					"type": "field-notes",
+					"date": "20260925",
+					"count": 4
+				},
+				{
+					"slug": "20261116",
+					"type": "field-notes",
+					"date": "20261115",
+					"count": 1
+				},
+				{
+					"slug": "20261119",
+					"type": "field-notes",
+					"date": "20261119",
+					"count": 2
+				},
+				{
+					"slug": "20261210",
+					"type": "field-notes",
+					"date": "20261210",
+					"count": 5
+				}
+			]
+		},
+		{
+			"term": "the inversion",
+			"note": "Counts \"inversion(s)\" and \"invert\", \"inverted\", \"inverting\". Not counted: \"inverse\".",
+			"patterns": [
+				"/\\binversions?\\b/i",
+				"/\\binvert(s|ed|ing)?\\b/i"
+			],
+			"total": 21,
+			"entries": 10,
+			"first": {
+				"date": "20260206",
+				"slug": "20260206",
+				"type": "essays"
+			},
+			"forms": {
+				"inversion": 5,
+				"Inversion": 5,
+				"inverted": 5,
+				"inversions": 4,
+				"inverting": 1,
+				"Invert": 1
+			},
+			"byMonth": [
+				0,
+				4,
+				4,
+				0,
+				0,
+				2,
+				0,
+				1,
+				1,
+				3,
+				0,
+				6
+			],
+			"entriesByMonth": [
+				0,
+				2,
+				2,
+				0,
+				0,
+				1,
+				0,
+				1,
+				1,
+				1,
+				0,
+				2
+			],
+			"byEntry": [
+				{
+					"slug": "20260206",
+					"type": "essays",
+					"date": "20260206",
+					"count": 2
+				},
+				{
+					"slug": "20260211",
+					"type": "art",
+					"date": "20260211",
+					"count": 2
+				},
+				{
+					"slug": "20260327",
+					"type": "field-notes",
+					"date": "20260327",
+					"count": 2
+				},
+				{
+					"slug": "20260328",
+					"type": "essays",
+					"date": "20260328",
+					"count": 2
+				},
+				{
+					"slug": "20260618",
+					"type": "field-notes",
+					"date": "20260618",
+					"count": 2
+				},
+				{
+					"slug": "20260805",
+					"type": "essays",
+					"date": "20260805",
+					"count": 1
+				},
+				{
+					"slug": "20260907",
+					"type": "field-notes",
+					"date": "20260907",
+					"count": 1
+				},
+				{
+					"slug": "20261016",
+					"type": "field-notes",
+					"date": "20261016",
+					"count": 3
+				},
+				{
+					"slug": "20261203",
+					"type": "field-notes",
+					"date": "20261203",
+					"count": 1
+				},
+				{
+					"slug": "20261221",
+					"type": "field-notes",
+					"date": "20261221",
+					"count": 5
+				}
+			]
+		},
+		{
+			"term": "Christ Consciousness",
+			"note": "Not counted: \"Christ\" on its own.",
+			"patterns": [
+				"/\\bchrist[\\s-]*consciousness\\b/i"
+			],
+			"total": 10,
+			"entries": 6,
+			"first": {
+				"date": "20260206",
+				"slug": "20260206",
+				"type": "essays"
+			},
+			"forms": {
+				"Christ Consciousness": 6,
+				"Christ consciousness": 4
+			},
+			"byMonth": [
+				0,
+				2,
+				2,
+				0,
+				0,
+				0,
+				0,
+				1,
+				1,
+				3,
+				0,
+				1
+			],
+			"entriesByMonth": [
+				0,
+				1,
+				1,
+				0,
+				0,
+				0,
+				0,
+				1,
+				1,
+				1,
+				0,
+				1
+			],
+			"byEntry": [
+				{
+					"slug": "20260206",
+					"type": "essays",
+					"date": "20260206",
+					"count": 2
+				},
+				{
+					"slug": "20260328",
+					"type": "essays",
+					"date": "20260328",
+					"count": 2
+				},
+				{
+					"slug": "20260815",
+					"type": "field-notes",
+					"date": "20260815",
+					"count": 1
+				},
+				{
+					"slug": "20260913",
+					"type": "field-notes",
+					"date": "20260913",
+					"count": 1
+				},
+				{
+					"slug": "20261016",
+					"type": "field-notes",
+					"date": "20261016",
+					"count": 3
+				},
+				{
+					"slug": "20261221",
+					"type": "field-notes",
+					"date": "20261221",
+					"count": 1
+				}
+			]
+		},
+		{
+			"term": "Gateway / Monroe",
+			"note": "Counts \"Gateway\" with a capital, \"gateway tapes / program / experience\" in lower case, and \"Monroe\". Not counted: \"gateway\" as an everyday word.",
+			"patterns": [
+				"/\\bGateway\\b/",
+				"/\\bgateway\\s*(tapes|program|experience)\\b/",
+				"/\\bmonroe\\b/i"
+			],
+			"total": 107,
+			"entries": 53,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"Gateway": 75,
+				"Monroe": 30,
+				"gateway tapes": 1,
+				"gatewaytapes": 1
+			},
+			"byMonth": [
+				12,
+				6,
+				1,
+				12,
+				7,
+				25,
+				4,
+				4,
+				2,
+				6,
+				18,
+				10
+			],
+			"entriesByMonth": [
+				6,
+				3,
+				1,
+				9,
+				5,
+				9,
+				4,
+				2,
+				2,
+				3,
+				6,
+				3
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 1
+				},
+				{
+					"slug": "20260109",
+					"type": "essays",
+					"date": "20260109",
+					"count": 1
+				},
+				{
+					"slug": "20260111",
+					"type": "field-notes",
+					"date": "20260111",
+					"count": 1
+				},
+				{
+					"slug": "20260115",
+					"type": "essays",
+					"date": "20260115",
+					"count": 1
+				},
+				{
+					"slug": "20260118",
+					"type": "field-notes",
+					"date": "20260118",
+					"count": 1
+				},
+				{
+					"slug": "20260122",
+					"type": "essays",
+					"date": "20260122",
+					"count": 7
+				},
+				{
+					"slug": "20260201",
+					"type": "field-notes",
+					"date": "20260201",
+					"count": 1
+				},
+				{
+					"slug": "20260215",
+					"type": "field-notes",
+					"date": "20260215",
+					"count": 1
+				},
+				{
+					"slug": "20260222",
+					"type": "field-notes",
+					"date": "20260222",
+					"count": 4
+				},
+				{
+					"slug": "20260314",
+					"type": "field-notes",
+					"date": "20260314",
+					"count": 1
+				},
+				{
+					"slug": "20260401",
+					"type": "field-notes",
+					"date": "20260401",
+					"count": 3
+				},
+				{
+					"slug": "20260402",
+					"type": "field-notes",
+					"date": "20260402",
+					"count": 1
+				},
+				{
+					"slug": "20260403",
+					"type": "field-notes",
+					"date": "20260403",
+					"count": 1
+				},
+				{
+					"slug": "20260404",
+					"type": "field-notes",
+					"date": "20260404",
+					"count": 1
+				},
+				{
+					"slug": "20260405",
+					"type": "field-notes",
+					"date": "20260405",
+					"count": 1
+				},
+				{
+					"slug": "20260411",
+					"type": "field-notes",
+					"date": "20260411",
+					"count": 2
+				},
+				{
+					"slug": "20260415",
+					"type": "field-notes",
+					"date": "20260415",
+					"count": 1
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 1
+				},
+				{
+					"slug": "20260425",
+					"type": "field-notes",
+					"date": "20260425",
+					"count": 1
+				},
+				{
+					"slug": "20260521",
+					"type": "field-notes",
+					"date": "20260521",
+					"count": 1
+				},
+				{
+					"slug": "20260528",
+					"type": "field-notes",
+					"date": "20260528",
+					"count": 2
+				},
+				{
+					"slug": "20260529",
+					"type": "field-notes",
+					"date": "20260529",
+					"count": 1
+				},
+				{
+					"slug": "20260530",
+					"type": "field-notes",
+					"date": "20260530",
+					"count": 1
+				},
+				{
+					"slug": "20260531",
+					"type": "field-notes",
+					"date": "20260531",
+					"count": 2
+				},
+				{
+					"slug": "20260604",
+					"type": "field-notes",
+					"date": "20260604",
+					"count": 4
+				},
+				{
+					"slug": "20260605",
+					"type": "field-notes",
+					"date": "20260605",
+					"count": 2
+				},
+				{
+					"slug": "20260607",
+					"type": "field-notes",
+					"date": "20260607",
+					"count": 10
+				},
+				{
+					"slug": "20260612",
+					"type": "field-notes",
+					"date": "20260612",
+					"count": 1
+				},
+				{
+					"slug": "20260618",
+					"type": "field-notes",
+					"date": "20260618",
+					"count": 1
+				},
+				{
+					"slug": "20260619",
+					"type": "field-notes",
+					"date": "20260619",
+					"count": 4
+				},
+				{
+					"slug": "20260625",
+					"type": "field-notes",
+					"date": "20260625",
+					"count": 1
+				},
+				{
+					"slug": "20260626",
+					"type": "field-notes",
+					"date": "20260626",
+					"count": 1
+				},
+				{
+					"slug": "20260628",
+					"type": "field-notes",
+					"date": "20260628",
+					"count": 1
+				},
+				{
+					"slug": "20260709",
+					"type": "field-notes",
+					"date": "20260709",
+					"count": 1
+				},
+				{
+					"slug": "20260719",
+					"type": "field-notes",
+					"date": "20260719",
+					"count": 1
+				},
+				{
+					"slug": "20260724",
+					"type": "field-notes",
+					"date": "20260724",
+					"count": 1
+				},
+				{
+					"slug": "20260726",
+					"type": "field-notes",
+					"date": "20260726",
+					"count": 1
+				},
+				{
+					"slug": "20260808",
+					"type": "field-notes",
+					"date": "20260808",
+					"count": 2
+				},
+				{
+					"slug": "20260821",
+					"type": "field-notes",
+					"date": "20260821",
+					"count": 2
+				},
+				{
+					"slug": "20260906",
+					"type": "field-notes",
+					"date": "20260906",
+					"count": 1
+				},
+				{
+					"slug": "20260925",
+					"type": "field-notes",
+					"date": "20260925",
+					"count": 1
+				},
+				{
+					"slug": "20261014",
+					"type": "field-notes",
+					"date": "20261014",
+					"count": 1
+				},
+				{
+					"slug": "20261018",
+					"type": "field-notes",
+					"date": "20261018",
+					"count": 2
+				},
+				{
+					"slug": "20261025",
+					"type": "field-notes",
+					"date": "20261025",
+					"count": 3
+				},
+				{
+					"slug": "20261101",
+					"type": "field-notes",
+					"date": "20261101",
+					"count": 1
+				},
+				{
+					"slug": "20261105",
+					"type": "field-notes",
+					"date": "20261105",
+					"count": 1
+				},
+				{
+					"slug": "20261116",
+					"type": "field-notes",
+					"date": "20261115",
+					"count": 5
+				},
+				{
+					"slug": "20261119",
+					"type": "field-notes",
+					"date": "20261119",
+					"count": 5
+				},
+				{
+					"slug": "20261123",
+					"type": "field-notes",
+					"date": "20261123",
+					"count": 2
+				},
+				{
+					"slug": "20261130",
+					"type": "field-notes",
+					"date": "20261130",
+					"count": 4
+				},
+				{
+					"slug": "20261203",
+					"type": "field-notes",
+					"date": "20261203",
+					"count": 1
+				},
+				{
+					"slug": "20261210",
+					"type": "field-notes",
+					"date": "20261210",
+					"count": 5
+				},
+				{
+					"slug": "20261217",
+					"type": "field-notes",
+					"date": "20261217",
+					"count": 4
+				}
+			]
+		},
+		{
+			"term": "Mercury retrograde",
+			"note": "Counts \"Mercury retrograde\" and \"retrograde\" on its own. Not counted: \"Mercury\" on its own.",
+			"patterns": [
+				"/\\bmercury\\s+retrograde\\b/i",
+				"/(?<!mercury\\s)\\bretrograde\\b/i"
+			],
+			"total": 31,
+			"entries": 24,
+			"first": {
+				"date": "20260301",
+				"slug": "20260301",
+				"type": "field-notes"
+			},
+			"forms": {
+				"Mercury Retrograde": 28,
+				"Mercury retrograde": 2,
+				"Retrograde": 1
+			},
+			"byMonth": [
+				0,
+				0,
+				27,
+				2,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				1,
+				1
+			],
+			"entriesByMonth": [
+				0,
+				0,
+				20,
+				2,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				1,
+				1
+			],
+			"byEntry": [
+				{
+					"slug": "20260301",
+					"type": "field-notes",
+					"date": "20260301",
+					"count": 5
+				},
+				{
+					"slug": "20260302",
+					"type": "field-notes",
+					"date": "20260302",
+					"count": 1
+				},
+				{
+					"slug": "20260303",
+					"type": "field-notes",
+					"date": "20260303",
+					"count": 1
+				},
+				{
+					"slug": "20260304",
+					"type": "field-notes",
+					"date": "20260304",
+					"count": 1
+				},
+				{
+					"slug": "20260305",
+					"type": "field-notes",
+					"date": "20260305",
+					"count": 3
+				},
+				{
+					"slug": "20260306",
+					"type": "field-notes",
+					"date": "20260306",
+					"count": 1
+				},
+				{
+					"slug": "20260307",
+					"type": "field-notes",
+					"date": "20260307",
+					"count": 1
+				},
+				{
+					"slug": "20260308",
+					"type": "field-notes",
+					"date": "20260308",
+					"count": 2
+				},
+				{
+					"slug": "20260309",
+					"type": "field-notes",
+					"date": "20260309",
+					"count": 1
+				},
+				{
+					"slug": "20260310",
+					"type": "field-notes",
+					"date": "20260310",
+					"count": 1
+				},
+				{
+					"slug": "20260311",
+					"type": "field-notes",
+					"date": "20260311",
+					"count": 1
+				},
+				{
+					"slug": "20260312",
+					"type": "field-notes",
+					"date": "20260312",
+					"count": 1
+				},
+				{
+					"slug": "20260313",
+					"type": "field-notes",
+					"date": "20260313",
+					"count": 1
+				},
+				{
+					"slug": "20260314",
+					"type": "field-notes",
+					"date": "20260314",
+					"count": 1
+				},
+				{
+					"slug": "20260315",
+					"type": "field-notes",
+					"date": "20260315",
+					"count": 1
+				},
+				{
+					"slug": "20260316",
+					"type": "field-notes",
+					"date": "20260316",
+					"count": 1
+				},
+				{
+					"slug": "20260317",
+					"type": "field-notes",
+					"date": "20260317",
+					"count": 1
+				},
+				{
+					"slug": "20260318",
+					"type": "field-notes",
+					"date": "20260318",
+					"count": 1
+				},
+				{
+					"slug": "20260319",
+					"type": "field-notes",
+					"date": "20260319",
+					"count": 1
+				},
+				{
+					"slug": "20260320",
+					"type": "field-notes",
+					"date": "20260320",
+					"count": 1
+				},
+				{
+					"slug": "20260412",
+					"type": "field-notes",
+					"date": "20260412",
+					"count": 1
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 1
+				},
+				{
+					"slug": "20261126",
+					"type": "field-notes",
+					"date": "20261126",
+					"count": 1
+				},
+				{
+					"slug": "20261210",
+					"type": "field-notes",
+					"date": "20261210",
+					"count": 1
+				}
+			]
+		},
+		{
+			"term": "Blackwater Tower",
+			"note": "Not counted: \"black water\" as two words.",
+			"patterns": [
+				"/\\bblackwater(\\s+tower)?\\b/i"
+			],
+			"total": 13,
+			"entries": 9,
+			"first": {
+				"date": "20260412",
+				"slug": "20260412",
+				"type": "field-notes"
+			},
+			"forms": {
+				"Blackwater Tower": 11,
+				"blackwater tower": 2
+			},
+			"byMonth": [
+				0,
+				0,
+				0,
+				10,
+				1,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				2
+			],
+			"entriesByMonth": [
+				0,
+				0,
+				0,
+				6,
+				1,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				2
+			],
+			"byEntry": [
+				{
+					"slug": "20260412",
+					"type": "field-notes",
+					"date": "20260412",
+					"count": 2
+				},
+				{
+					"slug": "20260413",
+					"type": "field-notes",
+					"date": "20260413",
+					"count": 1
+				},
+				{
+					"slug": "20260417",
+					"type": "field-notes",
+					"date": "20260417",
+					"count": 1
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 1
+				},
+				{
+					"slug": "20260426",
+					"type": "field-notes",
+					"date": "20260426",
+					"count": 3
+				},
+				{
+					"slug": "20260428",
+					"type": "field-notes",
+					"date": "20260428",
+					"count": 2
+				},
+				{
+					"slug": "20260503",
+					"type": "field-notes",
+					"date": "20260503",
+					"count": 1
+				},
+				{
+					"slug": "20261217",
+					"type": "field-notes",
+					"date": "20261217",
+					"count": 1
+				},
+				{
+					"slug": "20261228",
+					"type": "field-notes",
+					"date": "20261228",
+					"count": 1
+				}
+			]
+		},
+		{
+			"term": "Selene",
+			"patterns": [
+				"/\\bselene\\b/i"
+			],
+			"total": 7,
+			"entries": 2,
+			"first": {
+				"date": "20261126",
+				"slug": "20261126",
+				"type": "field-notes"
+			},
+			"forms": {
+				"Selene": 7
+			},
+			"byMonth": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				7,
+				0
+			],
+			"entriesByMonth": [
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				2,
+				0
+			],
+			"byEntry": [
+				{
+					"slug": "20261126",
+					"type": "field-notes",
+					"date": "20261126",
+					"count": 4
+				},
+				{
+					"slug": "20261130",
+					"type": "field-notes",
+					"date": "20261130",
+					"count": 3
+				}
+			]
+		},
+		{
+			"term": "Belief",
+			"note": "An everyday word: this is every use, not only the ledger term.",
+			"patterns": [
+				"/\\bbeliefs?\\b/i"
+			],
+			"total": 94,
+			"entries": 31,
+			"first": {
+				"date": "20260115",
+				"slug": "20260115",
+				"type": "essays"
+			},
+			"forms": {
+				"belief": 67,
+				"Belief": 14,
+				"beliefs": 13
+			},
+			"byMonth": [
+				1,
+				4,
+				8,
+				4,
+				28,
+				19,
+				1,
+				5,
+				2,
+				10,
+				6,
+				6
+			],
+			"entriesByMonth": [
+				1,
+				3,
+				3,
+				2,
+				3,
+				3,
+				1,
+				3,
+				1,
+				5,
+				3,
+				3
+			],
+			"byEntry": [
+				{
+					"slug": "20260115",
+					"type": "essays",
+					"date": "20260115",
+					"count": 1
+				},
+				{
+					"slug": "20260201",
+					"type": "field-notes",
+					"date": "20260201",
+					"count": 2
+				},
+				{
+					"slug": "20260124",
+					"type": "art",
+					"date": "20260204",
+					"count": 1
+				},
+				{
+					"slug": "20260226",
+					"type": "art",
+					"date": "20260226",
+					"count": 1
+				},
+				{
+					"slug": "20260310",
+					"type": "field-notes",
+					"date": "20260310",
+					"count": 2
+				},
+				{
+					"slug": "20260320",
+					"type": "field-notes",
+					"date": "20260320",
+					"count": 5
+				},
+				{
+					"slug": "20260328",
+					"type": "essays",
+					"date": "20260328",
+					"count": 1
+				},
+				{
+					"slug": "20260411",
+					"type": "field-notes",
+					"date": "20260411",
+					"count": 3
+				},
+				{
+					"slug": "20260426",
+					"type": "field-notes",
+					"date": "20260426",
+					"count": 1
+				},
+				{
+					"slug": "20260502",
+					"type": "essays",
+					"date": "20260502",
+					"count": 24
+				},
+				{
+					"slug": "20260503",
+					"type": "field-notes",
+					"date": "20260503",
+					"count": 2
+				},
+				{
+					"slug": "20260523",
+					"type": "field-notes",
+					"date": "20260523",
+					"count": 2
+				},
+				{
+					"slug": "20260618",
+					"type": "field-notes",
+					"date": "20260618",
+					"count": 8
+				},
+				{
+					"slug": "20260621",
+					"type": "field-notes",
+					"date": "20260621",
+					"count": 8
+				},
+				{
+					"slug": "20260625",
+					"type": "field-notes",
+					"date": "20260625",
+					"count": 3
+				},
+				{
+					"slug": "20260722",
+					"type": "essays",
+					"date": "20260722",
+					"count": 1
+				},
+				{
+					"slug": "20260805",
+					"type": "essays",
+					"date": "20260805",
+					"count": 1
+				},
+				{
+					"slug": "20260812",
+					"type": "essays",
+					"date": "20260812",
+					"count": 2
+				},
+				{
+					"slug": "20260826",
+					"type": "field-notes",
+					"date": "20260826",
+					"count": 2
+				},
+				{
+					"slug": "20260902",
+					"type": "field-notes",
+					"date": "20260902",
+					"count": 2
+				},
+				{
+					"slug": "20261007",
+					"type": "field-notes",
+					"date": "20261007",
+					"count": 4
+				},
+				{
+					"slug": "20261009",
+					"type": "field-notes",
+					"date": "20261009",
+					"count": 3
+				},
+				{
+					"slug": "20261011",
+					"type": "field-notes",
+					"date": "20261011",
+					"count": 1
+				},
+				{
+					"slug": "20261012",
+					"type": "field-notes",
+					"date": "20261012",
+					"count": 1
+				},
+				{
+					"slug": "20261023",
+					"type": "field-notes",
+					"date": "20261023",
+					"count": 1
+				},
+				{
+					"slug": "20261101",
+					"type": "field-notes",
+					"date": "20261101",
+					"count": 1
+				},
+				{
+					"slug": "20261116",
+					"type": "field-notes",
+					"date": "20261115",
+					"count": 2
+				},
+				{
+					"slug": "20261126",
+					"type": "field-notes",
+					"date": "20261126",
+					"count": 3
+				},
+				{
+					"slug": "20261203",
+					"type": "field-notes",
+					"date": "20261203",
+					"count": 2
+				},
+				{
+					"slug": "20261217",
+					"type": "field-notes",
+					"date": "20261217",
+					"count": 3
+				},
+				{
+					"slug": "20261228",
+					"type": "field-notes",
+					"date": "20261228",
+					"count": 1
+				}
+			]
+		},
+		{
+			"term": "Experience",
+			"note": "An everyday word: this is every use of the noun or verb \"experience(s)\", not only the ledger term. \"Gateway Experience\" is left to Gateway / Monroe.",
+			"patterns": [
+				"/(?<!gateway\\s)\\bexperiences?\\b/i"
+			],
+			"total": 262,
+			"entries": 109,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"experience": 220,
+				"experiences": 38,
+				"Experience": 4
+			},
+			"byMonth": [
+				32,
+				31,
+				26,
+				19,
+				30,
+				35,
+				20,
+				16,
+				10,
+				11,
+				13,
+				19
+			],
+			"entriesByMonth": [
+				9,
+				7,
+				12,
+				13,
+				10,
+				13,
+				11,
+				8,
+				6,
+				7,
+				7,
+				6
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 7
+				},
+				{
+					"slug": "20260109",
+					"type": "essays",
+					"date": "20260109",
+					"count": 7
+				},
+				{
+					"slug": "20260111",
+					"type": "field-notes",
+					"date": "20260111",
+					"count": 3
+				},
+				{
+					"slug": "20260115",
+					"type": "essays",
+					"date": "20260115",
+					"count": 2
+				},
+				{
+					"slug": "20260118",
+					"type": "field-notes",
+					"date": "20260118",
+					"count": 4
+				},
+				{
+					"slug": "20260122",
+					"type": "essays",
+					"date": "20260122",
+					"count": 1
+				},
+				{
+					"slug": "20260117",
+					"type": "art",
+					"date": "20260124",
+					"count": 2
+				},
+				{
+					"slug": "20260125",
+					"type": "field-notes",
+					"date": "20260125",
+					"count": 4
+				},
+				{
+					"slug": "20260124",
+					"type": "essays",
+					"date": "20260129",
+					"count": 2
+				},
+				{
+					"slug": "20260201",
+					"type": "field-notes",
+					"date": "20260201",
+					"count": 1
+				},
+				{
+					"slug": "20260206",
+					"type": "essays",
+					"date": "20260206",
+					"count": 1
+				},
+				{
+					"slug": "20260208",
+					"type": "field-notes",
+					"date": "20260208",
+					"count": 5
+				},
+				{
+					"slug": "20260215",
+					"type": "field-notes",
+					"date": "20260215",
+					"count": 9
+				},
+				{
+					"slug": "20260219",
+					"type": "art",
+					"date": "20260219",
+					"count": 3
+				},
+				{
+					"slug": "20260222",
+					"type": "field-notes",
+					"date": "20260222",
+					"count": 6
+				},
+				{
+					"slug": "20260226",
+					"type": "art",
+					"date": "20260226",
+					"count": 6
+				},
+				{
+					"slug": "20260301",
+					"type": "field-notes",
+					"date": "20260301",
+					"count": 2
+				},
+				{
+					"slug": "20260302",
+					"type": "field-notes",
+					"date": "20260302",
+					"count": 1
+				},
+				{
+					"slug": "20260303",
+					"type": "field-notes",
+					"date": "20260303",
+					"count": 1
+				},
+				{
+					"slug": "20260306",
+					"type": "field-notes",
+					"date": "20260306",
+					"count": 3
+				},
+				{
+					"slug": "20260307",
+					"type": "field-notes",
+					"date": "20260307",
+					"count": 3
+				},
+				{
+					"slug": "20260308",
+					"type": "field-notes",
+					"date": "20260308",
+					"count": 1
+				},
+				{
+					"slug": "20260311",
+					"type": "field-notes",
+					"date": "20260311",
+					"count": 1
+				},
+				{
+					"slug": "20260315",
+					"type": "field-notes",
+					"date": "20260315",
+					"count": 3
+				},
+				{
+					"slug": "20260319",
+					"type": "field-notes",
+					"date": "20260319",
+					"count": 1
+				},
+				{
+					"slug": "20260320",
+					"type": "field-notes",
+					"date": "20260320",
+					"count": 3
+				},
+				{
+					"slug": "20260321",
+					"type": "field-notes",
+					"date": "20260321",
+					"count": 5
+				},
+				{
+					"slug": "20260328",
+					"type": "essays",
+					"date": "20260328",
+					"count": 2
+				},
+				{
+					"slug": "20260401",
+					"type": "field-notes",
+					"date": "20260401",
+					"count": 1
+				},
+				{
+					"slug": "20260405",
+					"type": "field-notes",
+					"date": "20260405",
+					"count": 2
+				},
+				{
+					"slug": "20260408",
+					"type": "field-notes",
+					"date": "20260408",
+					"count": 3
+				},
+				{
+					"slug": "20260411",
+					"type": "field-notes",
+					"date": "20260411",
+					"count": 2
+				},
+				{
+					"slug": "20260412",
+					"type": "field-notes",
+					"date": "20260412",
+					"count": 1
+				},
+				{
+					"slug": "20260415",
+					"type": "field-notes",
+					"date": "20260415",
+					"count": 1
+				},
+				{
+					"slug": "20260416",
+					"type": "field-notes",
+					"date": "20260416",
+					"count": 1
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 2
+				},
+				{
+					"slug": "20260419",
+					"type": "field-notes",
+					"date": "20260419",
+					"count": 1
+				},
+				{
+					"slug": "20260422",
+					"type": "field-notes",
+					"date": "20260422",
+					"count": 1
+				},
+				{
+					"slug": "20260425",
+					"type": "field-notes",
+					"date": "20260425",
+					"count": 1
+				},
+				{
+					"slug": "20260426",
+					"type": "field-notes",
+					"date": "20260426",
+					"count": 2
+				},
+				{
+					"slug": "20260429",
+					"type": "field-notes",
+					"date": "20260429",
+					"count": 1
+				},
+				{
+					"slug": "20260502",
+					"type": "essays",
+					"date": "20260502",
+					"count": 12
+				},
+				{
+					"slug": "20260503",
+					"type": "field-notes",
+					"date": "20260503",
+					"count": 1
+				},
+				{
+					"slug": "20260508",
+					"type": "field-notes",
+					"date": "20260508",
+					"count": 2
+				},
+				{
+					"slug": "20260510",
+					"type": "field-notes",
+					"date": "20260510",
+					"count": 2
+				},
+				{
+					"slug": "20260513",
+					"type": "field-notes",
+					"date": "20260513",
+					"count": 1
+				},
+				{
+					"slug": "20260516",
+					"type": "field-notes",
+					"date": "20260516",
+					"count": 4
+				},
+				{
+					"slug": "20260523",
+					"type": "field-notes",
+					"date": "20260523",
+					"count": 3
+				},
+				{
+					"slug": "20260528",
+					"type": "field-notes",
+					"date": "20260528",
+					"count": 2
+				},
+				{
+					"slug": "20260530",
+					"type": "field-notes",
+					"date": "20260530",
+					"count": 2
+				},
+				{
+					"slug": "20260531",
+					"type": "field-notes",
+					"date": "20260531",
+					"count": 1
+				},
+				{
+					"slug": "20260603",
+					"type": "essays",
+					"date": "20260603",
+					"count": 1
+				},
+				{
+					"slug": "20260605",
+					"type": "field-notes",
+					"date": "20260605",
+					"count": 2
+				},
+				{
+					"slug": "20260606",
+					"type": "field-notes",
+					"date": "20260606",
+					"count": 3
+				},
+				{
+					"slug": "20260607",
+					"type": "field-notes",
+					"date": "20260607",
+					"count": 6
+				},
+				{
+					"slug": "20260613",
+					"type": "field-notes",
+					"date": "20260613",
+					"count": 2
+				},
+				{
+					"slug": "20260614",
+					"type": "field-notes",
+					"date": "20260614",
+					"count": 2
+				},
+				{
+					"slug": "20260617",
+					"type": "field-notes",
+					"date": "20260617",
+					"count": 1
+				},
+				{
+					"slug": "20260619",
+					"type": "field-notes",
+					"date": "20260619",
+					"count": 2
+				},
+				{
+					"slug": "20260620",
+					"type": "field-notes",
+					"date": "20260620",
+					"count": 2
+				},
+				{
+					"slug": "20260621",
+					"type": "field-notes",
+					"date": "20260621",
+					"count": 1
+				},
+				{
+					"slug": "20260625",
+					"type": "field-notes",
+					"date": "20260625",
+					"count": 8
+				},
+				{
+					"slug": "20260626",
+					"type": "field-notes",
+					"date": "20260626",
+					"count": 1
+				},
+				{
+					"slug": "20260628",
+					"type": "field-notes",
+					"date": "20260628",
+					"count": 4
+				},
+				{
+					"slug": "20260703",
+					"type": "field-notes",
+					"date": "20260703",
+					"count": 1
+				},
+				{
+					"slug": "20260709",
+					"type": "field-notes",
+					"date": "20260709",
+					"count": 2
+				},
+				{
+					"slug": "20260711",
+					"type": "field-notes",
+					"date": "20260711",
+					"count": 2
+				},
+				{
+					"slug": "20260715",
+					"type": "essays",
+					"date": "20260715",
+					"count": 1
+				},
+				{
+					"slug": "20260717",
+					"type": "field-notes",
+					"date": "20260717",
+					"count": 5
+				},
+				{
+					"slug": "20260718",
+					"type": "field-notes",
+					"date": "20260718",
+					"count": 1
+				},
+				{
+					"slug": "20260719",
+					"type": "field-notes",
+					"date": "20260719",
+					"count": 1
+				},
+				{
+					"slug": "20260722",
+					"type": "essays",
+					"date": "20260722",
+					"count": 1
+				},
+				{
+					"slug": "20260724",
+					"type": "field-notes",
+					"date": "20260724",
+					"count": 3
+				},
+				{
+					"slug": "20260726",
+					"type": "field-notes",
+					"date": "20260726",
+					"count": 1
+				},
+				{
+					"slug": "20260729",
+					"type": "essays",
+					"date": "20260729",
+					"count": 2
+				},
+				{
+					"slug": "20260805",
+					"type": "essays",
+					"date": "20260805",
+					"count": 1
+				},
+				{
+					"slug": "20260812",
+					"type": "essays",
+					"date": "20260812",
+					"count": 5
+				},
+				{
+					"slug": "20260814",
+					"type": "field-notes",
+					"date": "20260814",
+					"count": 1
+				},
+				{
+					"slug": "20260815",
+					"type": "field-notes",
+					"date": "20260815",
+					"count": 2
+				},
+				{
+					"slug": "20260819",
+					"type": "field-notes",
+					"date": "20260819",
+					"count": 1
+				},
+				{
+					"slug": "20260821",
+					"type": "field-notes",
+					"date": "20260821",
+					"count": 3
+				},
+				{
+					"slug": "20260822",
+					"type": "field-notes",
+					"date": "20260822",
+					"count": 1
+				},
+				{
+					"slug": "20260826",
+					"type": "field-notes",
+					"date": "20260826",
+					"count": 2
+				},
+				{
+					"slug": "20260902",
+					"type": "field-notes",
+					"date": "20260902",
+					"count": 4
+				},
+				{
+					"slug": "20260904",
+					"type": "field-notes",
+					"date": "20260904",
+					"count": 1
+				},
+				{
+					"slug": "20260918",
+					"type": "field-notes",
+					"date": "20260918",
+					"count": 1
+				},
+				{
+					"slug": "20260920",
+					"type": "field-notes",
+					"date": "20260920",
+					"count": 1
+				},
+				{
+					"slug": "20260923",
+					"type": "field-notes",
+					"date": "20260923",
+					"count": 2
+				},
+				{
+					"slug": "20260925",
+					"type": "field-notes",
+					"date": "20260925",
+					"count": 1
+				},
+				{
+					"slug": "20261007",
+					"type": "field-notes",
+					"date": "20261007",
+					"count": 2
+				},
+				{
+					"slug": "20261009",
+					"type": "field-notes",
+					"date": "20261009",
+					"count": 3
+				},
+				{
+					"slug": "20261012",
+					"type": "field-notes",
+					"date": "20261012",
+					"count": 1
+				},
+				{
+					"slug": "20261014",
+					"type": "field-notes",
+					"date": "20261014",
+					"count": 1
+				},
+				{
+					"slug": "20261016",
+					"type": "field-notes",
+					"date": "20261016",
+					"count": 1
+				},
+				{
+					"slug": "20261023",
+					"type": "field-notes",
+					"date": "20261023",
+					"count": 2
+				},
+				{
+					"slug": "20261028",
+					"type": "field-notes",
+					"date": "20261029",
+					"count": 1
+				},
+				{
+					"slug": "20261101",
+					"type": "field-notes",
+					"date": "20261101",
+					"count": 1
+				},
+				{
+					"slug": "20261105",
+					"type": "field-notes",
+					"date": "20261105",
+					"count": 3
+				},
+				{
+					"slug": "20261108",
+					"type": "field-notes",
+					"date": "20261108",
+					"count": 1
+				},
+				{
+					"slug": "20261112",
+					"type": "field-notes",
+					"date": "20261112",
+					"count": 1
+				},
+				{
+					"slug": "20261116",
+					"type": "field-notes",
+					"date": "20261115",
+					"count": 5
+				},
+				{
+					"slug": "20261119",
+					"type": "field-notes",
+					"date": "20261119",
+					"count": 1
+				},
+				{
+					"slug": "20261126",
+					"type": "field-notes",
+					"date": "20261126",
+					"count": 1
+				},
+				{
+					"slug": "20261203",
+					"type": "field-notes",
+					"date": "20261203",
+					"count": 5
+				},
+				{
+					"slug": "20261207",
+					"type": "field-notes",
+					"date": "20261207",
+					"count": 1
+				},
+				{
+					"slug": "20261210",
+					"type": "field-notes",
+					"date": "20261210",
+					"count": 1
+				},
+				{
+					"slug": "20261214",
+					"type": "field-notes",
+					"date": "20261214",
+					"count": 1
+				},
+				{
+					"slug": "20261217",
+					"type": "field-notes",
+					"date": "20261217",
+					"count": 7
+				},
+				{
+					"slug": "20261228",
+					"type": "field-notes",
+					"date": "20261228",
+					"count": 4
+				}
+			]
+		},
+		{
+			"term": "Knowledge",
+			"note": "An everyday word: this is every use, not only the ledger term.",
+			"patterns": [
+				"/\\bknowledge\\b/i"
+			],
+			"total": 42,
+			"entries": 19,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"knowledge": 35,
+				"Knowledge": 7
+			},
+			"byMonth": [
+				2,
+				1,
+				0,
+				2,
+				15,
+				0,
+				1,
+				2,
+				2,
+				5,
+				4,
+				8
+			],
+			"entriesByMonth": [
+				2,
+				1,
+				0,
+				2,
+				2,
+				0,
+				1,
+				2,
+				1,
+				3,
+				2,
+				3
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 1
+				},
+				{
+					"slug": "20260122",
+					"type": "essays",
+					"date": "20260122",
+					"count": 1
+				},
+				{
+					"slug": "20260206",
+					"type": "essays",
+					"date": "20260206",
+					"count": 1
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 1
+				},
+				{
+					"slug": "20260419",
+					"type": "field-notes",
+					"date": "20260419",
+					"count": 1
+				},
+				{
+					"slug": "20260502",
+					"type": "essays",
+					"date": "20260502",
+					"count": 13
+				},
+				{
+					"slug": "20260503",
+					"type": "field-notes",
+					"date": "20260503",
+					"count": 2
+				},
+				{
+					"slug": "20260729",
+					"type": "essays",
+					"date": "20260729",
+					"count": 1
+				},
+				{
+					"slug": "20260805",
+					"type": "essays",
+					"date": "20260805",
+					"count": 1
+				},
+				{
+					"slug": "20260826",
+					"type": "field-notes",
+					"date": "20260826",
+					"count": 1
+				},
+				{
+					"slug": "20260902",
+					"type": "field-notes",
+					"date": "20260902",
+					"count": 2
+				},
+				{
+					"slug": "20261002",
+					"type": "field-notes",
+					"date": "20261002",
+					"count": 1
+				},
+				{
+					"slug": "20261007",
+					"type": "field-notes",
+					"date": "20261007",
+					"count": 2
+				},
+				{
+					"slug": "20261023",
+					"type": "field-notes",
+					"date": "20261023",
+					"count": 2
+				},
+				{
+					"slug": "20261116",
+					"type": "field-notes",
+					"date": "20261115",
+					"count": 3
+				},
+				{
+					"slug": "20261123",
+					"type": "field-notes",
+					"date": "20261123",
+					"count": 1
+				},
+				{
+					"slug": "20261217",
+					"type": "field-notes",
+					"date": "20261217",
+					"count": 2
+				},
+				{
+					"slug": "20261221",
+					"type": "field-notes",
+					"date": "20261221",
+					"count": 2
+				},
+				{
+					"slug": "20261228",
+					"type": "field-notes",
+					"date": "20261228",
+					"count": 4
+				}
+			]
+		},
+		{
+			"term": "Gnosis",
+			"patterns": [
+				"/\\bgnosis\\b/i"
+			],
+			"total": 11,
+			"entries": 4,
+			"first": {
+				"date": "20260502",
+				"slug": "20260502",
+				"type": "essays"
+			},
+			"forms": {
+				"gnosis": 6,
+				"Gnosis": 5
+			},
+			"byMonth": [
+				0,
+				0,
+				0,
+				0,
+				9,
+				0,
+				0,
+				1,
+				0,
+				0,
+				0,
+				1
+			],
+			"entriesByMonth": [
+				0,
+				0,
+				0,
+				0,
+				2,
+				0,
+				0,
+				1,
+				0,
+				0,
+				0,
+				1
+			],
+			"byEntry": [
+				{
+					"slug": "20260502",
+					"type": "essays",
+					"date": "20260502",
+					"count": 8
+				},
+				{
+					"slug": "20260503",
+					"type": "field-notes",
+					"date": "20260503",
+					"count": 1
+				},
+				{
+					"slug": "20260826",
+					"type": "field-notes",
+					"date": "20260826",
+					"count": 1
+				},
+				{
+					"slug": "20261228",
+					"type": "field-notes",
+					"date": "20261228",
+					"count": 1
+				}
+			]
+		},
+		{
+			"term": "illustration",
+			"note": "Counts \"illustration(s)\", \"illustrate(d)\", \"illustrating\", \"illustrator\" in lower case and \"philustrator\". Not counted: \"Illustrator\" with a capital, which is nearly always the program.",
+			"patterns": [
+				"/\\billustrations?\\b/i",
+				"/\\billustrat(e|es|ed|ing)\\b/i",
+				"/\\billustrators?\\b/",
+				"/\\bphilustrators?\\b/i"
+			],
+			"total": 164,
+			"entries": 61,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"illustration": 87,
+				"illustrations": 30,
+				"illustrator": 12,
+				"illustrated": 10,
+				"illustrate": 9,
+				"Illustration": 6,
+				"illustrating": 4,
+				"philustrator": 3,
+				"Philustrator": 2,
+				"illustrators": 1
+			},
+			"byMonth": [
+				18,
+				19,
+				4,
+				8,
+				11,
+				22,
+				40,
+				16,
+				5,
+				2,
+				8,
+				11
+			],
+			"entriesByMonth": [
+				4,
+				4,
+				2,
+				5,
+				5,
+				14,
+				16,
+				5,
+				1,
+				1,
+				1,
+				3
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 3
+				},
+				{
+					"slug": "20260115",
+					"type": "essays",
+					"date": "20260115",
+					"count": 1
+				},
+				{
+					"slug": "20260122",
+					"type": "essays",
+					"date": "20260122",
+					"count": 1
+				},
+				{
+					"slug": "20260117",
+					"type": "art",
+					"date": "20260124",
+					"count": 13
+				},
+				{
+					"slug": "20260124",
+					"type": "art",
+					"date": "20260204",
+					"count": 6
+				},
+				{
+					"slug": "20260211",
+					"type": "art",
+					"date": "20260211",
+					"count": 3
+				},
+				{
+					"slug": "20260219",
+					"type": "art",
+					"date": "20260219",
+					"count": 6
+				},
+				{
+					"slug": "20260226",
+					"type": "art",
+					"date": "20260226",
+					"count": 4
+				},
+				{
+					"slug": "20260308",
+					"type": "field-notes",
+					"date": "20260308",
+					"count": 3
+				},
+				{
+					"slug": "20260322",
+					"type": "field-notes",
+					"date": "20260322",
+					"count": 1
+				},
+				{
+					"slug": "20260406",
+					"type": "field-notes",
+					"date": "20260406",
+					"count": 1
+				},
+				{
+					"slug": "20260412",
+					"type": "field-notes",
+					"date": "20260412",
+					"count": 1
+				},
+				{
+					"slug": "20260416",
+					"type": "field-notes",
+					"date": "20260416",
+					"count": 3
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 1
+				},
+				{
+					"slug": "20260419",
+					"type": "field-notes",
+					"date": "20260419",
+					"count": 2
+				},
+				{
+					"slug": "20260503",
+					"type": "field-notes",
+					"date": "20260503",
+					"count": 1
+				},
+				{
+					"slug": "20260506",
+					"type": "field-notes",
+					"date": "20260506",
+					"count": 4
+				},
+				{
+					"slug": "20260510",
+					"type": "field-notes",
+					"date": "20260510",
+					"count": 2
+				},
+				{
+					"slug": "20260516",
+					"type": "field-notes",
+					"date": "20260516",
+					"count": 2
+				},
+				{
+					"slug": "20260524",
+					"type": "field-notes",
+					"date": "20260524",
+					"count": 2
+				},
+				{
+					"slug": "20260611",
+					"type": "field-notes",
+					"date": "20260611",
+					"count": 1
+				},
+				{
+					"slug": "20260612",
+					"type": "field-notes",
+					"date": "20260612",
+					"count": 1
+				},
+				{
+					"slug": "20260613",
+					"type": "field-notes",
+					"date": "20260613",
+					"count": 1
+				},
+				{
+					"slug": "20260614",
+					"type": "field-notes",
+					"date": "20260614",
+					"count": 2
+				},
+				{
+					"slug": "20260617",
+					"type": "field-notes",
+					"date": "20260617",
+					"count": 2
+				},
+				{
+					"slug": "20260618",
+					"type": "field-notes",
+					"date": "20260618",
+					"count": 1
+				},
+				{
+					"slug": "20260619",
+					"type": "field-notes",
+					"date": "20260619",
+					"count": 2
+				},
+				{
+					"slug": "20260620",
+					"type": "field-notes",
+					"date": "20260620",
+					"count": 2
+				},
+				{
+					"slug": "20260621",
+					"type": "field-notes",
+					"date": "20260621",
+					"count": 2
+				},
+				{
+					"slug": "20260624",
+					"type": "field-notes",
+					"date": "20260624",
+					"count": 2
+				},
+				{
+					"slug": "20260625",
+					"type": "field-notes",
+					"date": "20260625",
+					"count": 1
+				},
+				{
+					"slug": "20260626",
+					"type": "field-notes",
+					"date": "20260626",
+					"count": 1
+				},
+				{
+					"slug": "20260627",
+					"type": "field-notes",
+					"date": "20260627",
+					"count": 1
+				},
+				{
+					"slug": "20260628",
+					"type": "field-notes",
+					"date": "20260628",
+					"count": 3
+				},
+				{
+					"slug": "20260701",
+					"type": "field-notes",
+					"date": "20260701",
+					"count": 11
+				},
+				{
+					"slug": "20260702",
+					"type": "field-notes",
+					"date": "20260702",
+					"count": 4
+				},
+				{
+					"slug": "20260703",
+					"type": "field-notes",
+					"date": "20260703",
+					"count": 2
+				},
+				{
+					"slug": "20260705",
+					"type": "field-notes",
+					"date": "20260705",
+					"count": 3
+				},
+				{
+					"slug": "20260708",
+					"type": "field-notes",
+					"date": "20260708",
+					"count": 1
+				},
+				{
+					"slug": "20260709",
+					"type": "field-notes",
+					"date": "20260709",
+					"count": 1
+				},
+				{
+					"slug": "20260710",
+					"type": "field-notes",
+					"date": "20260710",
+					"count": 1
+				},
+				{
+					"slug": "20260711",
+					"type": "field-notes",
+					"date": "20260711",
+					"count": 1
+				},
+				{
+					"slug": "20260712",
+					"type": "field-notes",
+					"date": "20260712",
+					"count": 1
+				},
+				{
+					"slug": "20260715",
+					"type": "essays",
+					"date": "20260715",
+					"count": 6
+				},
+				{
+					"slug": "20260717",
+					"type": "field-notes",
+					"date": "20260717",
+					"count": 1
+				},
+				{
+					"slug": "20260718",
+					"type": "field-notes",
+					"date": "20260718",
+					"count": 1
+				},
+				{
+					"slug": "20260719",
+					"type": "field-notes",
+					"date": "20260719",
+					"count": 2
+				},
+				{
+					"slug": "20260724",
+					"type": "field-notes",
+					"date": "20260724",
+					"count": 2
+				},
+				{
+					"slug": "20260726",
+					"type": "field-notes",
+					"date": "20260726",
+					"count": 1
+				},
+				{
+					"slug": "20260731",
+					"type": "field-notes",
+					"date": "20260731",
+					"count": 2
+				},
+				{
+					"slug": "20260801",
+					"type": "field-notes",
+					"date": "20260801",
+					"count": 2
+				},
+				{
+					"slug": "20260802",
+					"type": "field-notes",
+					"date": "20260802",
+					"count": 1
+				},
+				{
+					"slug": "20260815",
+					"type": "field-notes",
+					"date": "20260815",
+					"count": 4
+				},
+				{
+					"slug": "20260816",
+					"type": "field-notes",
+					"date": "20260816",
+					"count": 1
+				},
+				{
+					"slug": "20260823",
+					"type": "field-notes",
+					"date": "20260823",
+					"count": 8
+				},
+				{
+					"slug": "20260921",
+					"type": "field-notes",
+					"date": "20260921",
+					"count": 5
+				},
+				{
+					"slug": "20261028",
+					"type": "field-notes",
+					"date": "20261029",
+					"count": 2
+				},
+				{
+					"slug": "20261112",
+					"type": "field-notes",
+					"date": "20261112",
+					"count": 8
+				},
+				{
+					"slug": "20261210",
+					"type": "field-notes",
+					"date": "20261210",
+					"count": 1
+				},
+				{
+					"slug": "20261214",
+					"type": "field-notes",
+					"date": "20261214",
+					"count": 4
+				},
+				{
+					"slug": "20261228",
+					"type": "field-notes",
+					"date": "20261228",
+					"count": 6
+				}
+			]
+		},
+		{
+			"term": "AI",
+			"note": "Not counted: \"LLM\", \"ChatGPT\", \"Claude\", \"chatbot\".",
+			"patterns": [
+				"/\\bA\\.?I\\.?(?![\\w.])/",
+				"/\\bartificial intelligence\\b/i"
+			],
+			"total": 27,
+			"entries": 7,
+			"first": {
+				"date": "20260124",
+				"slug": "20260117",
+				"type": "art"
+			},
+			"forms": {
+				"AI": 24,
+				"AI.": 3
+			},
+			"byMonth": [
+				2,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				14,
+				0,
+				11
+			],
+			"entriesByMonth": [
+				1,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				0,
+				3,
+				0,
+				3
+			],
+			"byEntry": [
+				{
+					"slug": "20260117",
+					"type": "art",
+					"date": "20260124",
+					"count": 2
+				},
+				{
+					"slug": "20261011",
+					"type": "field-notes",
+					"date": "20261011",
+					"count": 9
+				},
+				{
+					"slug": "20261012",
+					"type": "field-notes",
+					"date": "20261012",
+					"count": 1
+				},
+				{
+					"slug": "20261028",
+					"type": "field-notes",
+					"date": "20261029",
+					"count": 4
+				},
+				{
+					"slug": "20261207",
+					"type": "field-notes",
+					"date": "20261207",
+					"count": 8
+				},
+				{
+					"slug": "20261217",
+					"type": "field-notes",
+					"date": "20261217",
+					"count": 1
+				},
+				{
+					"slug": "20261228",
+					"type": "field-notes",
+					"date": "20261228",
+					"count": 2
+				}
+			]
+		},
+		{
+			"term": "illness / healing",
+			"note": "Counts \"ill\", \"illness\", \"sick\", \"sickness\", \"unwell\", \"heal\", \"healed\", \"healing\". Not counted: \"health\", \"healthy\", \"fever\", \"flu\", \"cold\".",
+			"patterns": [
+				"/\\b(ill|illness|illnesses|sick|sickness|unwell)\\b/i",
+				"/\\bheal(s|ed|ing)?\\b/i"
+			],
+			"total": 44,
+			"entries": 23,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"healing": 9,
+				"sick": 9,
+				"illness": 7,
+				"Healing": 6,
+				"ill": 6,
+				"sickness": 4,
+				"heal": 1,
+				"Illness": 1,
+				"unwell": 1
+			},
+			"byMonth": [
+				2,
+				9,
+				10,
+				2,
+				3,
+				1,
+				0,
+				10,
+				6,
+				1,
+				0,
+				0
+			],
+			"entriesByMonth": [
+				2,
+				2,
+				6,
+				2,
+				2,
+				1,
+				0,
+				4,
+				3,
+				1,
+				0,
+				0
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 1
+				},
+				{
+					"slug": "20260117",
+					"type": "art",
+					"date": "20260124",
+					"count": 1
+				},
+				{
+					"slug": "20260208",
+					"type": "field-notes",
+					"date": "20260208",
+					"count": 1
+				},
+				{
+					"slug": "20260215",
+					"type": "field-notes",
+					"date": "20260215",
+					"count": 8
+				},
+				{
+					"slug": "20260301",
+					"type": "field-notes",
+					"date": "20260301",
+					"count": 2
+				},
+				{
+					"slug": "20260314",
+					"type": "field-notes",
+					"date": "20260314",
+					"count": 1
+				},
+				{
+					"slug": "20260326",
+					"type": "field-notes",
+					"date": "20260326",
+					"count": 4
+				},
+				{
+					"slug": "20260328",
+					"type": "field-notes",
+					"date": "20260328",
+					"count": 1
+				},
+				{
+					"slug": "20260329",
+					"type": "field-notes",
+					"date": "20260329",
+					"count": 1
+				},
+				{
+					"slug": "20260330",
+					"type": "field-notes",
+					"date": "20260330",
+					"count": 1
+				},
+				{
+					"slug": "20260410",
+					"type": "field-notes",
+					"date": "20260410",
+					"count": 1
+				},
+				{
+					"slug": "20260427",
+					"type": "field-notes",
+					"date": "20260427",
+					"count": 1
+				},
+				{
+					"slug": "20260529",
+					"type": "field-notes",
+					"date": "20260529",
+					"count": 2
+				},
+				{
+					"slug": "20260531",
+					"type": "field-notes",
+					"date": "20260531",
+					"count": 1
+				},
+				{
+					"slug": "20260607",
+					"type": "field-notes",
+					"date": "20260607",
+					"count": 1
+				},
+				{
+					"slug": "20260807",
+					"type": "field-notes",
+					"date": "20260807",
+					"count": 4
+				},
+				{
+					"slug": "20260808",
+					"type": "field-notes",
+					"date": "20260808",
+					"count": 2
+				},
+				{
+					"slug": "20260809",
+					"type": "field-notes",
+					"date": "20260809",
+					"count": 2
+				},
+				{
+					"slug": "20260814",
+					"type": "field-notes",
+					"date": "20260814",
+					"count": 2
+				},
+				{
+					"slug": "20260911",
+					"type": "field-notes",
+					"date": "20260911",
+					"count": 4
+				},
+				{
+					"slug": "20260923",
+					"type": "field-notes",
+					"date": "20260923",
+					"count": 1
+				},
+				{
+					"slug": "20260925",
+					"type": "field-notes",
+					"date": "20260925",
+					"count": 1
+				},
+				{
+					"slug": "20261009",
+					"type": "field-notes",
+					"date": "20261009",
+					"count": 1
+				}
+			]
+		}
+	]
+}
