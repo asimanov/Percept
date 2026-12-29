@@ -1056,6 +1056,318 @@
 			]
 		},
 		{
+			"term": "Focus 18",
+			"patterns": [
+				"/\\bfocus[\\s-]*18\\b/i",
+				"/\\bF[\\s-]?18\\b/"
+			],
+			"total": 98,
+			"entries": 44,
+			"first": {
+				"date": "20260104",
+				"slug": "20260104",
+				"type": "field-notes"
+			},
+			"forms": {
+				"F18": 84,
+				"Focus 18": 14
+			},
+			"byMonth": [
+				7,
+				26,
+				21,
+				13,
+				12,
+				7,
+				12,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"entriesByMonth": [
+				1,
+				4,
+				13,
+				7,
+				7,
+				6,
+				6,
+				0,
+				0,
+				0,
+				0,
+				0
+			],
+			"byEntry": [
+				{
+					"slug": "20260104",
+					"type": "field-notes",
+					"date": "20260104",
+					"count": 7
+				},
+				{
+					"slug": "20260201",
+					"type": "field-notes",
+					"date": "20260201",
+					"count": 2
+				},
+				{
+					"slug": "20260208",
+					"type": "field-notes",
+					"date": "20260208",
+					"count": 9
+				},
+				{
+					"slug": "20260215",
+					"type": "field-notes",
+					"date": "20260215",
+					"count": 7
+				},
+				{
+					"slug": "20260222",
+					"type": "field-notes",
+					"date": "20260222",
+					"count": 8
+				},
+				{
+					"slug": "20260301",
+					"type": "field-notes",
+					"date": "20260301",
+					"count": 4
+				},
+				{
+					"slug": "20260303",
+					"type": "field-notes",
+					"date": "20260303",
+					"count": 2
+				},
+				{
+					"slug": "20260305",
+					"type": "field-notes",
+					"date": "20260305",
+					"count": 1
+				},
+				{
+					"slug": "20260306",
+					"type": "field-notes",
+					"date": "20260306",
+					"count": 1
+				},
+				{
+					"slug": "20260308",
+					"type": "field-notes",
+					"date": "20260308",
+					"count": 1
+				},
+				{
+					"slug": "20260310",
+					"type": "field-notes",
+					"date": "20260310",
+					"count": 1
+				},
+				{
+					"slug": "20260312",
+					"type": "field-notes",
+					"date": "20260312",
+					"count": 3
+				},
+				{
+					"slug": "20260314",
+					"type": "field-notes",
+					"date": "20260314",
+					"count": 3
+				},
+				{
+					"slug": "20260315",
+					"type": "field-notes",
+					"date": "20260315",
+					"count": 1
+				},
+				{
+					"slug": "20260320",
+					"type": "field-notes",
+					"date": "20260320",
+					"count": 1
+				},
+				{
+					"slug": "20260327",
+					"type": "field-notes",
+					"date": "20260327",
+					"count": 1
+				},
+				{
+					"slug": "20260328",
+					"type": "field-notes",
+					"date": "20260328",
+					"count": 1
+				},
+				{
+					"slug": "20260329",
+					"type": "field-notes",
+					"date": "20260329",
+					"count": 1
+				},
+				{
+					"slug": "20260403",
+					"type": "field-notes",
+					"date": "20260403",
+					"count": 2
+				},
+				{
+					"slug": "20260405",
+					"type": "field-notes",
+					"date": "20260405",
+					"count": 1
+				},
+				{
+					"slug": "20260417",
+					"type": "field-notes",
+					"date": "20260417",
+					"count": 1
+				},
+				{
+					"slug": "20260418",
+					"type": "field-notes",
+					"date": "20260418",
+					"count": 2
+				},
+				{
+					"slug": "20260424",
+					"type": "field-notes",
+					"date": "20260424",
+					"count": 2
+				},
+				{
+					"slug": "20260425",
+					"type": "field-notes",
+					"date": "20260425",
+					"count": 1
+				},
+				{
+					"slug": "20260426",
+					"type": "field-notes",
+					"date": "20260426",
+					"count": 4
+				},
+				{
+					"slug": "20260501",
+					"type": "field-notes",
+					"date": "20260501",
+					"count": 2
+				},
+				{
+					"slug": "20260512",
+					"type": "field-notes",
+					"date": "20260512",
+					"count": 2
+				},
+				{
+					"slug": "20260513",
+					"type": "field-notes",
+					"date": "20260513",
+					"count": 1
+				},
+				{
+					"slug": "20260515",
+					"type": "field-notes",
+					"date": "20260515",
+					"count": 2
+				},
+				{
+					"slug": "20260517",
+					"type": "field-notes",
+					"date": "20260517",
+					"count": 1
+				},
+				{
+					"slug": "20260522",
+					"type": "field-notes",
+					"date": "20260522",
+					"count": 2
+				},
+				{
+					"slug": "20260529",
+					"type": "field-notes",
+					"date": "20260529",
+					"count": 2
+				},
+				{
+					"slug": "20260605",
+					"type": "field-notes",
+					"date": "20260605",
+					"count": 1
+				},
+				{
+					"slug": "20260606",
+					"type": "field-notes",
+					"date": "20260606",
+					"count": 1
+				},
+				{
+					"slug": "20260607",
+					"type": "field-notes",
+					"date": "20260607",
+					"count": 1
+				},
+				{
+					"slug": "20260613",
+					"type": "field-notes",
+					"date": "20260613",
+					"count": 1
+				},
+				{
+					"slug": "20260614",
+					"type": "field-notes",
+					"date": "20260614",
+					"count": 1
+				},
+				{
+					"slug": "20260624",
+					"type": "field-notes",
+					"date": "20260624",
+					"count": 2
+				},
+				{
+					"slug": "20260709",
+					"type": "field-notes",
+					"date": "20260709",
+					"count": 3
+				},
+				{
+					"slug": "20260710",
+					"type": "field-notes",
+					"date": "20260710",
+					"count": 1
+				},
+				{
+					"slug": "20260711",
+					"type": "field-notes",
+					"date": "20260711",
+					"count": 2
+				},
+				{
+					"slug": "20260712",
+					"type": "field-notes",
+					"date": "20260712",
+					"count": 1
+				},
+				{
+					"slug": "20260717",
+					"type": "field-notes",
+					"date": "20260717",
+					"count": 4
+				},
+				{
+					"slug": "20260719",
+					"type": "field-notes",
+					"date": "20260719",
+					"count": 1
+				}
+			]
+		},
+		{
 			"term": "Focus 21",
 			"patterns": [
 				"/\\bfocus[\\s-]*21\\b/i",

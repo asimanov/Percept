@@ -20,6 +20,7 @@ const TERMS = [
 	{ term: 'Focus 10', variants: [{ re: String.raw`\bfocus[\s-]*10\b` }, { re: String.raw`\bF[\s-]?10\b`, cs: true }] },
 	{ term: 'Focus 12', variants: [{ re: String.raw`\bfocus[\s-]*12\b` }, { re: String.raw`\bF[\s-]?12\b`, cs: true }] },
 	{ term: 'Focus 15', variants: [{ re: String.raw`\bfocus[\s-]*15\b` }, { re: String.raw`\bF[\s-]?15\b`, cs: true }] },
+	{ term: 'Focus 18', variants: [{ re: String.raw`\bfocus[\s-]*18\b` }, { re: String.raw`\bF[\s-]?18\b`, cs: true }] },
 	{ term: 'Focus 21', variants: [{ re: String.raw`\bfocus[\s-]*21\b` }, { re: String.raw`\bF[\s-]?21\b`, cs: true }] },
 	{ term: 'Locale 1', variants: [{ re: String.raw`\blocale[\s-]*(1|I|one)\b` }] },
 	{ term: 'Locale 2', variants: [{ re: String.raw`\blocale[\s-]*(2|II|two)\b` }] },
