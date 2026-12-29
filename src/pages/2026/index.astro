@@ -404,9 +404,29 @@ const wallSizes = (entry: YearEntry) => {
 		}
 	}
 
+	/* All six in one row: the rule over each number would read as a broken
+	   line, so the numbers are parted by a rule standing in each gap. */
 	@media (min-width: 1200px) {
 		.stats {
 			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+
+		.stat {
+			border-top: 0;
+			padding-top: 0;
+			position: relative;
+		}
+
+		.stat + .stat::before {
+			border-left: 1rem solid var(--page-rule-strong);
+			content: "";
+			inset: 0 auto 0 -10rem;
+			position: absolute;
+		}
+
+		/* Sized by the window here, so the longest number stays clear of its rule. */
+		.stat__value {
+			font-size: clamp(34rem, 2.95vw, 44rem);
 		}
 	}
 
