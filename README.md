@@ -1,6 +1,6 @@
 # Percept Index
 
-The website at [perceptindex.com](https://perceptindex.com/): illustrated field notes on consciousness, practice, and the life around it. Written first, then drawn by hand.
+The website at [perceptindex.com](https://perceptindex.com/): illustrated field notes on consciousness, practice, and the life around it.
 
 ![Percept Index](public/share.jpg)
 
@@ -67,6 +67,10 @@ Entries once lived under `/journal/`. The build writes a redirect from each old 
 ### The year page
 
 `/2026` is generated from the collections: counts, words, every picture of the year. Nothing on it is maintained by hand.
+
+## Rights
+
+The writing, drawings and photographs are Anton Simanov's, all rights reserved, and so is the site's code. `LICENSE` has the terms and names the work by others that the site uses.
 
 ## Feeds
 

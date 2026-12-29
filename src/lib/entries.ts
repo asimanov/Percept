@@ -1,7 +1,7 @@
 // One reading of the content collections for every page that lists entries:
 // the title a reader sees, the line under it, the entry's picture with its
 // real dimensions, and the addresses of its thumbnails. Read at build time;
-// nothing here is kept by hand.
+// nothing here is typed in separately.
 
 import fs from 'node:fs';
 import path from 'node:path';
