@@ -562,12 +562,20 @@ a:visited {
 }
 
 .rows li {
-    border-bottom: 1rem solid var(--page-rule);
     margin: 0;
 }
 
-.rows li:first-child {
+/* A rule between rows only: the band's own rule and padding frame the list. */
+.rows li + li {
     border-top: 1rem solid var(--page-rule);
+}
+
+.rows li:first-child .row {
+    padding-top: 0;
+}
+
+.rows li:last-child .row {
+    padding-bottom: 0;
 }
 
 .row:link,
@@ -1023,10 +1031,6 @@ a:visited {
 
 .archive:has(input[name="view"][value="index"]:checked) .archive__index {
     display: block;
-}
-
-.archive .rows li:first-child {
-    border-top: 0;
 }
 
 .archive .row:link,
