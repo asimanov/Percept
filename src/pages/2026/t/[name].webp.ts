@@ -6,7 +6,6 @@
 
 import type { APIRoute, GetStaticPaths } from 'astro';
 import sharp from 'sharp';
-import { getYear, THUMB_WIDTHS, type ThumbSize } from '../../../lib/year';
 
 export const prerender = true;
 
@@ -15,15 +14,9 @@ interface Props {
 	width: number;
 }
 
-export const getStaticPaths = (async () => {
-	const { tiles } = await getYear(2026);
-	return tiles.flatMap((entry) =>
-		(Object.keys(THUMB_WIDTHS) as ThumbSize[]).map((size) => ({
-			params: { name: `${entry.image!.key}-${size}` },
-			props: { file: entry.image!.file, width: THUMB_WIDTHS[size] } satisfies Props,
-		})),
-	);
-}) satisfies GetStaticPaths;
+// The 2026 page now takes its thumbnails from /t/, like every other page, so
+// this endpoint makes none. The file can go once Anton agrees to remove it.
+export const getStaticPaths = (() => []) satisfies GetStaticPaths;
 
 export const GET: APIRoute<Props> = async ({ props }) => {
 	const thumb = await sharp(props.file)

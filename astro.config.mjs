@@ -27,7 +27,8 @@ const journalRedirects = {
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://perceptindex.com',
-	integrations: [mdx(), sitemap(), journalRedirects],
+	// /links is a private list of bookmarks, marked noindex, so it stays out of the sitemap.
+	integrations: [mdx(), sitemap({ filter: (page) => !/\/links\/?$/.test(page) }), journalRedirects],
 	trailingSlash: 'ignore', // Options: 'always', 'never', or 'ignore'
 	compressHTML: true,
 	// Keep the pre-v7 remark/rehype markdown pipeline; the v7 default (Sätteri)

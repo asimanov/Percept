@@ -26,6 +26,11 @@ const LABEL = new RegExp(
 );
 
 // A label that only repeats the entry's number or day says nothing under a title.
+// A few older art entries open with a heading that announces the text under
+// the picture ("Full disclosure", "Immediate Retrospective:"). That is a
+// section heading, not the name of the piece, so it stays in the text.
+const ART_NOTE = /^(full (context|disclosure)\b|immediate retrospective)|:$/i;
+
 const BARE_LABEL = new RegExp(
 	`^(Field Notes\\s+)?(\\d{8}\\b.*|(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\\b.*|(${MONTHS})\\s+\\d.*)$`,
 	'i',
@@ -65,7 +70,7 @@ export function sortLead(section, first, second, frontTitle) {
 	}
 
 	// A piece of art whose first heading is a date has no name of its own.
-	if (section === 'art') return LABEL.test(a) ? {} : { title: a, dek: b };
+	if (section === 'art') return LABEL.test(a) || ART_NOTE.test(a) ? {} : { title: a, dek: b };
 
 	return {};
 }
@@ -150,7 +155,8 @@ export function journalHomes(root = process.cwd()) {
  * @param {string} href
  */
 export function fromJournal(href) {
-	const old = href.match(/^\/journal\/([^/#?]+)\/?(#.*)?$/);
+	// /percept/ID is older still: one essay links to another that way.
+	const old = href.match(/^\/(?:journal|percept)\/([^/#?]+)\/?(#.*)?$/);
 	if (!old) return /^\/journal\/?$/.test(href) ? '/field-notes' : href;
 	const section = journalHomes().get(old[1]);
 	return section ? `/${section}/${old[1]}${old[2] ?? ''}` : href;

@@ -20,7 +20,7 @@
 				const text = document.createElement('div');
 				text.className = 'lightbox-caption';
 				text.textContent = alt;
-				lines.append(text);
+				lines.appendChild(text);
 			}
 			if (link.dataset.postUrl) {
 				const wrap = document.createElement('div');
@@ -28,8 +28,8 @@
 				const anchor = document.createElement('a');
 				anchor.href = link.dataset.postUrl;
 				anchor.textContent = 'Open the entry';
-				wrap.append(anchor);
-				lines.append(wrap);
+				wrap.appendChild(anchor);
+				lines.appendChild(wrap);
 			}
 			return lines.innerHTML;
 		},

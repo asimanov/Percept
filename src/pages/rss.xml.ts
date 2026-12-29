@@ -1,6 +1,7 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
+import { getItems, type Section } from '../lib/entries';
 
 export const prerender = true;
 
@@ -12,6 +13,13 @@ export async function GET(context: APIContext) {
     getCollection('essays'),
     getCollection('field-notes'),
   ]);
+
+  // The title a reader sees. A Field Note's frontmatter title is its date;
+  // lib/entries.ts reads the real one from the entry's opening heading.
+  const sections: Section[] = ['art', 'M43', 'essays', 'field-notes'];
+  const titles = new Map(
+    (await Promise.all(sections.map(getItems))).flat().map((item) => [`${item.section}/${item.id}`, item.title]),
+  );
 
   // Flatten. Do not create your own `collection` field.
   const all = [...art, ...M43, ...essays, ...fieldNotes];
@@ -58,7 +66,7 @@ export async function GET(context: APIContext) {
     const category = `<category>${escapeXml(label)}</category>`;
 
     return {
-      title: post.data.title ?? post.id,
+      title: titles.get(`${name}/${post.id.replace(/\.md$/, '')}`) ?? post.data.title ?? post.id,
       description: post.data.description ?? '',
       link: linkPath,
       pubDate: post.data.updatedDate ?? post.data.pubDate,
@@ -68,8 +76,8 @@ export async function GET(context: APIContext) {
 
   return rss({
     site: context.site!, // site is set in astro.config.mjs
-    title: 'Percept Index — All updates',
-    description: 'New writing, art, photography, and essays from Percept Index',
+    title: 'Percept Index',
+    description: 'Illustrated field notes on consciousness, practice, and the life around it: new Field Notes, essays, art and photographs.',
     items,
   });
 }
