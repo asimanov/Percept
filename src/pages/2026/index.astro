@@ -6,7 +6,7 @@ import { thumb, thumbSet } from '../../lib/entries';
 import { SECTION_NAME, getYear, type YearEntry } from '../../lib/year';
 
 const YEAR = 2026;
-const { asOf, tiles, months, totals } = await getYear(YEAR);
+const { asOf, tiles, months, terms, totals } = await getYear(YEAR);
 
 const number = (value: number) => value.toLocaleString('en-US');
 const stamp = (date: Date) => `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
@@ -25,6 +25,12 @@ const monthFirsts = monthsDesc
 	.filter((entry): entry is YearEntry => Boolean(entry));
 
 const busiest = Math.max(...months.map((month) => month.entries.length));
+
+// His own terms, across the year from January to December. Everyday words are
+// counted in the data but left off the page, where their numbers would mislead.
+const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const entriesInMonth = MONTH_SHORT.map((_, index) => months.find((month) => month.index === index)?.entries.length ?? 0);
+const shownTerms = terms.filter((term) => !term.common && term.entries > 0);
 const run = totals.longestRun;
 
 const stats = [
@@ -230,6 +236,53 @@ const wallSizes = (entry: YearEntry) => {
 				</div>
 				<p class="year__note">
 					Published on {totals.daysPublished} different days. Words are counted from each entry's text; the three earliest Art entries are an image alone.
+				</p>
+			</div>
+		</section>
+
+		<!-- Terms -->
+		<section class="band" aria-labelledby="terms-title">
+			<div class="band__label">
+				<h2 class="label label--strong" id="terms-title">Terms by month</h2>
+			</div>
+
+			<div>
+				<div class="months-scroll">
+					<table class="months terms">
+						<thead>
+							<tr>
+								<th scope="col">Term</th>
+								{MONTH_SHORT.map((month) => <th scope="col" class="terms__month">{month}</th>)}
+								<th scope="col" class="num">Entries</th>
+								<th scope="col" class="num">Times</th>
+							</tr>
+						</thead>
+						<tbody>
+							{shownTerms.map((term) => (
+								<tr>
+									<th scope="row">{term.term}</th>
+									{term.entriesByMonth.map((count, index) => (
+										<td class="terms__cell">
+											{count > 0 && <span style={`--v:${(count / entriesInMonth[index]).toFixed(3)}`}>{count}</span>}
+										</td>
+									))}
+									<td class="num">{term.entries}</td>
+									<td class="num">{number(term.total)}</td>
+								</tr>
+							))}
+						</tbody>
+						<tfoot>
+							<tr>
+								<th scope="row">Entries published</th>
+								{entriesInMonth.map((count) => <td class="terms__cell"><span>{count || ''}</span></td>)}
+								<td class="num">{number(totals.entries)}</td>
+								<td class="num"></td>
+							</tr>
+						</tfoot>
+					</table>
+				</div>
+				<p class="year__note">
+					Each number is how many entries of that month use the term at least once; the shade is its share of the month's entries. Found by plain search, so "F12" counts with "Focus 12".
 				</p>
 			</div>
 		</section>
@@ -600,6 +653,45 @@ const wallSizes = (entry: YearEntry) => {
 		.months__short {
 			display: inline;
 		}
+	}
+
+	/* ---- Terms by month ---- */
+	.terms {
+		th,
+		td {
+			padding-right: 4rem;
+		}
+
+		tbody th {
+			font-weight: 400;
+			padding-right: 16rem;
+		}
+
+		.num {
+			padding-left: 14rem;
+		}
+	}
+
+	.terms .terms__month,
+	.terms__cell {
+		text-align: center;
+	}
+
+	.terms__cell span {
+		background: color-mix(in srgb, var(--page-accent) calc(8% + var(--v, 0) * 62%), transparent);
+		border-radius: 2rem;
+		display: block;
+		font-family: var(--set-font-mono);
+		font-size: 12rem;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+		min-width: 30rem;
+		padding: 7rem 0;
+	}
+
+	.terms tfoot .terms__cell span {
+		background: none;
+		font-weight: 400;
 	}
 
 	/* ---- Every title ---- */

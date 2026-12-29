@@ -8,7 +8,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "share-image": "node tools/share-image.mjs"
+    "share-image": "node tools/share-image.mjs",
+    "term-counts": "node tools/term-counts.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

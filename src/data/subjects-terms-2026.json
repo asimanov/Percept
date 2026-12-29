@@ -1,7 +1,6 @@
 {
 	"year": 2026,
-	"counted": "20261228",
-	"about": "Counts of Anton’s own terms in the entry bodies (frontmatter, markup, picture syntax, link targets and bare addresses left out). Plain text matching, no model. `total` is matches; `entries` is how many entries have at least one. Every `byMonth` and `entriesByMonth` list runs January to December.",
+	"about": "Counts of Anton’s own terms in the entry bodies (frontmatter, markup, picture syntax, link targets and bare addresses left out). Plain text matching, no model. `total` is matches; `entries` is how many entries have at least one. Every `byMonth` and `entriesByMonth` list runs January to December. `common` marks an everyday word.",
 	"entryCount": 206,
 	"entriesBySection": {
 		"field-notes": 184,
@@ -4598,6 +4597,7 @@
 		{
 			"term": "Belief",
 			"note": "An everyday word: this is every use, not only the ledger term.",
+			"common": true,
 			"patterns": [
 				"/\\bbeliefs?\\b/i"
 			],
@@ -4833,6 +4833,7 @@
 		{
 			"term": "Experience",
 			"note": "An everyday word: this is every use of the noun or verb \"experience(s)\", not only the ledger term. \"Gateway Experience\" is left to Gateway / Monroe.",
+			"common": true,
 			"patterns": [
 				"/(?<!gateway\\s)\\bexperiences?\\b/i"
 			],
@@ -5536,6 +5537,7 @@
 		{
 			"term": "Knowledge",
 			"note": "An everyday word: this is every use, not only the ledger term.",
+			"common": true,
 			"patterns": [
 				"/\\bknowledge\\b/i"
 			],

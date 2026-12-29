@@ -4,6 +4,7 @@
 
 import { getCollection } from 'astro:content';
 import { getItems, THUMB_WIDTHS, type Item, type Plate } from './entries';
+import { countTerms, plainText } from './terms.mjs';
 
 export type YearSection = 'field-notes' | 'essays' | 'art';
 
@@ -29,6 +30,21 @@ export interface YearMonth {
 	words: number;
 }
 
+/** One of Anton's own terms, counted across the year's entries by lib/terms.mjs. */
+export interface YearTerm {
+	term: string;
+	/** An everyday word: the count is every use, not only his sense of it. */
+	common: boolean;
+	/** How many times it appears. */
+	total: number;
+	/** How many entries use it at least once. */
+	entries: number;
+	/** Entries using it, January to December. */
+	entriesByMonth: number[];
+	/** The number of the entry that used it first. */
+	first?: string;
+}
+
 export interface YearData {
 	year: number;
 	asOf: Date;
@@ -37,6 +53,7 @@ export interface YearData {
 	/** One per distinct picture, in publishing order. */
 	tiles: YearEntry[];
 	months: YearMonth[];
+	terms: YearTerm[];
 	totals: {
 		entries: number;
 		words: number;
@@ -82,6 +99,9 @@ export function getYear(year: number): Promise<YearData> {
 async function loadYear(year: number): Promise<YearData> {
 	const asOf = new Date();
 
+	const texts: { slug: string; type: string; date: string; text: string }[] = [];
+	const code = (date: Date) => `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
+
 	const entries: YearEntry[] = (
 		await Promise.all(
 			SECTIONS.map(async (section) => {
@@ -89,7 +109,11 @@ async function loadYear(year: number): Promise<YearData> {
 				const bodies = new Map(posts.map((post) => [post.id.replace(/\.md$/, ''), post.body ?? '']));
 				return items
 					.filter((item) => item.date.getFullYear() === year)
-					.map((item) => ({ ...item, section, words: countWords(bodies.get(item.id) ?? ''), image: item.plate }));
+					.map((item) => {
+						const body = bodies.get(item.id) ?? '';
+						texts.push({ slug: item.id, type: section, date: code(item.date), text: plainText(body) });
+						return { ...item, section, words: countWords(body), image: item.plate };
+					});
 			}),
 		)
 	).flat();
@@ -134,12 +158,22 @@ async function loadYear(year: number): Promise<YearData> {
 		if (length > longestRun.days) longestRun = { days: length, from: new Date(days[runStart]), to: new Date(days[i]) };
 	}
 
+	const terms: YearTerm[] = countTerms(texts).terms.map((term) => ({
+		term: term.term,
+		common: Boolean(term.common),
+		total: term.total,
+		entries: term.entries,
+		entriesByMonth: term.entriesByMonth,
+		first: term.first?.date,
+	}));
+
 	return {
 		year,
 		asOf,
 		entries,
 		tiles,
 		months,
+		terms,
 		totals: {
 			entries: entries.length,
 			words: entries.reduce((sum, entry) => sum + entry.words, 0),
