@@ -860,11 +860,46 @@ a:visited {
     color: #fff;
 }
 
+/* While a message is on its way the button says so and turns a small ring. */
+.form__send[aria-busy="true"] {
+    cursor: progress;
+}
+
+.form__send[aria-busy="true"]::before {
+    animation: form-sending 0.7s linear infinite;
+    border: 2rem solid currentColor;
+    border-radius: 50%;
+    border-right-color: transparent;
+    content: "";
+    display: inline-block;
+    height: 0.8em;
+    margin-right: 0.6em;
+    vertical-align: -0.08em;
+    width: 0.8em;
+}
+
+@keyframes form-sending {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form__send[aria-busy="true"]::before {
+        display: none;
+    }
+}
+
 .form__status {
     color: var(--page-muted);
     font-family: var(--set-font-mono);
     font-size: 13rem;
+    line-height: 1.5;
     min-height: 1.5em;
+}
+
+.form__status[data-state="sent"] {
+    color: var(--set-color-green);
 }
 
 /* Shown when the server sends the reader back after a note went out. */

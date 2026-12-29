@@ -1,6 +1,8 @@
 ---
 // A private note to the author, under an entry. Posts to the Pages Function
-// at /api/respond, which mails it and sends the reader back to #response-sent.
+// at /api/respond and reports the answer in place. Without JavaScript the
+// browser posts it the plain way and the server sends the reader back to
+// #response-sent.
 interface Props {
 	entryTitle: string;
 	entryUrl: string;
@@ -51,7 +53,28 @@ const { entryTitle, entryUrl, entryId = '' } = Astro.props;
 		</div>
 
 		<button type="submit" class="form__send">Send privately</button>
+		<p id="response-status" class="form__status" role="status" aria-live="polite"></p>
 	</form>
 </details>
 
 <p id="response-sent" class="form__sent" role="status">Thank you. Your message was sent.</p>
+
+<script>
+	import { sendInPlace } from '../lib/send-form';
+
+	const status = document.getElementById('response-status');
+	const form = status?.closest('form');
+
+	if (form && status) {
+		sendInPlace(form, {
+			status,
+			// The server answers a note that went out with a redirect back to this
+			// page. Following it would load the page again, so it is read as the yes.
+			request: { redirect: 'manual' },
+			read: (response) =>
+				response.type === 'opaqueredirect' || response.status === 204
+					? { ok: true, message: 'Thank you. Your message was sent.' }
+					: { ok: false, message: 'Something went wrong. Please try again.' },
+		});
+	}
+</script>
