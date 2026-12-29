@@ -58,6 +58,8 @@ The text.
 - `background` (or `asset`, for art and photographs) is the entry's picture. It is shown whole, never cropped. Small versions are made at build time and served from `/t/`; the full-size file is never resized or committed twice.
 - A picture wider than 2.5 to 1 is treated as a banner. A picture several entries share is treated as a backdrop and left off; those entries show as text only.
 
+Astro keeps each rendered entry until its file changes. After editing the code that renders entries (`src/lib/lead.mjs`), delete `.astro/data-store.json` and restart `npm run dev` to see the change.
+
 ### Old addresses
 
 Entries once lived under `/journal/`. The build writes a redirect from each old address to today's, and links inside entries are rewritten as they are rendered, so nothing needs editing by hand.
