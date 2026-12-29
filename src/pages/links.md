@@ -1,6 +1,8 @@
 ---
 layout: '../layouts/Page.astro'
 title: 'Resources'
+heading: 'Resources'
+noindex: true
 pubDate: '08/16/2024'
 updatedDate: '08/16/2024'
 background: '/assets/product/images/work-bw-2.jpg'

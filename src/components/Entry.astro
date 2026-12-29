@@ -1,0 +1,142 @@
+---
+// One entry of any section, on the shared sheet: its record line, title and
+// plate, the writing, a way to answer, and the entries either side of it.
+// A square or upright picture stays beside the writing; a wide one sits above.
+import Site from '../layouts/Site.astro';
+import ResponseForm from './ResponseForm.astro';
+import { isoDate, longDate, thumb, thumbSet, type Item } from '../lib/entries';
+
+interface Props {
+	item: Item;
+	/** What the record line calls the entry: "Field Notes", "Essay", "Art · Reverie Compendium". */
+	label: string;
+	/** What the picture is called under it and in its alternative text. */
+	plateName?: string;
+	plateAlt?: string;
+	author?: string;
+	updated?: Date;
+	/** The neighbours in the section, by date. */
+	older?: Item;
+	newer?: Item;
+	/** Offer the private note form under the writing. */
+	respond?: boolean;
+}
+
+const { item, label, plateName = 'Plate', author = 'Anton Simanov', older, newer, respond = true } = Astro.props;
+const { plate } = item;
+const plateAlt = Astro.props.plateAlt ?? `Drawing for “${item.title}”`;
+const updated = Astro.props.updated && isoDate(Astro.props.updated) !== isoDate(item.date) ? Astro.props.updated : undefined;
+const beside = plate ? plate.width / plate.height < 1.25 : false;
+const entryUrl = new URL(item.url, Astro.site).href;
+const hasBody = Astro.slots.has('default');
+// A piece of art made from an entry quotes the passage it came from.
+const quoted = item.section === 'art' && item.related && item.description;
+---
+
+<Site
+	title={item.title}
+	description={item.description || `${label}, ${longDate(item.date)}.`}
+	image={plate?.src}
+	imageAlt={plateAlt}
+	imageSize={plate}
+	published={item.date}
+	modified={updated}
+>
+	<article class:list={['entry', beside ? 'entry--beside' : 'entry--above']}>
+		{!beside && (
+			<header class="entry__head">
+				<p class="record">
+					<span>{label}</span><span class="record__rule"></span><span class="record__code">{item.code}</span>
+				</p>
+				<h1 class="title">{item.title}</h1>
+				{item.dek && <p class="dek">{item.dek}</p>}
+			</header>
+		)}
+
+		{plate && (
+			<figure class="plate entry__plate" style={`--plate-ratio: ${(plate.width / plate.height).toFixed(4)}`}>
+				{plate.banner ? (
+					<img src={plate.src} width={plate.width} height={plate.height} alt="" fetchpriority="high" />
+				) : (
+					<>
+						<a href={plate.src} aria-label={`Open the ${plateName.toLowerCase()} at full size`}>
+							<img
+								src={thumb(plate, 'l')}
+								srcset={thumbSet(plate, ['m', 'l'])}
+								sizes={beside ? '(min-width: 1040px) 48vw, (min-width: 760px) 720px, 94vw' : '(min-width: 1360px) 1280px, 94vw'}
+								width={plate.width}
+								height={plate.height}
+								alt={plateAlt}
+								fetchpriority="high"
+							/>
+						</a>
+						<figcaption>
+							<span>{plateName} {item.code}</span>
+							<a href={plate.src}>Full size</a>
+						</figcaption>
+					</>
+				)}
+			</figure>
+		)}
+
+		<div class="entry__text">
+			{beside && (
+				<header class="entry__head">
+					<p class="record">
+						<span>{label}</span><span class="record__rule"></span><span class="record__code">{item.code}</span>
+					</p>
+					<h1 class="title">{item.title}</h1>
+					{item.dek && <p class="dek">{item.dek}</p>}
+				</header>
+			)}
+
+			<p class="label entry__dates">
+				<time datetime={isoDate(item.date)}>{longDate(item.date)}</time>
+				{updated && <> · updated <time datetime={isoDate(updated)}>{longDate(updated)}</time></>}
+				{' · '}{author}
+			</p>
+
+			{quoted && (
+				<blockquote class="entry__source">
+					<p>{item.description}</p>
+					<footer><a href={item.related}>Read the entry this came from</a></footer>
+				</blockquote>
+			)}
+			{!quoted && item.section !== 'field-notes' && item.section !== 'essays' && item.description && (
+				<p class="entry__caption">{item.description}</p>
+			)}
+			{!quoted && item.section === 'art' && item.related && (
+				<p class="entry__caption"><a href={item.related}>Read the entry this came from</a></p>
+			)}
+
+			{hasBody && (
+				<div class="entry__body prose">
+					<slot />
+				</div>
+			)}
+
+			{respond && (
+				<div class="entry__respond">
+					<ResponseForm entryTitle={item.title} entryUrl={entryUrl} entryId={item.url} />
+				</div>
+			)}
+		</div>
+	</article>
+
+	{(older || newer) && (
+		<nav class="pager" aria-label="Older and newer">
+			{older && (
+				<a href={older.url} rel="prev">
+					<span class="label">Older · {older.code}</span>
+					<span class="pager__title">{older.title}</span>
+				</a>
+			)}
+			{newer && (
+				<a href={newer.url} rel="next">
+					<span class="label">Newer · {newer.code}</span>
+					<span class="pager__title">{newer.title}</span>
+				</a>
+			)}
+		</nav>
+	)}
+</Site>

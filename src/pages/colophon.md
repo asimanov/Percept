@@ -1,13 +1,14 @@
 ---
 layout: '../layouts/Page.astro'
 title: 'Percept: Colophon'
+heading: 'Colophon'
+description: 'How Percept Index began and what it is for: a record of meditation sessions and anomalous experiences, shared in the open.'
 pubDate: '02/14/2025'
 updatedDate: '07/30/2025'
 author: 'Anton Simanov'
 background: '/assets/product/images/percept/p-bg-01.jpg'
 ---
 
-### Colophon
 
 ***Percept Index started as a writing project. It has since grown into an illustration practice as well — an evolving record in the Western esoteric tradition. The text below is the original colophon and remains accurate to the project's origin.***
 

@@ -1,54 +1,37 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Nav from '../components/Nav.astro';
-import Header from '../components/Header.astro';
-import Aside from '../components/Aside.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import Site from '../layouts/Site.astro';
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
+<Site title="Page not found" description="There is no page at this address." noindex>
+	<div class="archive">
+		<header class="archive__head">
+			<div>
+				<p class="record">
+					<span>Not in the index</span><span class="record__rule"></span><span class="record__code">404</span>
+				</p>
+				<h1 class="title">Yikes!</h1>
+				<p>
+					Looks like the page you're looking for can't be found. Take a look at the
+					<a href="/field-notes">Field Notes</a> or check out the <a href="/art">art section</a>.
+				</p>
+			</div>
+		</header>
 
-	<body>
-    <div class="App">
-      <div class="Layout">
-        <div class="Masthead">
-          <Header />
-        </div>
-        
-        <main class="Main">
-          <Nav />
+		<div class="band lost">
+			<img src="/assets/product/images/404.svg" width="640" height="480" alt="" />
+		</div>
+	</div>
+</Site>
 
-            <section>
-            <div class="container">
-                <div class="row">
-								
-                    <div class="col-xs-12 col-md-6">                
-                        <img src="/assets/product/images/404.svg" alt="island">
-                    </div>
+<style>
+	.lost {
+		display: block;
+	}
 
-                    <div class="col-xs-12 col-md-6 p-b-1">
-                        <h3 class="vds-text--primary">Yikes!</h3>
-                        <p>Looks like the page you're looking for can't be found! <a href="/journal/" title="Take a look at the journal">Take a look at the journal </a> or <a href="/art/" title="check out the art section">check out the art section</a>.</p>
-                    </div>
-
-                </div>
-
-            </div>
-            </section>
-
-        </main>
-
-        <div class="Aside">
-          <Aside />
-        </div>
-      </div>
-
-      <Footer />
-    </div>
-  </body>
-</html>
+	.lost img {
+		display: block;
+		height: auto;
+		margin-inline: auto;
+		max-width: min(100%, 560rem);
+	}
+</style>

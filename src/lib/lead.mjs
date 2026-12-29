@@ -1,4 +1,4 @@
-// The opening of a Field Note.
+// The opening of an entry, and the old /journal/ addresses.
 //
 // A Field Note's frontmatter title is its date. The title a reader sees is a
 // heading at the top of the body, and its position changed during 2026:
@@ -9,9 +9,13 @@
 //   ### Field Notes 20260307 - Saturday                 (the line over it)
 //   ##### What if nothing more needs to be built?       (title)
 //
-// Both shapes are read here, once, so that the page can set the title as its
-// own heading and every list can name the entry. Plain JavaScript, because
-// astro.config.mjs loads it too.
+// An essay repeats its frontmatter title as its first heading, and a piece of
+// art is named by its first heading. All of it is read here, once, so that a
+// page can set the title as its own heading and every list can name the
+// entry. Plain JavaScript, because astro.config.mjs loads it too.
+
+import fs from 'node:fs';
+import path from 'node:path';
 
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
 
@@ -21,57 +25,143 @@ const LABEL = new RegExp(
 	'i',
 );
 
+// A label that only repeats the entry's number or day says nothing under a title.
+const BARE_LABEL = new RegExp(
+	`^(Field Notes\\s+)?(\\d{8}\\b.*|(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\\b.*|(${MONTHS})\\s+\\d.*)$`,
+	'i',
+);
+
+/** @param {string} text */
 const plain = (text) => text.replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
 
+/** @param {string} text */
+const loose = (text) => plain(text).toLowerCase().replace(/[^a-z0-9]+/g, '');
+
 /**
- * Sort the two opening headings into a title and the line that goes with it.
- * @param {string | undefined} first
- * @param {string | undefined} [second]
- * @returns {{ title?: string, label?: string }}
+ * What the opening headings of an entry say.
+ * @param {'field-notes' | 'essays' | 'art' | 'M43'} section
+ * @param {string | undefined} first   the opening ### heading
+ * @param {string | undefined} second  the ##### heading right under it
+ * @param {string} [frontTitle]        the title in the entry's frontmatter
+ * @returns {{ title?: string, dek?: string }} empty when the headings stay in the body
  */
-export function sortLead(first, second) {
-	const lines = [first, second].filter(Boolean).map(plain);
-	const title = lines.find((line) => !LABEL.test(line));
-	const label = lines.find((line) => line !== title);
-	return { title, label };
+export function sortLead(section, first, second, frontTitle) {
+	if (!first) return {};
+	const a = plain(first);
+	const b = second ? plain(second) : undefined;
+
+	if (section === 'field-notes') {
+		const lines = [a, b].filter((line) => line !== undefined);
+		const title = lines.find((line) => !LABEL.test(line));
+		if (!title) return {};
+		const label = lines.find((line) => line !== title)?.replace(/^Field Notes:\s*/i, '');
+		return { title, dek: label && !BARE_LABEL.test(label) ? label : undefined };
+	}
+
+	if (section === 'essays') {
+		// Early essays open with a section heading of their own; that one stays.
+		if (!frontTitle || loose(a) !== loose(frontTitle)) return {};
+		return { title: plain(frontTitle), dek: b };
+	}
+
+	// A piece of art whose first heading is a date has no name of its own.
+	if (section === 'art') return LABEL.test(a) ? {} : { title: a, dek: b };
+
+	return {};
 }
 
 /**
  * The same reading, from an entry's markdown source.
+ * @param {'field-notes' | 'essays' | 'art' | 'M43'} section
  * @param {string} body
- * @returns {{ title?: string, label?: string }}
+ * @param {string} [frontTitle]
+ * @returns {{ title?: string, dek?: string }}
  */
-export function readLead(body) {
-	const opening = body.trimStart().match(/^###\s+(.+?)\s*\r?\n\s*(?:\r?\n\s*)*(?:#####\s+(.+?)\s*(?:\r?\n|$))?/);
+export function readLead(section, body, frontTitle) {
+	const opening = body
+		.replace(/^(\s|<br\s*\/?>)+/i, '')
+		.match(/^###\s+(.+?)\s*\r?\n\s*(?:\r?\n\s*)*(?:#####\s+(.+?)\s*(?:\r?\n|$))?/);
 	if (!opening) return {};
-	return sortLead(opening[1], opening[2]);
+	return sortLead(section, opening[1], opening[2], frontTitle);
 }
 
+/** @param {any} node */
 const textOf = (node) => (node.children ? node.children.map(textOf).join('') : (node.value ?? ''));
 
+/** @param {any} node */
+const isBreak = (node) => node?.type === 'html' && /^(<br\s*\/?>\s*)+$/i.test(node.value.trim());
+
+/** @param {string} source */
+function sectionOf(source) {
+	return /** @type {'field-notes' | 'essays' | 'art' | undefined} */ (source.match(/\/content\/(field-notes|essays|art)\//)?.[1]);
+}
+
 /**
- * Remark plugin: lift the opening headings of a Field Note out of the body.
- * The layout sets them in the page's header, so they must not print twice.
- * What was found is passed on as `lead` in the entry's remark frontmatter.
+ * Remark plugin: lift the opening headings of an entry out of its body.
+ * The page sets them in its header, so they must not print twice.
  */
 export function remarkLead() {
-	return (tree, file) => {
-		const source = String(file.path ?? file.history?.[0] ?? '').replace(/\\/g, '/');
-		if (!source.includes('/content/field-notes/')) return;
+	return (/** @type {any} */ tree, /** @type {any} */ file) => {
+		const section = sectionOf(String(file.path ?? file.history?.[0] ?? '').replace(/\\/g, '/'));
+		if (!section) return;
 
 		const nodes = tree.children;
-		if (nodes[0]?.type !== 'heading' || nodes[0].depth !== 3) return;
+		let at = 0;
+		while (isBreak(nodes[at])) at += 1;
+		const first = nodes[at];
+		if (first?.type !== 'heading' || first.depth !== 3) return;
 
-		const second = nodes[1]?.type === 'heading' && nodes[1].depth === 5 ? nodes[1] : undefined;
-		const lead = sortLead(textOf(nodes[0]), second && textOf(second));
+		const second = nodes[at + 1]?.type === 'heading' && nodes[at + 1].depth === 5 ? nodes[at + 1] : undefined;
+		const lead = sortLead(section, textOf(first), second && textOf(second), file.data?.astro?.frontmatter?.title);
 		if (!lead.title) return;
 
-		nodes.splice(0, second ? 2 : 1);
+		nodes.splice(0, at + (second ? 2 : 1));
 		// A spacer some entries put under the headings.
-		while (nodes[0]?.type === 'html' && /^<br\s*\/?>$/i.test(nodes[0].value.trim())) nodes.shift();
-
-		file.data.astro ??= {};
-		file.data.astro.frontmatter ??= {};
-		file.data.astro.frontmatter.lead = lead;
+		while (isBreak(nodes[0])) nodes.shift();
 	};
+}
+
+// --- The old /journal/ addresses -------------------------------------------
+//
+// Until 2025 every entry lived under /journal/. Each is now a Field Note or
+// an essay under the same number. Links inside entries, and the `related`
+// field of a piece of art, still use the old address.
+
+/** @type {Map<string, string> | undefined} */
+let homes;
+
+/** Every entry's number and the section it lives in now. */
+export function journalHomes(root = process.cwd()) {
+	if (!homes) {
+		homes = new Map();
+		// Field Notes win where a number exists in both.
+		for (const section of ['essays', 'field-notes']) {
+			const dir = path.join(root, 'src', 'content', section);
+			for (const name of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+				if (name.endsWith('.md')) homes.set(name.replace(/\.md$/, ''), section);
+			}
+		}
+	}
+	return homes;
+}
+
+/**
+ * Today's address of an old /journal/ link; any other link comes back as it was.
+ * @param {string} href
+ */
+export function fromJournal(href) {
+	const old = href.match(/^\/journal\/([^/#?]+)\/?(#.*)?$/);
+	if (!old) return /^\/journal\/?$/.test(href) ? '/field-notes' : href;
+	const section = journalHomes().get(old[1]);
+	return section ? `/${section}/${old[1]}${old[2] ?? ''}` : href;
+}
+
+/** Remark plugin: point links inside an entry at today's addresses. */
+export function remarkJournalLinks() {
+	/** @param {any} node */
+	const visit = (node) => {
+		if (node.type === 'link' && typeof node.url === 'string') node.url = fromJournal(node.url);
+		for (const child of node.children ?? []) visit(child);
+	};
+	return visit;
 }

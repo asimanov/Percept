@@ -14,7 +14,7 @@ const { item, eager = false } = Astro.props;
 const { plate } = item;
 ---
 
-<a class="tile" href={item.url} data-plate={plate ? '' : undefined}>
+<a class="tile" href={item.url} data-plate={plate ? '' : undefined} aria-label={item.named ? undefined : item.title}>
 	{plate ? (
 		<span class="tile__frame">
 			<img
@@ -33,6 +33,6 @@ const { plate } = item;
 	)}
 	<span>
 		<span class="tile__code">{item.code}</span>
-		<span class="tile__title">{item.title}</span>
+		{item.named && <span class="tile__title">{item.title}</span>}
 	</span>
 </a>

@@ -1,16 +1,15 @@
 ---
-import BaseHead from '../../components/BaseHead.astro';
-import Nav from '../../components/Nav.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import Site from '../../layouts/Site.astro';
 import Gallery from '../../components/Gallery.astro';
-import { COLLECTION_LABEL, getYear, thumbSrcset, thumbUrl, type YearEntry } from '../../lib/year';
+import Tile from '../../components/Tile.astro';
+import { thumb, thumbSet } from '../../lib/entries';
+import { SECTION_NAME, getYear, type YearEntry } from '../../lib/year';
 
 const YEAR = 2026;
 const { asOf, tiles, months, totals } = await getYear(YEAR);
 
 const number = (value: number) => value.toLocaleString('en-US');
-const fullDate = (date: Date) => date.toLocaleDateString('en-us', { year: 'numeric', month: 'numeric', day: 'numeric' });
+const stamp = (date: Date) => `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
 const shortDate = (date: Date) => date.toLocaleDateString('en-us', { month: '2-digit', day: '2-digit' });
 
 // The page reads latest first, like the rest of the site: December at the top,
@@ -20,10 +19,10 @@ function newestFirst<T>(list: T[]): T[] {
 	return [...list].reverse();
 }
 
-// The first illustration published in each month: twelve frames of the year.
+// The first picture published in each month: twelve frames of the year.
 const monthFirsts = monthsDesc
-	.map((month) => ({ month, entry: tiles.find((tile) => tile.date.getMonth() === month.index) }))
-	.filter((item): item is { month: (typeof months)[number]; entry: YearEntry } => Boolean(item.entry));
+	.map((month) => tiles.find((tile) => tile.date.getMonth() === month.index))
+	.filter((entry): entry is YearEntry => Boolean(entry));
 
 const busiest = Math.max(...months.map((month) => month.entries.length));
 const run = totals.longestRun;
@@ -41,9 +40,8 @@ const stats = [
 	},
 ];
 
-const caption = (entry: YearEntry) => `${entry.title} (${COLLECTION_LABEL[entry.collection]}, ${fullDate(entry.date)})`;
+const caption = (entry: YearEntry) => `${entry.title} (${SECTION_NAME[entry.section]}, ${entry.code})`;
 
-const title = `${YEAR} in Review | Percept Index`;
 const description = `Everything published on Percept Index in ${YEAR}: ${number(totals.entries)} entries, ${number(totals.words)} words, and every illustration in the order it went up.`;
 const latest = tiles.at(-1);
 
@@ -55,9 +53,9 @@ const latest = tiles.at(-1);
 const auditSkip = import.meta.env.DEV ? { 'data-image-component': 'true' } : {};
 
 // Wall tiles keep their own shape, within limits: the widest essay banners
-// (3.2:1) are shown at 2:1 so one image cannot take over a row.
+// (3.2:1) are shown at 2:1 so one picture cannot take over a row.
 const WALL_MAX_RATIO = 2;
-const wallRatio = (entry: YearEntry) => Math.min(entry.image!.width / entry.image!.height, WALL_MAX_RATIO);
+const wallRatio = (entry: YearEntry) => Math.min(entry.plate!.width / entry.plate!.height, WALL_MAX_RATIO);
 
 // `sizes` for the default (medium) density: a square tile's share of the
 // viewport at each breakpoint, widened for landscape work. The script below
@@ -69,447 +67,257 @@ const wallSizes = (entry: YearEntry) => {
 };
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<BaseHead title={title} description={description} image={latest?.image?.src} />
-	</head>
+<Site
+	title={`${YEAR} in review`}
+	description={description}
+	image={latest?.plate?.src}
+	imageAlt={latest ? `Drawing for “${latest.title}”` : undefined}
+	imageSize={latest?.plate}
+>
+	<div class="archive year">
+		<header class="archive__head">
+			<div>
+				<p class="record">
+					<span>Year in review</span><span class="record__rule"></span><span class="record__code">Counted {stamp(asOf)}</span>
+				</p>
+				<h1 class="title">{YEAR}</h1>
+				<p>
+					{number(totals.entries)} entries and {number(totals.words)} words, {months.at(0)?.name} through {months.at(-1)?.name}. Every illustration, latest first.
+				</p>
+			</div>
+		</header>
 
-	<body>
-		<div class="App">
-			<div class="Layout Layout--year">
-				<div class="Masthead">
-					<Header />
+		<!-- The numbers -->
+		<section class="band" aria-labelledby="numbers-title">
+			<div class="band__label">
+				<h2 class="label label--strong" id="numbers-title">The numbers</h2>
+			</div>
+			<dl class="stats">
+				{stats.map((stat) => (
+					<div class="stat">
+						<dt class="label">{stat.label}</dt>
+						<dd>
+							<span class="stat__value">{stat.value}</span>
+							{stat.note && <span class="stat__note">{stat.note}</span>}
+						</dd>
+					</div>
+				))}
+			</dl>
+		</section>
+
+		<!-- Twelve frames: the first picture of each month -->
+		<section class="band" aria-labelledby="firsts-title">
+			<div class="band__label">
+				<h2 class="label label--strong" id="firsts-title">Month by month</h2>
+				<p class="label">The first of each month</p>
+			</div>
+			<ul class="tiles tiles--row">
+				{monthFirsts.map((entry, index) => (
+					<li><Tile item={entry} eager={index < 6} /></li>
+				))}
+			</ul>
+		</section>
+
+		<!-- The wall: every picture, latest first -->
+		<section class="band wall-section" aria-labelledby="wall-title">
+			<div class="band__label">
+				<h2 class="label label--strong" id="wall-title">The whole year</h2>
+				<p class="label">{tiles.length} pictures</p>
+
+				<div class="switch density" role="radiogroup" aria-label="Size of the pictures">
+					<label><input type="radio" name="wall-density" value="s" /><span>S</span></label>
+					<label><input type="radio" name="wall-density" value="m" checked /><span>M</span></label>
+					<label><input type="radio" name="wall-density" value="l" /><span>L</span></label>
 				</div>
-
-				<div class="Year-nav">
-					<Nav />
-				</div>
-
-				<main class="Year">
-					<header class="year-head">
-						<h1>{YEAR}</h1>
-						<p class="year-head__lede">
-							{number(totals.entries)} entries and {number(totals.words)} words, {months.at(0)?.name} through {months.at(-1)?.name}. Every illustration, latest first.
-						</p>
-						<p class="year-head__asof">Counted {fullDate(asOf)}</p>
-					</header>
-
-					<!-- Twelve frames: the first illustration of each month -->
-					<section class="year-section" aria-labelledby="firsts-title">
-						<h3 id="firsts-title">Month by month</h3>
-						<p class="year-section__note">The first illustration published each month.</p>
-
-						<div class="firsts">
-							{monthFirsts.map(({ month, entry }, i) => (
-								<a class="first bsln-card" href={entry.url} title={caption(entry)}>
-									<div class="bsln-card__body">
-										<p class="meta">
-											<span class="font-size--xs">{month.short}</span>
-										</p>
-										<img
-											src={thumbUrl(YEAR, entry.image!, 'l')}
-											srcset={thumbSrcset(YEAR, entry.image!)}
-											sizes="(min-width: 1000px) 16vw, (min-width: 600px) 25vw, 33vw"
-											width={entry.image!.width}
-											height={entry.image!.height}
-											alt={caption(entry)}
-											loading={i < 6 ? 'eager' : 'lazy'}
-											decoding="async"
-											{...auditSkip}
-										/>
-										<h5 class="first__title">{entry.title}</h5>
-									</div>
-								</a>
-							))}
-						</div>
-					</section>
-
-					<!-- The numbers -->
-					<section class="year-section" aria-label="The year in numbers">
-						<dl class="stats">
-							{stats.map((stat) => (
-								<div class="stat">
-									<dt class="meta"><span class="font-size--xs">{stat.label}</span></dt>
-									<dd>
-										<span class="stat__value">{stat.value}</span>
-										{stat.note && <span class="stat__note">{stat.note}</span>}
-									</dd>
-								</div>
-							))}
-						</dl>
-					</section>
-
-					<!-- The wall: every illustration, latest first -->
-					<section class="year-section wall-section" aria-labelledby="wall-title">
-						<div class="wall-head">
-							<h3 id="wall-title">The whole year</h3>
-
-							<fieldset class="density">
-								<legend>Size</legend>
-								<label><input type="radio" name="wall-density" value="s" /><span>Small</span></label>
-								<label><input type="radio" name="wall-density" value="m" checked /><span>Medium</span></label>
-								<label><input type="radio" name="wall-density" value="l" /><span>Large</span></label>
-							</fieldset>
-						</div>
-
-						<nav class="jump" aria-label="Jump to a month">
-							{monthsDesc.map((month) => (
-								<a href={`#m-${month.short.toLowerCase()}`}>{month.short}</a>
-							))}
-						</nav>
-
-						<div class="wall-wrap">
-							<Gallery>
-								<div class="wall">
-									{monthsDesc.map((month) => (
-										<>
-											<div class="wall__month" id={`m-${month.short.toLowerCase()}`}>
-												<span class="wall__month-name">{month.short}</span>
-												<span class="wall__month-count">{month.entries.length}</span>
-											</div>
-											{newestFirst(tiles.filter((tile) => tile.date.getMonth() === month.index))
-												.map((tile) => (
-													<a
-														class="tile"
-														href={tile.image!.src}
-														data-post-url={tile.url}
-														title={`${shortDate(tile.date)} · ${tile.title}`}
-														style={`--ar:${wallRatio(tile).toFixed(4)}`}
-													>
-														<img
-															src={thumbUrl(YEAR, tile.image!, 's')}
-															srcset={thumbSrcset(YEAR, tile.image!)}
-															sizes={wallSizes(tile)}
-															width={tile.image!.width}
-															height={tile.image!.height}
-															alt={caption(tile)}
-															loading="lazy"
-															decoding="async"
-															{...auditSkip}
-														/>
-													</a>
-												))}
-										</>
-									))}
-								</div>
-							</Gallery>
-						</div>
-					</section>
-
-					<!-- Month table -->
-					<section class="year-section" aria-labelledby="months-title">
-						<h3 id="months-title">By the month</h3>
-
-						<div class="months-scroll">
-							<table class="months">
-								<thead>
-									<tr>
-										<th scope="col">Month</th>
-										<th scope="col" class="months__entries">Entries</th>
-										<th scope="col" class="num months__split">Field Notes</th>
-										<th scope="col" class="num months__split">Essays</th>
-										<th scope="col" class="num months__split">Art</th>
-										<th scope="col" class="num">Words</th>
-										<th scope="col" class="num">Per entry</th>
-									</tr>
-								</thead>
-								<tbody>
-									{monthsDesc.map((month) => (
-										<tr>
-											<th scope="row">
-												<span class="months__long">{month.name}</span>
-												<span class="months__short">{month.short}</span>
-											</th>
-											<td class="months__entries">
-												<span class="months__n">{month.entries.length}</span>
-												<span class="months__bar" style={`--v:${(month.entries.length / busiest).toFixed(4)}`} />
-											</td>
-											<td class="num months__split">{month.counts['field-notes'] || ''}</td>
-											<td class="num months__split">{month.counts.essays || ''}</td>
-											<td class="num months__split">{month.counts.art || ''}</td>
-											<td class="num">{number(month.words)}</td>
-											<td class="num">{number(Math.round(month.words / month.entries.length))}</td>
-										</tr>
-									))}
-								</tbody>
-								<tfoot>
-									<tr>
-										<th scope="row">{YEAR}</th>
-										<td class="months__entries"><span class="months__n">{number(totals.entries)}</span></td>
-										<td class="num months__split">{totals.counts['field-notes']}</td>
-										<td class="num months__split">{totals.counts.essays}</td>
-										<td class="num months__split">{totals.counts.art}</td>
-										<td class="num">{number(totals.words)}</td>
-										<td class="num">{number(Math.round(totals.words / totals.entries))}</td>
-									</tr>
-								</tfoot>
-							</table>
-						</div>
-						<p class="year-section__note">
-							Published on {totals.daysPublished} different days. Words are counted from each entry's text; the three earliest Art entries are an image alone.
-						</p>
-					</section>
-
-					<!-- Every title -->
-					<section class="year-section" aria-labelledby="titles-title">
-						<h3 id="titles-title">Every title</h3>
-
-						<div class="titles">
-							{monthsDesc.map((month) => (
-								<section class="titles__month">
-									<h6>{month.name}</h6>
-									<ol>
-										{newestFirst(month.entries).map((entry) => (
-											<li>
-												<time datetime={entry.date.toISOString().slice(0, 10)}>{shortDate(entry.date)}</time>
-												<a href={entry.url}>
-													{entry.title}
-													{entry.collection !== 'field-notes' && <span class="titles__kind">{COLLECTION_LABEL[entry.collection]}</span>}
-												</a>
-												<span class="titles__words">{entry.words > 0 ? number(entry.words) : ''}</span>
-											</li>
-										))}
-									</ol>
-								</section>
-							))}
-						</div>
-					</section>
-				</main>
 			</div>
 
-			<Footer />
-		</div>
+			<div class="wall-col">
+				<nav class="jump" aria-label="Jump to a month">
+					{monthsDesc.map((month) => (
+						<a href={`#m-${month.short.toLowerCase()}`}>{month.short}</a>
+					))}
+				</nav>
 
-		<script>
-			// Tile size is pure CSS (radio + :has). This only keeps each thumbnail's
-			// `sizes` honest after a change, so the browser picks the right file.
-			const wall = document.querySelector<HTMLElement>('.wall');
-			const radios = document.querySelectorAll<HTMLInputElement>('input[name="wall-density"]');
+				<div class="wall-wrap">
+					<Gallery>
+						<div class="wall">
+							{monthsDesc.map((month) => (
+								<>
+									<div class="wall__month" id={`m-${month.short.toLowerCase()}`}>
+										<span class="wall__month-name">{month.short}</span>
+										<span class="wall__month-count">{month.entries.length}</span>
+									</div>
+									{newestFirst(tiles.filter((tile) => tile.date.getMonth() === month.index)).map((tile) => (
+										<a
+											class="wall__tile"
+											href={tile.plate!.src}
+											data-post-url={tile.url}
+											title={`${tile.code} · ${tile.title}`}
+											style={`--ar:${wallRatio(tile).toFixed(4)}`}
+										>
+											<img
+												src={thumb(tile.plate!, 's')}
+												srcset={thumbSet(tile.plate!, ['s', 'm'])}
+												sizes={wallSizes(tile)}
+												width={tile.plate!.width}
+												height={tile.plate!.height}
+												alt={caption(tile)}
+												loading="lazy"
+												decoding="async"
+												{...auditSkip}
+											/>
+										</a>
+									))}
+								</>
+							))}
+						</div>
+					</Gallery>
+				</div>
+			</div>
+		</section>
 
-			function syncSizes() {
-				const sample = wall?.querySelector<HTMLElement>('.wall__month');
-				if (!wall || !sample) return;
-				// Month markers are square, so one side is the row height. Rows are
-				// justified, so a tile can end up somewhat wider than its share.
-				const row = Math.ceil(sample.getBoundingClientRect().height);
-				wall.querySelectorAll<HTMLElement>('.tile').forEach((tile) => {
-					const ratio = Number(tile.style.getPropertyValue('--ar')) || 1;
-					const img = tile.querySelector('img');
-					if (img) img.sizes = `${Math.ceil(row * Math.max(ratio, 1) * 1.25)}px`;
-				});
-			}
+		<!-- Month table -->
+		<section class="band" aria-labelledby="months-title">
+			<div class="band__label">
+				<h2 class="label label--strong" id="months-title">By the month</h2>
+			</div>
 
-			radios.forEach((radio) => radio.addEventListener('change', () => requestAnimationFrame(syncSizes)));
-		</script>
-	</body>
-</html>
+			<div>
+				<div class="months-scroll">
+					<table class="months">
+						<thead>
+							<tr>
+								<th scope="col">Month</th>
+								<th scope="col" class="months__entries">Entries</th>
+								<th scope="col" class="num months__split">Field Notes</th>
+								<th scope="col" class="num months__split">Essays</th>
+								<th scope="col" class="num months__split">Art</th>
+								<th scope="col" class="num">Words</th>
+								<th scope="col" class="num">Per entry</th>
+							</tr>
+						</thead>
+						<tbody>
+							{monthsDesc.map((month) => (
+								<tr>
+									<th scope="row">
+										<span class="months__long">{month.name}</span>
+										<span class="months__short">{month.short}</span>
+									</th>
+									<td class="months__entries">
+										<span class="months__n">{month.entries.length}</span>
+										<span class="months__bar" style={`--v:${(month.entries.length / busiest).toFixed(4)}`} />
+									</td>
+									<td class="num months__split">{month.counts['field-notes'] || ''}</td>
+									<td class="num months__split">{month.counts.essays || ''}</td>
+									<td class="num months__split">{month.counts.art || ''}</td>
+									<td class="num">{number(month.words)}</td>
+									<td class="num">{number(Math.round(month.words / month.entries.length))}</td>
+								</tr>
+							))}
+						</tbody>
+						<tfoot>
+							<tr>
+								<th scope="row">{YEAR}</th>
+								<td class="months__entries"><span class="months__n">{number(totals.entries)}</span></td>
+								<td class="num months__split">{totals.counts['field-notes']}</td>
+								<td class="num months__split">{totals.counts.essays}</td>
+								<td class="num months__split">{totals.counts.art}</td>
+								<td class="num">{number(totals.words)}</td>
+								<td class="num">{number(Math.round(totals.words / totals.entries))}</td>
+							</tr>
+						</tfoot>
+					</table>
+				</div>
+				<p class="year__note">
+					Published on {totals.daysPublished} different days. Words are counted from each entry's text; the three earliest Art entries are an image alone.
+				</p>
+			</div>
+		</section>
+
+		<!-- Every title -->
+		<section class="band" aria-labelledby="titles-title">
+			<div class="band__label">
+				<h2 class="label label--strong" id="titles-title">Every title</h2>
+				<p class="label">Date, title, words</p>
+			</div>
+
+			<div class="titles">
+				{monthsDesc.map((month) => (
+					<section class="titles__month">
+						<h3 class="label">{month.name}</h3>
+						<ol>
+							{newestFirst(month.entries).map((entry) => (
+								<li>
+									<time datetime={entry.date.toISOString().slice(0, 10)}>{shortDate(entry.date)}</time>
+									<a href={entry.url}>
+										{entry.title}
+										{entry.section !== 'field-notes' && <span class="titles__kind">{SECTION_NAME[entry.section]}</span>}
+									</a>
+									<span class="titles__words">{entry.words > 0 ? number(entry.words) : ''}</span>
+								</li>
+							))}
+						</ol>
+					</section>
+				))}
+			</div>
+		</section>
+	</div>
+</Site>
+
+<script>
+	// Tile size is pure CSS (radio + :has). This only keeps each thumbnail's
+	// `sizes` honest after a change, so the browser picks the right file.
+	const wall = document.querySelector<HTMLElement>('.wall');
+	const radios = document.querySelectorAll<HTMLInputElement>('input[name="wall-density"]');
+
+	function syncSizes() {
+		const sample = wall?.querySelector<HTMLElement>('.wall__month');
+		if (!wall || !sample) return;
+		// Month markers are square, so one side is the row height. Rows are
+		// justified, so a tile can end up somewhat wider than its share.
+		const row = Math.ceil(sample.getBoundingClientRect().height);
+		wall.querySelectorAll<HTMLElement>('.wall__tile').forEach((tile) => {
+			const ratio = Number(tile.style.getPropertyValue('--ar')) || 1;
+			const img = tile.querySelector('img');
+			if (img) img.sizes = `${Math.ceil(row * Math.max(ratio, 1) * 1.25)}px`;
+		});
+	}
+
+	radios.forEach((radio) => radio.addEventListener('change', () => requestAnimationFrame(syncSizes)));
+</script>
 
 <style>
-	/* ---- Page frame: nav and masthead share the top row, the year runs full width ---- */
-	@container app (inline-size>=800rem) {
-		.Layout.Layout--year {
-			grid-template-rows: auto 1fr;
-		}
-
-		.Layout.Layout--year .Year-nav {
-			grid-area: 1/1/2/2;
-			padding-block-start: 6.25rem;
-		}
-
-		.Layout.Layout--year .Year {
-			grid-area: 2/1/3/4;
-		}
+	.year {
+		--year-line: var(--page-rule);
+		--year-muted: var(--page-muted);
+		--year-frame: var(--page-panel);
 	}
 
-	.Year {
-		--year-line: light-dark(var(--set-color-base-150), var(--set-color-base-900));
-		--year-muted: light-dark(var(--set-color-base-600), var(--set-color-base-500));
-		--year-frame: light-dark(var(--set-color-base-100), var(--set-color-base-950));
-
-		inline-size: 100%;
-		min-inline-size: 0;
-	}
-
-	/* The site's tag: a small mono label riding the top edge of a bordered box. */
-	.meta {
-		display: block;
-		position: absolute;
-		top: -12rem;
-		left: 10rem;
-		margin: 0;
-		background: var(--set-color-base);
-		border: 1px solid var(--year-line);
-		padding: 4rem 6rem;
-		height: 22rem;
-		font-family: var(--set-font-mono);
-		text-transform: uppercase;
-		letter-spacing: 1rem;
-		white-space: nowrap;
-
-		span {
-			display: block;
-			line-height: 13rem;
-		}
-	}
-
-	h1 {
-		--heading-underline-color: var(--set-color-base-inverse);
-		position: relative;
-		margin-bottom: 26rem;
-		font-size: clamp(56rem, 12vw, 160rem);
-		line-height: 0.9;
+	.year .title {
+		font-size: clamp(64rem, 40rem + 9vw, 168rem);
 		letter-spacing: -0.03em;
-
-		&::after {
-			content: '';
-			display: block;
-			width: 100rem;
-			height: 6rem;
-			background: var(--heading-underline-color);
-			position: absolute;
-			left: 0;
-			bottom: -14rem;
-		}
+		line-height: 0.9;
 	}
 
-	h3 {
-		--heading-underline-color: light-dark(var(--set-color-dark-purple), var(--set-color-light-purple));
-		position: relative;
-		margin-bottom: 26rem;
-
-		&::after {
-			content: '';
-			display: block;
-			width: 60rem;
-			height: 6rem;
-			background: var(--heading-underline-color);
-			position: absolute;
-			left: 0;
-			bottom: -10rem;
-		}
-	}
-
-	.year-head {
-		margin-block: 10rem 40rem;
-	}
-
-	.year-head__lede {
-		max-width: 46em;
-		margin: 0;
-		font-size: var(--set-font-size-md);
-		line-height: 1.4;
-		text-wrap: pretty;
-	}
-
-	.year-head__asof {
-		margin: 10rem 0 0;
+	.year__note {
+		color: var(--page-muted);
 		font-family: var(--set-font-mono);
-		font-size: var(--set-font-size-xs);
-		color: var(--year-muted);
-	}
-
-	.year-section {
-		margin-block-end: 60rem;
-	}
-
-	.year-section__note {
-		margin: 0 0 24rem;
-		font-family: var(--set-font-mono);
-		font-size: var(--set-font-size-sm);
-		color: var(--year-muted);
+		font-size: 13rem;
+		line-height: 1.5;
 		text-wrap: pretty;
 	}
 
-	/* ---- Month by month ---- */
-	.firsts {
-		--first-ratio: 1 / 1; /* display frame; artwork is cropped for display only */
-		--first-focal: center;
-
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 26rem 12rem;
-		padding-block-start: 12rem;
-	}
-
-	.first {
-		--card-box-shadow: none;
-		display: block;
-		position: relative;
-		overflow: visible;
-		box-sizing: border-box;
-		background: none;
-		border: 1px solid var(--year-line);
-		border-radius: 0;
-
-		.bsln-card__body {
-			background: none;
-			padding: 14rem 6rem 6rem;
-		}
-
-		img {
-			display: block;
-			width: 100%;
-			height: auto;
-			aspect-ratio: var(--first-ratio);
-			object-fit: cover;
-			object-position: var(--first-focal);
-			background: var(--year-frame);
-		}
-
-		&:hover,
-		&:focus-visible {
-			border-color: var(--set-color-purple);
-			color: var(--set-color-purple);
-		}
-	}
-
-	.first__title {
-		display: none;
-		margin: 10rem 0 4rem;
-		font-size: var(--set-font-size-sm);
-		line-height: 1.3;
-		color: var(--set-color-purple);
-		text-wrap: pretty;
-	}
-
-	@media (min-width: 600px) {
-		.firsts {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			gap: 34rem 20rem;
-		}
-
-		.first .bsln-card__body {
-			padding: 16rem 10rem 10rem;
-		}
-
-		.first__title {
-			display: -webkit-box;
-			-webkit-box-orient: vertical;
-			-webkit-line-clamp: 2;
-			overflow: hidden;
-		}
-	}
-
-	@media (min-width: 1000px) {
-		.firsts {
-			grid-template-columns: repeat(6, minmax(0, 1fr));
-		}
-	}
-
-	/* ---- Numbers ---- */
+	/* ---- The numbers ---- */
 	.stats {
 		display: grid;
+		gap: 24rem 20rem;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 26rem 12rem;
 		margin: 0;
-		padding-block-start: 12rem;
 	}
 
 	.stat {
-		position: relative;
-		border: 1px solid var(--year-line);
-		padding: 20rem 10rem 12rem;
+		border-top: 1rem solid var(--page-rule-strong);
+		padding-top: 10rem;
 
 		dd {
 			margin: 0;
@@ -519,26 +327,27 @@ const wallSizes = (entry: YearEntry) => {
 
 	.stat__value {
 		display: block;
-		font-family: var(--set-font-heading);
-		font-weight: var(--set-font-weight-heavy);
-		font-size: var(--set-font-size-h2);
-		line-height: 1.1;
+		font-family: var(--set-font-serif);
+		font-size: clamp(28rem, 20rem + 1.6vw, 44rem);
 		font-variant-numeric: tabular-nums;
+		font-weight: 500;
+		letter-spacing: -0.015em;
+		line-height: 1.15;
+		padding-top: 6rem;
 		white-space: nowrap;
 	}
 
 	.stat__note {
+		color: var(--page-muted);
 		display: block;
-		margin-top: 4rem;
 		font-family: var(--set-font-mono);
-		font-size: var(--set-font-size-xs);
-		color: var(--year-muted);
+		font-size: 12rem;
+		margin-top: 4rem;
 	}
 
 	@media (min-width: 600px) {
 		.stats {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 34rem 20rem;
 		}
 	}
 
@@ -549,68 +358,13 @@ const wallSizes = (entry: YearEntry) => {
 	}
 
 	/* ---- The wall ---- */
-	.wall-head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 0 20rem;
+	.density {
+		justify-self: start;
+		margin-top: 10rem;
 	}
 
-	.density {
-		display: flex;
-		align-items: center;
-		gap: 0;
-		margin: 0 0 20rem;
-		padding: 0;
-		border: 0;
-		font-family: var(--set-font-mono);
-		font-size: var(--set-font-size-xs);
-		text-transform: uppercase;
-		letter-spacing: 1rem;
-
-		legend {
-			float: left;
-			margin: 0 10rem 0 0;
-			padding: 0;
-			color: var(--year-muted);
-		}
-
-		label {
-			display: block;
-			margin: 0 0 0 -1px;
-			cursor: pointer;
-		}
-
-		input {
-			position: absolute;
-			opacity: 0;
-			pointer-events: none;
-		}
-
-		span {
-			display: block;
-			padding: 8rem 12rem;
-			border: 1px solid var(--year-line);
-			line-height: 1;
-		}
-
-		label:hover span {
-			color: var(--set-color-purple);
-		}
-
-		input:checked + span {
-			position: relative;
-			border-color: var(--set-color-purple);
-			background: var(--set-color-purple);
-			color: var(--set-color-base);
-			font-weight: 500;
-		}
-
-		input:focus-visible + span {
-			outline: 2px solid var(--set-color-base-inverse);
-			outline-offset: 2px;
-		}
+	.wall-col {
+		min-width: 0;
 	}
 
 	.jump {
@@ -681,7 +435,7 @@ const wallSizes = (entry: YearEntry) => {
 		--gap: 8px;
 	}
 
-	.tile {
+	.wall__tile {
 		flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--row));
 		aspect-ratio: var(--ar);
 		min-width: 0;
@@ -857,21 +611,10 @@ const wallSizes = (entry: YearEntry) => {
 	.titles__month {
 		margin-block-end: 30rem;
 
-		h6 {
-			position: relative;
-			margin-bottom: 22rem;
+		h3 {
 			break-after: avoid;
-
-			&::after {
-				content: '';
-				display: block;
-				width: 60rem;
-				height: 6rem;
-				background: var(--set-color-base-inverse);
-				position: absolute;
-				left: 0;
-				bottom: -10rem;
-			}
+			color: var(--set-color-text);
+			margin-bottom: 10rem;
 		}
 
 		ol {

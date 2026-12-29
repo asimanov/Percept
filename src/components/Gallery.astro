@@ -1,74 +1,112 @@
 ---
-/* no script directives in here! */
+// A lightbox for the links inside it: each link opens its picture full size,
+// with the picture's caption and a way to the entry it belongs to. The
+// lightbox is baguetteBox, bundled from node_modules; nothing loads from a CDN.
 ---
 
-<!-- just pull in the CSS -->
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/baguettebox.js@1.11.1/dist/baguetteBox.min.css"
-/>
-
 <div class="gallery">
-  <slot />
+	<slot />
 </div>
 
-<!-- Lightbox layout. gallery-init.js moves each caption under its image, which
-     defeats baguetteBox's own centring: anything shorter than the screen sank
-     to the bottom edge and the caption of a tall image fell off-screen. Each
-     slide is a centred column instead: image, then caption, with room kept
-     for the caption. Two ids so this outranks the stylesheet loaded above. -->
+<script>
+	import baguetteBox from 'baguettebox.js';
+	import 'baguettebox.js/dist/baguetteBox.min.css';
+
+	baguetteBox.run('.gallery', {
+		captions(link: HTMLElement) {
+			const lines = document.createElement('div');
+			const alt = link.querySelector('img')?.alt;
+			if (alt) {
+				const text = document.createElement('div');
+				text.className = 'lightbox-caption';
+				text.textContent = alt;
+				lines.append(text);
+			}
+			if (link.dataset.postUrl) {
+				const wrap = document.createElement('div');
+				wrap.className = 'lightbox-post-link';
+				const anchor = document.createElement('a');
+				anchor.href = link.dataset.postUrl;
+				anchor.textContent = 'Open the entry';
+				wrap.append(anchor);
+				lines.append(wrap);
+			}
+			return lines.innerHTML;
+		},
+		buttons: 'auto',
+		async: false,
+		overlayBackgroundColor: 'rgba(17,16,16,0.94)',
+	});
+</script>
+
+<!-- Lightbox layout. baguetteBox lays the caption over the bottom of the
+     picture. Each slide is a centred column instead: picture, then caption,
+     with room kept for the caption. Two ids so this outranks the stylesheet
+     bundled above. -->
 <style is:global>
-  /* Slides sit side by side on one line. Left to the default they align to
-     each other by text baseline, so a slide's height depended on its
-     neighbours' captions. Pin every slide to the top of the screen. */
-  #baguetteBox-overlay #baguetteBox-slider .full-image {
-    vertical-align: top;
-  }
+	/* Slides sit side by side on one line. Left to the default they align to
+	   each other by text baseline, so a slide's height depended on its
+	   neighbours' captions. Pin every slide to the top of the screen. */
+	#baguetteBox-overlay #baguetteBox-slider .full-image {
+		vertical-align: top;
+	}
 
-  #baguetteBox-overlay #baguetteBox-slider .full-image::before {
-    display: none;
-  }
+	#baguetteBox-overlay #baguetteBox-slider .full-image::before {
+		display: none;
+	}
 
-  #baguetteBox-overlay #baguetteBox-slider .full-image figure {
-    --lightbox-pad: 16px;
-    --lightbox-caption: 88px; /* height kept free under the image */
+	#baguetteBox-overlay #baguetteBox-slider .full-image figure {
+		--lightbox-pad: 16px;
+		--lightbox-caption: 88px; /* height kept free under the picture */
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    height: 100%;
-    margin: 0;
-    padding: var(--lightbox-pad);
+		align-items: center;
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		justify-content: center;
+		margin: 0;
+		padding: var(--lightbox-pad);
 
-    /* baguetteBox closes on a click that lands on the slide itself. This
-       column covers the whole slide, so let clicks on its empty space fall
-       through to the slide; the image and caption still take their own. */
-    pointer-events: none;
-  }
+		/* baguetteBox closes on a click that lands on the slide itself. This
+		   column covers the whole slide, so let clicks on its empty space fall
+		   through to the slide; the picture and caption still take their own. */
+		pointer-events: none;
+	}
 
-  #baguetteBox-overlay #baguetteBox-slider .full-image img,
-  #baguetteBox-overlay #baguetteBox-slider .full-image figcaption {
-    pointer-events: auto;
-  }
+	#baguetteBox-overlay #baguetteBox-slider .full-image img,
+	#baguetteBox-overlay #baguetteBox-slider .full-image figcaption {
+		pointer-events: auto;
+	}
 
-  #baguetteBox-overlay #baguetteBox-slider .full-image img {
-    flex: 0 0 auto;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: calc(100% - var(--lightbox-caption));
-  }
+	#baguetteBox-overlay #baguetteBox-slider .full-image img {
+		flex: 0 0 auto;
+		height: auto;
+		order: 1;
+		max-height: calc(100% - var(--lightbox-caption));
+		max-width: 100%;
+		width: auto;
+	}
 
-  #baguetteBox-overlay #baguetteBox-slider .full-image figcaption {
-    flex: 0 0 auto;
-    width: auto;
-    max-width: 100%;
-    padding: 0 12px;
-    background: none;
-  }
+	#baguetteBox-overlay #baguetteBox-slider .full-image figcaption {
+		background: none;
+		color: #cecdc3;
+		flex: 0 0 auto;
+		font-family: var(--set-font-mono);
+		font-size: 13px;
+		line-height: 1.5;
+		margin-top: 16px;
+		max-width: 100%;
+		order: 2;
+		padding: 0 12px;
+		position: static;
+		transform: none;
+		width: auto;
+	}
+
+	#baguetteBox-overlay .lightbox-post-link a:link,
+	#baguetteBox-overlay .lightbox-post-link a:visited {
+		border-bottom: 1px solid currentColor;
+		color: #fffcf0;
+	}
 </style>
-
-<!-- load your init script after the page parses -->
-<script is:inline defer src="/assets/product/js/gallery-init.js"></script>

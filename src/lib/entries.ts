@@ -7,13 +7,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { readLead } from './lead.mjs';
+import { fromJournal, readLead } from './lead.mjs';
 
 export type Section = 'field-notes' | 'essays' | 'art' | 'M43';
 
 export const SECTION_LABEL: Record<Section, string> = {
 	'field-notes': 'Field Notes',
-	essays: 'Essay',
+	essays: 'Essays',
 	art: 'Art',
 	M43: 'M43',
 };
@@ -31,6 +31,8 @@ export interface Plate {
 	key: string;
 	width: number;
 	height: number;
+	/** A wide strip cut from a larger picture, as the essays of 2025 carry. */
+	banner: boolean;
 }
 
 export interface Item {
@@ -41,9 +43,15 @@ export interface Item {
 	code: string;
 	date: Date;
 	title: string;
+	/** False where the entry has no title of its own and `title` is made from its section and number. */
+	named: boolean;
 	/** The line under the title, where the entry has one. */
 	dek?: string;
 	description: string;
+	/** The series a piece of art belongs to. */
+	collection?: string;
+	/** The entry a piece of art was made from, at today's address. */
+	related?: string;
 	plate?: Plate;
 }
 
@@ -69,7 +77,7 @@ export function readPlate(src: string | undefined): Promise<Plate | undefined> {
 				.replace(/\.[a-z0-9]+$/i, '')
 				.replace(/[^a-z0-9]+/gi, '-')
 				.toLowerCase();
-			return { src: clean, file, key, width, height };
+			return { src: clean, file, key, width, height, banner: width / height >= 2.5 };
 		})();
 		plateCache.set(clean, pending);
 	}
@@ -83,28 +91,10 @@ export function thumbSet(plate: Plate, sizes: ThumbSize[] = ['s', 'm', 'l']): st
 	return sizes.map((size) => `${thumb(plate, size)} ${Math.min(THUMB_WIDTHS[size], plate.width)}w`).join(', ');
 }
 
-/** "Field Notes: a line" keeps the line; any other label is kept whole. */
-function dekOf(label: string | undefined): string | undefined {
-	return label?.replace(/^Field Notes:\s*/i, '') || undefined;
-}
-
 /** The day an entry's number names: 20251005 is October 5, 2025. */
 function dateOfCode(code: string): Date | undefined {
 	const parts = code.match(/^(\d{4})(\d{2})(\d{2})/);
 	return parts ? new Date(Number(parts[1]), Number(parts[2]) - 1, Number(parts[3])) : undefined;
-}
-
-function fieldNoteTitle(body: string, code: string, date: Date): { title: string; dek?: string } {
-	const lead = readLead(body);
-	if (lead.title) return { title: lead.title, dek: dekOf(lead.label) };
-	// The weekly logs of late 2025 and early 2026 have no title of their own.
-	// Each is numbered by the last day it covers.
-	return { title: `Week ending ${longDate(dateOfCode(code) ?? date)}` };
-}
-
-/** A piece of art is named by the first heading in its note, where it has one. */
-function firstHeading(body: string): string | undefined {
-	return body.match(/^#{3}\s+(.+?)\s*$/m)?.[1].replace(/[*_`]/g, '').trim();
 }
 
 type AnyEntry = CollectionEntry<Section>;
@@ -139,37 +129,48 @@ function backdrops(): Promise<Set<string>> {
 async function toItem(entry: AnyEntry): Promise<Item> {
 	const section = entry.collection as Section;
 	const id = entry.id.replace(/\.md$/, '');
+	// The file's own name: the address drops the dot of 20110601.3, the number keeps it.
+	const code = entry.filePath ? path.basename(entry.filePath).replace(/\.md$/, '') : id;
 	const date = entry.data.pubDate;
 	const body = entry.body ?? '';
-	const named =
-		section === 'field-notes'
-			? fieldNoteTitle(body, id, date)
-			: section === 'essays'
-				? { title: entry.data.title }
-				: { title: firstHeading(body) ?? ('collection' in entry.data ? entry.data.collection : undefined) ?? SECTION_LABEL[section] };
+	const collection = 'collection' in entry.data ? entry.data.collection?.trim() || undefined : undefined;
+	const related = 'related' in entry.data ? entry.data.related?.trim() || undefined : undefined;
+	const lead = readLead(section, body, entry.data.title);
+	const title =
+		lead.title ??
+		(section === 'essays'
+			? entry.data.title
+			: section === 'field-notes'
+				? // The weekly logs of late 2025 and early 2026 have no title of their
+					// own. Each is numbered by the last day it covers.
+					`Week ending ${longDate(dateOfCode(code) ?? date)}`
+				: `${collection ?? SECTION_LABEL[section]} ${code}`);
 	const picture = pictureOf(entry);
 	const own = picture && !(await backdrops()).has(picture) ? picture : undefined;
 	return {
 		section,
 		id,
 		url: `/${section}/${id}`,
-		code: id,
+		code,
 		date,
-		...named,
+		title,
+		named: Boolean(lead.title) || section === 'essays' || section === 'field-notes',
+		dek: lead.dek,
 		description: entry.data.description ?? '',
+		collection,
+		related: related ? fromJournal(related) : undefined,
 		plate: await readPlate(own),
 	};
 }
 
 const sectionCache = new Map<Section, Promise<Item[]>>();
 
-/** Every published entry of a section, newest first. An entry dated ahead of the build is a draft. */
+/** Every entry of a section, newest first. Whatever is in the collection is published. */
 export function getItems(section: Section): Promise<Item[]> {
 	let pending = sectionCache.get(section);
 	if (!pending) {
 		pending = (async () => {
-			const now = new Date();
-			const entries = (await getCollection(section)).filter((entry) => entry.data.pubDate <= now);
+			const entries = await getCollection(section);
 			const items = await Promise.all(entries.map((entry) => toItem(entry as AnyEntry)));
 			return items.sort((a, b) => b.date.valueOf() - a.date.valueOf() || b.id.localeCompare(a.id));
 		})();

@@ -1,109 +1,57 @@
 ---
-/**
- * Props:
- * - entryTitle: string (required)
- * - entryUrl: string (required)
- * - entryId: string (optional)
- */
-const { entryTitle, entryUrl, entryId = "" } = Astro.props;
+// A private note to the author, under an entry. Posts to the Pages Function
+// at /api/respond, which mails it and sends the reader back to #response-sent.
+interface Props {
+	entryTitle: string;
+	entryUrl: string;
+	entryId?: string;
+}
+
+const { entryTitle, entryUrl, entryId = '' } = Astro.props;
 ---
 
-<style>
-.response-toggle {
-  border: 1px solid var(--set-color-purple);
-  padding: 1em;
-  margin: 2em 0 1em 0;
-}
-.response-toggle summary {
-  font-family: var(--set-font-mono) !important;
-  color: var(--set-color-purple);
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 1em;
-}
-.response-toggle summary::-webkit-details-marker { display: none; }
-.response-meta {
-  opacity: .8;
-}
+<details class="note">
+	<summary>Send a private note to the author</summary>
 
-.bsln-button, a.bsln-button {
-    margin: 0 !important;
-    background: var(--set-color-purple);
-    color: light-dark(var(--set-color-base-white), var(--set-color-base-black));
-    font-weight: 700;
-}
+	<form class="form" method="post" action="/api/respond">
+		<p class="form__intro">
+			This goes straight to my inbox, and I read every message. Tick the box if you are fine with an excerpt
+			appearing in a future Reader Reflections entry.
+		</p>
 
-form, button {
-    font-family: var(--set-font-mono) !important;
-}
-</style>
+		<input type="hidden" name="entryTitle" value={entryTitle} />
+		<input type="hidden" name="entryUrl" value={entryUrl} />
+		<input type="hidden" name="entryId" value={entryId} />
+		<input type="hidden" name="site" value="Percept Index" />
 
-<details class="response-toggle">
-  <summary>
-    <span><i class="fa-sharp fa-light fa-file-lock"></i> Send a Private note to the author.</span>
-  </summary>
+		<div class="form__trap" aria-hidden="true">
+			<label for="resp-website">Leave this field empty</label>
+			<input id="resp-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+		</div>
 
-  <div>
-    <p class="response-meta m-t-1">
-      This goes directly to my inbox. I read every message.
-      Check the box if you’re OK with excerpts possibly appearing in a future “Reader Reflections” entry.
-    </p>
+		<div class="form__pair">
+			<div class="field">
+				<label for="resp-name">Name (optional)</label>
+				<input id="resp-name" name="name" type="text" autocomplete="name" />
+			</div>
+			<div class="field">
+				<label for="resp-email">Email (optional)</label>
+				<input id="resp-email" name="email" type="email" autocomplete="email" />
+			</div>
+		</div>
 
-    <div class="bsln-form-container">
-        <form method="post" action="/api/respond" novalidate>
+		<div class="field">
+			<label for="resp-message">Message</label>
+			<textarea id="resp-message" name="message" rows="6" required></textarea>
+		</div>
 
-            <!-- hidden context -->
-            <input type="hidden" name="entryTitle" value={entryTitle} />
-            <input type="hidden" name="entryUrl" value={entryUrl} />
-            <input type="hidden" name="entryId" value={entryId} />
-            <input type="hidden" name="site" value="Percept Index" />
+		<div class="check">
+			<input id="resp-allow" type="checkbox" name="allowPublish" value="yes" />
+			<label for="resp-allow">OK to publish excerpts in a future Reader Reflections entry</label>
+		</div>
 
-            <!-- honeypot -->
-            <div style="position:absolute;left:-9999px;" aria-hidden="true">
-                <label>Leave this field empty</label>
-                <input type="text" name="website" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <div class="row">
-                <div class="col-xs-12 col-md-6 p-y-1">
-                    <div class="bsln-input-container">
-                    <input id="resp-name" name="name" type="text" class="bsln-input" />
-                    <label for="resp-name" class="bsln-label">Name <span style="opacity:.7;">(optional)</span></label>
-                    </div>
-                </div>
-
-                <div class="col-xs-12 col-md-6 p-y-1">
-                    <div class="bsln-input-container">
-                    <input id="resp-email" name="email" type="email" class="bsln-input" autocomplete="email" placeholder=" " />
-                    <label for="resp-email" class="bsln-label">Email <span style="opacity:.7;">(optional)</span></label>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="row">
-                <div class="col-12 p-y-1">
-
-                    <div class="bsln-textarea-container">
-                    <textarea id="resp-message" name="message" rows="6" class="bsln-textarea" required placeholder="What resonated with you?"></textarea>
-                    <label for="resp-message" class="bsln-label">Message</label>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="bsln-checkbox-container">
-                <input class="bsln-checkbox" id="resp-allow" type="checkbox" name="allowPublish" value="yes">
-                <label class="bsln-label" for="resp-allow" style="    text-wrap: auto;">OK to publish excerpts in a future Reader Reflections entry</label>
-            </div>
-
-            <button type="submit" class="bsln-button block-sm"><i class="fa-sharp fa-light fa-inbox-in"></i> Send privately</button>
-        </form>
-    </div>
-
-  </div>
+		<button type="submit" class="form__send">Send privately</button>
+	</form>
 </details>
+
+<p id="response-sent" class="form__sent" role="status">Thank you. Your message was sent.</p>

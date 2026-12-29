@@ -1,8 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Site from '../../layouts/Site.astro';
-import ResponseForm from '../../components/ResponseForm.astro';
-import { getItems, isoDate, longDate, thumb, thumbSet, type Item } from '../../lib/entries';
+import Entry from '../../components/Entry.astro';
+import { getItems, type Item } from '../../lib/entries';
 
 export async function getStaticPaths() {
 	const [posts, items] = await Promise.all([getCollection('field-notes'), getItems('field-notes')]);
@@ -27,117 +26,16 @@ interface Props {
 
 const { post, item, newer, older } = Astro.props;
 const { Content } = await render(post);
-const { plate } = item;
-const updated = post.data.updatedDate && isoDate(post.data.updatedDate) !== isoDate(item.date) ? post.data.updatedDate : undefined;
-// A square or upright drawing stays beside the writing; a wide one sits above it.
-const beside = plate ? plate.width / plate.height < 1.25 : false;
-const entryUrl = new URL(item.url, Astro.site).href;
+const hasBody = Boolean(post.body?.trim());
 ---
 
-<Site
-	title={item.title}
-	description={item.description}
-	image={plate?.src}
-	imageAlt={`Drawing for the Field Note “${item.title}”`}
-	imageSize={plate}
-	published={item.date}
-	modified={updated}
+<Entry
+	item={item}
+	label="Field Notes"
+	author={post.data.author}
+	updated={post.data.updatedDate}
+	older={older}
+	newer={newer}
 >
-	<article class:list={['entry', beside ? 'entry--beside' : 'entry--above']}>
-		{!beside && (
-			<header class="entry__head">
-				<p class="record">
-					<span>Field Notes</span><span class="record__rule"></span><span class="record__code">{item.code}</span>
-				</p>
-				<h1 class="title">{item.title}</h1>
-				{item.dek && <p class="dek">{item.dek}</p>}
-			</header>
-		)}
-
-		{plate && (
-			<figure class="plate entry__plate" style={`--plate-ratio: ${(plate.width / plate.height).toFixed(4)}`}>
-				<a href={plate.src} aria-label="Open the drawing at full size">
-					<img
-						src={thumb(plate, 'l')}
-						srcset={thumbSet(plate, ['m', 'l'])}
-						sizes={beside ? '(min-width: 1040px) 48vw, (min-width: 760px) 720px, 94vw' : '(min-width: 1360px) 1280px, 94vw'}
-						width={plate.width}
-						height={plate.height}
-						alt={`Drawing for “${item.title}”`}
-						fetchpriority="high"
-					/>
-				</a>
-				<figcaption>
-					<span>Plate {item.code}</span>
-					<a href={plate.src}>Full size</a>
-				</figcaption>
-			</figure>
-		)}
-
-		<div class="entry__text">
-			{beside && (
-				<header class="entry__head">
-					<p class="record">
-						<span>Field Notes</span><span class="record__rule"></span><span class="record__code">{item.code}</span>
-					</p>
-					<h1 class="title">{item.title}</h1>
-					{item.dek && <p class="dek">{item.dek}</p>}
-				</header>
-			)}
-
-			<p class="label entry__dates">
-				<time datetime={isoDate(item.date)}>{longDate(item.date)}</time>
-				{updated && <> · updated <time datetime={isoDate(updated)}>{longDate(updated)}</time></>}
-				{' · '}{post.data.author ?? 'Anton Simanov'}
-			</p>
-
-			<div class="entry__body prose">
-				<Content />
-			</div>
-
-			<div class="entry__respond">
-				<ResponseForm entryTitle={item.title} entryUrl={entryUrl} entryId={item.url} />
-				<div id="response-sent" class="response-success" role="status" aria-live="polite">Thank you. Your message was sent.</div>
-			</div>
-		</div>
-	</article>
-
-	<nav class="pager" aria-label="Field Notes, older and newer">
-		{older && (
-			<a href={older.url} rel="prev">
-				<span class="label">Older · {older.code}</span>
-				<span class="pager__title">{older.title}</span>
-			</a>
-		)}
-		{newer && (
-			<a href={newer.url} rel="next">
-				<span class="label">Newer · {newer.code}</span>
-				<span class="pager__title">{newer.title}</span>
-			</a>
-		)}
-	</nav>
-</Site>
-
-<style>
-	.entry__dates {
-		margin-bottom: 24rem;
-	}
-
-	.entry__respond {
-		margin-top: 40rem;
-		max-width: var(--prose-measure);
-	}
-
-	#response-sent {
-		display: none;
-	}
-
-	#response-sent:target {
-		border: 1rem solid var(--set-color-green);
-		color: var(--set-color-green);
-		display: block;
-		font-family: var(--set-font-mono);
-		font-size: 14rem;
-		padding: 14rem;
-	}
-</style>
+	{hasBody && <Content />}
+</Entry>

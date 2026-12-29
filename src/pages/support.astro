@@ -1,0 +1,75 @@
+---
+import About from '../components/About.astro';
+---
+
+<About
+	heading="Support"
+	description="Percept Index is an independent project of writing, art and reflection. Ways to help sustain it: Substack, Buy Me a Coffee, Bitcoin and Ethereum."
+>
+	<p>
+		Percept Index is an independent project of writing, art, and reflection. If you find meaning here and want to
+		help sustain its growth, you can do so in a few ways.
+	</p>
+
+	<h2>Percept Index on Substack</h2>
+	<p>
+		Subscribe for new entries and essays. Free and paid options directly support the project.
+		<a href="https://perceptindex.substack.com" rel="noopener">Percept Index on Substack</a>
+	</p>
+
+	<h2>Buy Me a Coffee</h2>
+	<p>
+		One-time or monthly support.
+		<a href="https://buymeacoffee.com/antonsimanov" rel="noopener">Buy me a coffee</a>
+	</p>
+
+	<h2>Bitcoin and Ethereum</h2>
+	<div class="support__codes">
+		<figure>
+			<img src="/Media/tips/btc.png" width="200" height="200" alt="Bitcoin wallet QR code" loading="lazy" />
+			<figcaption>Bitcoin</figcaption>
+		</figure>
+		<figure>
+			<img src="/Media/tips/eth.png" width="200" height="200" alt="Ethereum wallet QR code" loading="lazy" />
+			<figcaption>Ethereum</figcaption>
+		</figure>
+	</div>
+
+	<h2>Prints</h2>
+	<p>
+		I'm working on making artifacts available for anyone to purchase, which will include: prints, art cards, and
+		possible merch.
+	</p>
+
+	<p>Thank you for supporting independent work and keeping this project alive.</p>
+</About>
+
+<style>
+	.support__codes {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 24rem 40rem;
+	}
+
+	.support__codes figure {
+		margin: 0;
+	}
+
+	/* The codes are black on white; keep them so in the dark scheme, or they will not scan. */
+	.support__codes img {
+		background: #fff;
+		display: block;
+		height: auto;
+		padding: 8rem;
+		width: 168rem;
+	}
+
+	.support__codes figcaption {
+		color: var(--page-muted);
+		font-family: var(--set-font-mono);
+		font-size: 12rem;
+		letter-spacing: 0.06em;
+		padding-top: 8rem;
+		text-transform: uppercase;
+	}
+</style>

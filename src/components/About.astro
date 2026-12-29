@@ -1,0 +1,49 @@
+---
+// The pages about the project and its author share one sheet: a heading, the
+// list of those pages down the side, and the writing.
+import Site from '../layouts/Site.astro';
+
+interface Props {
+	heading: string;
+	description?: string;
+	/** The day the page last changed, as YYYYMMDD. */
+	updated?: string;
+	noindex?: boolean;
+}
+
+const { heading, description, updated, noindex } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '');
+
+const pages = [
+	{ href: '/colophon', label: 'Colophon' },
+	{ href: '/antonsimanov', label: 'Anton Simanov' },
+	{ href: '/learn', label: 'Reading list' },
+	{ href: '/support', label: 'Support' },
+	{ href: '/contact', label: 'Contact' },
+];
+---
+
+<Site title={heading} description={description} noindex={noindex}>
+	<div class="archive">
+		<header class="archive__head">
+			<div>
+				<p class="record">
+					<span>About</span><span class="record__rule"></span>{updated && <span class="record__code">Updated {updated}</span>}
+				</p>
+				<h1 class="title">{heading}</h1>
+			</div>
+		</header>
+
+		<div class="band">
+			<nav class="band__label about__pages" aria-label="About Percept Index">
+				{pages.map((page) => (
+					<a href={page.href} aria-current={here === page.href ? 'page' : undefined}>{page.label}</a>
+				))}
+			</nav>
+
+			<div class="prose about__body">
+				<slot />
+			</div>
+		</div>
+	</div>
+</Site>

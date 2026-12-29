@@ -11,3 +11,12 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+// baguetteBox ships no types of its own.
+declare module 'baguettebox.js' {
+	const baguetteBox: {
+		run(selector: string, options?: Record<string, unknown>): unknown;
+		destroy(): void;
+	};
+	export default baguetteBox;
+}

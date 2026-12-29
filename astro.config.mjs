@@ -2,21 +2,40 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
+import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { remarkLead } from './src/lib/lead.mjs';
+import { fileURLToPath } from 'node:url';
+import { journalHomes, remarkJournalLinks, remarkLead } from './src/lib/lead.mjs';
+
+// Until 2025 every entry lived under /journal/. Each old address is sent to
+// the entry's place today, so links out on the web still arrive. The lines
+// are added to the _redirects file Cloudflare Pages reads.
+const journalRedirects = {
+	name: 'journal-redirects',
+	hooks: {
+		'astro:build:done': ({ dir }) => {
+			const file = path.join(fileURLToPath(dir), '_redirects');
+			const lines = ['/journal /field-notes 301'];
+			for (const [id, section] of [...journalHomes()].sort()) lines.push(`/journal/${id} /${section}/${id} 301`);
+			const kept = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trimEnd() : '';
+			fs.writeFileSync(file, `${kept}\n${lines.join('\n')}\n`);
+		},
+	},
+};
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://perceptindex.com',
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), sitemap(), journalRedirects],
 	trailingSlash: 'ignore', // Options: 'always', 'never', or 'ignore'
 	compressHTML: true,
 	// Keep the pre-v7 remark/rehype markdown pipeline; the v7 default (Sätteri)
 	// changes dash/quote typography and heading ids in rendered content.
-	// remarkLead lifts a Field Note's opening headings out of its body, so the
-	// page can set them as its own title (see src/lib/lead.mjs).
-	markdown: { processor: unified({ remarkPlugins: [remarkLead] }) },
+	// remarkLead lifts an entry's opening headings out of its body, so the page
+	// can set them as its own title; remarkJournalLinks points old /journal/
+	// links at today's addresses (both in src/lib/lead.mjs).
+	markdown: { processor: unified({ remarkPlugins: [remarkLead, remarkJournalLinks] }) },
 	// Astro's own cache defaults to node_modules/.astro, also inside Dropbox.
 	// `astro check` keeps a second Vite cache there (vite-sync) and hits the
 	// same EBUSY rename as below, so it moves out with it.

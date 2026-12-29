@@ -1,13 +1,14 @@
 ---
 layout: '../layouts/Page.astro'
 title: 'Bio: Anton Simanov'
+heading: 'Anton Simanov'
+description: 'Anton Simanov is a philustrator, an illustrator who writes philosophy and a writer who illustrates it, and the creator of Percept Index.'
 pubDate: '09/01/2025'
 updatedDate: '12/10/2026'
 author: 'Anton Simanov'
 background: '/assets/product/images/percept/antonsimanov-bg.jpg'
 ---
 
-### Anton Simanov
 
 Anton Simanov is a philustrator, an illustrator who writes philosophy and a writer who illustrates it, and the creator of Percept Index, an ongoing chronicle of his exploration into consciousness. What began as scattered notes from meditation sessions and lucid dreams has grown into a deliberate practice of documenting altered states, threshold experiences, and out-of-body work, each entry paired with an original illustration. The work reads less like detached research and more like first-person reporting from the inner frontier, and it has two faces, like Janus: the writing records what happens at the edge of a threshold and what lies beyond it, and the illustration renders what the passage leaves behind.
 

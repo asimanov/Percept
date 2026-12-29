@@ -1,20 +1,41 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
-import EssayPost from '../../layouts/EssayEntry.astro';
+import { getCollection, render } from 'astro:content';
+import Entry from '../../components/Entry.astro';
+import { getItems, type Item } from '../../lib/entries';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('essays');
-	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
+	const [posts, items] = await Promise.all([getCollection('essays'), getItems('essays')]);
+	return items.map((item, index) => ({
+		params: { slug: item.id },
+		props: {
+			post: posts.find((post) => post.id.replace(/\.md$/, '') === item.id)!,
+			item,
+			// The list runs newest first.
+			newer: items[index - 1],
+			older: items[index + 1],
+		},
 	}));
 }
-type Props = CollectionEntry<'essays'>;
 
-const post = Astro.props;
+interface Props {
+	post: Awaited<ReturnType<typeof getCollection<'essays'>>>[number];
+	item: Item;
+	newer?: Item;
+	older?: Item;
+}
+
+const { post, item, newer, older } = Astro.props;
 const { Content } = await render(post);
+const hasBody = Boolean(post.body?.trim());
 ---
 
-<EssayPost {...post.data}>
-	<Content />
-</EssayPost>
+<Entry
+	item={item}
+	label="Essay"
+	author={post.data.author}
+	updated={post.data.updatedDate}
+	older={older}
+	newer={newer}
+>
+	{hasBody && <Content />}
+</Entry>

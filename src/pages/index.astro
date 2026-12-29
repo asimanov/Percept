@@ -1,7 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import Tile from '../components/Tile.astro';
-import { getItems, SECTION_LABEL, thumb, thumbSet } from '../lib/entries';
+import { getItems, thumb, thumbSet } from '../lib/entries';
 
 const [notes, essays, art] = await Promise.all([getItems('field-notes'), getItems('essays'), getItems('art')]);
 
@@ -33,7 +33,7 @@ const recentArt = art.filter((item) => item.plate).slice(0, 6);
 
 		<div class="lead__text">
 			<p class="record">
-				<span>Latest · {SECTION_LABEL[latest.section]}</span><span class="record__rule"></span><span class="record__code">{latest.code}</span>
+				<span>Latest · {'Field Notes'}</span><span class="record__rule"></span><span class="record__code">{latest.code}</span>
 			</p>
 			<h2 class="title"><a href={latest.url}>{latest.title}</a></h2>
 			{latest.dek && <p class="dek">{latest.dek}</p>}

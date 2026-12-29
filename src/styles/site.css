@@ -683,6 +683,202 @@ a:visited {
     }
 }
 
+.entry__dates {
+    margin-bottom: 24rem;
+}
+
+/* The passage a piece of art was made from */
+.entry__source {
+    font-style: italic;
+    line-height: 1.6;
+    margin-block: 0 28rem;
+    max-width: calc(var(--prose-measure) - 1em);
+}
+
+.entry__source footer {
+    font-family: var(--set-font-sans);
+    font-size: 14rem;
+    font-style: normal;
+    font-weight: 600;
+    margin-top: 12rem;
+}
+
+.entry__caption {
+    color: var(--page-muted);
+    margin-bottom: 24rem;
+    max-width: var(--prose-measure);
+    text-wrap: pretty;
+}
+
+.entry__caption a {
+    font-family: var(--set-font-sans);
+    font-size: 14rem;
+    font-weight: 600;
+}
+
+.entry__respond {
+    margin-top: 40rem;
+    max-width: var(--prose-measure);
+}
+
+/* Forms: the private note under an entry, and the contact form */
+
+.note {
+    border-top: 1rem solid var(--page-rule);
+}
+
+.note > summary {
+    cursor: pointer;
+    font-family: var(--set-font-sans);
+    font-size: 15rem;
+    font-weight: 600;
+    list-style: none;
+    padding-block: 16rem;
+}
+
+.note > summary::-webkit-details-marker {
+    display: none;
+}
+
+.note > summary::before {
+    color: var(--page-accent);
+    content: "+";
+    display: inline-block;
+    font-family: var(--set-font-mono);
+    width: 1.2em;
+}
+
+.note[open] > summary::before {
+    content: "\2212";
+}
+
+.note > summary:hover {
+    color: var(--page-accent);
+}
+
+.form {
+    display: grid;
+    gap: 16rem;
+    padding-bottom: 8rem;
+}
+
+.form__pair {
+    display: grid;
+    gap: 16rem;
+    grid-template-columns: repeat(auto-fit, minmax(220rem, 1fr));
+}
+
+.form__intro {
+    color: var(--page-muted);
+    font-size: 16rem;
+    line-height: 1.55;
+}
+
+.field {
+    display: grid;
+    gap: 6rem;
+}
+
+.field > label,
+.check > label {
+    color: var(--page-muted);
+    font-family: var(--set-font-mono);
+    font-size: 12rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.field input,
+.field textarea {
+    background: transparent;
+    border: 1rem solid var(--page-rule-strong);
+    border-radius: 0;
+    color: var(--set-color-text);
+    font-family: var(--set-font-serif);
+    font-size: 17rem;
+    line-height: 1.5;
+    padding: 10rem 12rem;
+    width: 100%;
+}
+
+.field textarea {
+    min-height: 160rem;
+    resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+    border-color: var(--page-accent);
+    outline: 2rem solid var(--page-accent);
+    outline-offset: 0;
+}
+
+.check {
+    align-items: start;
+    display: grid;
+    gap: 10rem;
+    grid-template-columns: auto minmax(0, 1fr);
+}
+
+.check input {
+    accent-color: var(--page-accent);
+    height: 16rem;
+    margin: 2rem 0 0;
+    width: 16rem;
+}
+
+.check > label {
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    text-transform: none;
+}
+
+.form__send {
+    background: var(--set-color-text);
+    border: 0;
+    border-radius: 0;
+    color: var(--set-color-base);
+    cursor: pointer;
+    font-family: var(--set-font-sans);
+    font-size: 15rem;
+    font-weight: 600;
+    justify-self: start;
+    padding: 11rem 20rem;
+}
+
+.form__send:hover,
+.form__send:focus-visible {
+    background: var(--page-accent);
+    color: #fff;
+}
+
+.form__status {
+    color: var(--page-muted);
+    font-family: var(--set-font-mono);
+    font-size: 13rem;
+    min-height: 1.5em;
+}
+
+/* Shown when the server sends the reader back after a note went out. */
+.form__sent {
+    border: 1rem solid var(--set-color-green);
+    color: var(--set-color-green);
+    display: none;
+    font-family: var(--set-font-mono);
+    font-size: 14rem;
+    padding: 14rem;
+}
+
+.form__sent:target {
+    display: block;
+}
+
+/* The honeypot field: off the page, out of the tab order. */
+.form__trap {
+    left: -9999rem;
+    position: absolute;
+}
+
 /* Running text */
 
 .prose {
@@ -836,6 +1032,25 @@ a:visited {
 .archive .row:link,
 .archive .row:visited {
     grid-template-columns: 84rem minmax(0, 1fr);
+}
+
+/* About pages: the list of them down the side, the writing beside it */
+
+.about__pages a[aria-current="page"] {
+    border-bottom-color: var(--page-accent);
+    color: var(--page-accent);
+}
+
+.about__body {
+    max-width: var(--prose-measure);
+}
+
+@media (max-width: 860px) {
+    .about__pages {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8rem 20rem;
+    }
 }
 
 /* Footer */
