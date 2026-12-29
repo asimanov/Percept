@@ -1,9 +1,9 @@
 ---
 import Site from '../layouts/Site.astro';
 import Tile from '../components/Tile.astro';
-import { getItems, thumb, thumbSet } from '../lib/entries';
+import { getEssays, getItems, thumb, thumbSet } from '../lib/entries';
 
-const [notes, essays, art] = await Promise.all([getItems('field-notes'), getItems('essays'), getItems('art')]);
+const [notes, essays, art] = await Promise.all([getItems('field-notes'), getEssays(), getItems('art')]);
 
 const [latest, ...earlier] = notes;
 const recent = earlier.slice(0, 6);

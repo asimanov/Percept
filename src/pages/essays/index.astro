@@ -1,8 +1,9 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { getItems, type Item } from '../../lib/entries';
+import { getEssays, type Item } from '../../lib/entries';
 
-const items = await getItems('essays');
+// The essays, and the Field Notes that are listed here as well.
+const items = await getEssays();
 
 // Newest first, grouped by year.
 const years: { year: number; items: Item[] }[] = [];
@@ -31,7 +32,7 @@ const last = items[0].date.getFullYear();
 					<span>Index</span><span class="record__rule"></span><span class="record__code">{items.length} essays, {first} to {last}</span>
 				</p>
 				<h1 class="title">Essays</h1>
-				<p>The long form. These begin as whole sessions written out at length and turn, through 2026, into the arguments those sessions led to: how a teaching gets inverted, the four stages of Agile Awareness, the Broadcast Theory. They come less often than Field Notes.</p>
+				<p>The long form. These begin as whole sessions written out at length and turn, through 2026, into the arguments those sessions led to: how a teaching gets inverted, the four stages of Agile Awareness, the Broadcast Theory. They come less often than Field Notes. Now and then one piece is both.</p>
 			</div>
 		</header>
 
@@ -49,6 +50,7 @@ const last = items[0].date.getFullYear();
 								<span class="row__code">{item.code}</span>
 								<span class="row__title">
 									{item.title}
+									{item.section === 'field-notes' && <span class="label">Field Notes</span>}
 									<span class="row__note">{item.dek ?? item.description}</span>
 								</span>
 							</a>

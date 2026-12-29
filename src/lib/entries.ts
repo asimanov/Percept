@@ -52,6 +52,8 @@ export interface Item {
 	collection?: string;
 	/** The entry a piece of art was made from, at today's address. */
 	related?: string;
+	/** The words of the `tags` line in frontmatter, lower case. */
+	tags: string[];
 	plate?: Plate;
 }
 
@@ -135,6 +137,10 @@ async function toItem(entry: AnyEntry): Promise<Item> {
 	const body = entry.body ?? '';
 	const collection = 'collection' in entry.data ? entry.data.collection?.trim() || undefined : undefined;
 	const related = 'related' in entry.data ? entry.data.related?.trim() || undefined : undefined;
+	const tags = ('tags' in entry.data ? (entry.data.tags ?? '') : '')
+		.split(',')
+		.map((tag) => tag.trim().toLowerCase())
+		.filter(Boolean);
 	const lead = readLead(section, body, entry.data.title);
 	const title =
 		lead.title ??
@@ -159,6 +165,7 @@ async function toItem(entry: AnyEntry): Promise<Item> {
 		description: entry.data.description ?? '',
 		collection,
 		related: related ? fromJournal(related) : undefined,
+		tags,
 		plate: await readPlate(own),
 	};
 }
@@ -177,6 +184,19 @@ export function getItems(section: Section): Promise<Item[]> {
 		sectionCache.set(section, pending);
 	}
 	return pending;
+}
+
+const newestFirst = (a: Item, b: Item) => b.date.valueOf() - a.date.valueOf() || b.id.localeCompare(a.id);
+
+/**
+ * The Essays list: every essay, plus each Field Note whose `tags` line names
+ * `essays`. Such a piece stays one file at one address, under Field Notes;
+ * it is only listed twice. Everything that counts or sends entries reads
+ * getItems, so nothing is counted or sent twice.
+ */
+export async function getEssays(): Promise<Item[]> {
+	const [essays, notes] = await Promise.all([getItems('essays'), getItems('field-notes')]);
+	return [...essays, ...notes.filter((item) => item.tags.includes('essays'))].sort(newestFirst);
 }
 
 /** Every picture the site shows as a thumbnail, each once. */
