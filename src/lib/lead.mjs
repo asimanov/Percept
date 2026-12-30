@@ -85,7 +85,7 @@ export function sortLead(section, first, second, frontTitle) {
 export function readLead(section, body, frontTitle) {
 	const opening = body
 		.replace(/^(\s|<br\s*\/?>)+/i, '')
-		.match(/^###\s+(.+?)\s*\r?\n\s*(?:\r?\n\s*)*(?:#####\s+(.+?)\s*(?:\r?\n|$))?/);
+		.match(/^###\s+(.+?)\s*(?:\r?\n|$)\s*(?:\r?\n\s*)*(?:#####\s+(.+?)\s*(?:\r?\n|$))?/);
 	if (!opening) return {};
 	return sortLead(section, opening[1], opening[2], frontTitle);
 }
