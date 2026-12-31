@@ -5,7 +5,7 @@
 
 import type { APIRoute, GetStaticPaths } from 'astro';
 import sharp from 'sharp';
-import { getPlates, THUMB_WIDTHS, type ThumbSize } from '../../lib/entries';
+import { getPlates, thumbName, THUMB_WIDTHS, type ThumbSize } from '../../lib/entries';
 
 export const prerender = true;
 
@@ -18,7 +18,7 @@ export const getStaticPaths = (async () => {
 	const plates = await getPlates();
 	return plates.flatMap((plate) =>
 		(Object.keys(THUMB_WIDTHS) as ThumbSize[]).map((size) => ({
-			params: { name: `${plate.key}-${size}` },
+			params: { name: thumbName(plate, size) },
 			props: { file: plate.file, width: THUMB_WIDTHS[size] } satisfies Props,
 		})),
 	);

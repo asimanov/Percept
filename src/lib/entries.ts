@@ -3,6 +3,7 @@
 // real dimensions, and the addresses of its thumbnails. Read at build time;
 // nothing here is typed in separately.
 
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -29,6 +30,12 @@ export interface Plate {
 	file: string;
 	/** Unique, address-safe name for the thumbnails. */
 	key: string;
+	/**
+	 * A short fingerprint of the file's contents, carried in the thumbnail
+	 * addresses. A drawing replaced under the same file name gets new
+	 * addresses, so no browser or cache goes on showing the old one.
+	 */
+	stamp: string;
 	width: number;
 	height: number;
 	/** A wide strip cut from a larger picture, as the essays of 2025 carry. */
@@ -69,7 +76,9 @@ export function readPlate(src: string | undefined): Promise<Plate | undefined> {
 		pending = (async () => {
 			const file = path.join(PUBLIC_DIR, clean);
 			if (!fs.existsSync(file)) return undefined;
-			const meta = await sharp(file).metadata();
+			const bytes = await fs.promises.readFile(file);
+			const stamp = createHash('sha1').update(bytes).digest('hex').slice(0, 8);
+			const meta = await sharp(bytes).metadata();
 			// Phone photos can carry an EXIF rotation; use the size as displayed.
 			const width = meta.autoOrient?.width ?? meta.width;
 			const height = meta.autoOrient?.height ?? meta.height;
@@ -79,14 +88,17 @@ export function readPlate(src: string | undefined): Promise<Plate | undefined> {
 				.replace(/\.[a-z0-9]+$/i, '')
 				.replace(/[^a-z0-9]+/gi, '-')
 				.toLowerCase();
-			return { src: clean, file, key, width, height, banner: width / height >= 2.5 };
+			return { src: clean, file, key, stamp, width, height, banner: width / height >= 2.5 };
 		})();
 		plateCache.set(clean, pending);
 	}
 	return pending;
 }
 
-export const thumb = (plate: Plate, size: ThumbSize) => `/t/${plate.key}-${size}.webp`;
+/** The file name of a thumbnail, without its extension: the endpoint and every link share it. */
+export const thumbName = (plate: Plate, size: ThumbSize) => `${plate.key}-${plate.stamp}-${size}`;
+
+export const thumb = (plate: Plate, size: ThumbSize) => `/t/${thumbName(plate, size)}.webp`;
 
 /** A srcset over the thumbnail sizes, never wider than the original. */
 export function thumbSet(plate: Plate, sizes: ThumbSize[] = ['s', 'm', 'l']): string {
